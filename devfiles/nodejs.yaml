@@ -3,10 +3,22 @@ metadata:
   name: workshop-nodejs
   displayName: Workshop Node.js
 components:
-  - name: tools
-    attributes:
-      controller.devfile.io/merge-contribution: true
-    container:
-      image: registry.access.redhat.com/ubi9/nodejs-22:latest
-      mountSources: true
-      memoryLimit: 2Gi
+- name: tools
+  attributes:
+    controller.devfile.io/merge-contribution: true
+  container:
+    image: quay.io/devfile/universal-developer-image:ubi9-latest
+    mountSources: true
+    memoryLimit: 2Gi
+    env:
+    - name: WORKSHOP_STACK
+      value: nodejs
+commands:
+- id: workshop-nodejs
+  exec:
+    component: tools
+    commandLine: node hello.js
+    workingDir: ${PROJECT_SOURCE}
+    group:
+      kind: run
+      isDefault: true

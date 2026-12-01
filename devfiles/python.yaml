@@ -3,10 +3,22 @@ metadata:
   name: workshop-python
   displayName: Workshop Python
 components:
-  - name: tools
-    attributes:
-      controller.devfile.io/merge-contribution: true
-    container:
-      image: registry.access.redhat.com/ubi9/python-312:latest
-      mountSources: true
-      memoryLimit: 2Gi
+- name: tools
+  attributes:
+    controller.devfile.io/merge-contribution: true
+  container:
+    image: quay.io/devfile/universal-developer-image:ubi9-latest
+    mountSources: true
+    memoryLimit: 2Gi
+    env:
+    - name: WORKSHOP_STACK
+      value: python
+commands:
+- id: workshop-python
+  exec:
+    component: tools
+    commandLine: python3 hello.py
+    workingDir: ${PROJECT_SOURCE}
+    group:
+      kind: run
+      isDefault: true
