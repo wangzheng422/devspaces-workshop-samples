@@ -1,0 +1,21 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-ci-debug
+projects:
+  - name: workshop
+    clonePath: workshop
+    git:
+      remotes:
+        origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      checkoutFrom:
+        remote: origin
+        revision: cafaa0fdcf433d99e3d0ef2c1219e3d2d91a02be
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi9-latest
+      mountSources: true
+      memoryLimit: 4Gi
+      cpuLimit: 2000m
