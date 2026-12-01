@@ -1,0 +1,15 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.lab5</groupId>
+  <artifactId>consumer-probe</artifactId>
+  <version>1.0.0</version>
+  <build>
+    <extensions>
+      <extension>
+        <groupId>com.example.lab5</groupId>
+        <artifactId>workspace-baseline</artifactId>
+        <version>1.0.0</version>
+      </extension>
+    </extensions>
+  </build>
+</project>

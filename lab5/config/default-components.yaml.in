@@ -1,0 +1,15 @@
+spec:
+  devEnvironments:
+    defaultComponents:
+      - name: tools
+        attributes:
+          controller.devfile.io/merge-contribution: true
+        container:
+          image: "@IMAGE@"
+          mountSources: true
+          sourceMapping: /projects
+          memoryLimit: 4Gi
+          cpuLimit: "2"
+          env:
+            - name: LAB5_TOOLCHAIN
+              value: enterprise-default

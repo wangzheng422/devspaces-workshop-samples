@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab5-sources
+  namespace: ds-workshop-lab5
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab5-sources
+  template:
+    metadata:
+      labels:
+        app: lab5-sources
+      annotations:
+        workshop.example.invalid/fixture-sha256: "@BUNDLE_SHA256@"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: extract
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -c]
+          args: ['import tarfile; tarfile.open("/source/fixture.tgz").extractall("/site", filter="data")']
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: bundle
+              mountPath: /source
+              readOnly: true
+            - name: site
+              mountPath: /site
+      containers:
+        - name: http
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -m, http.server, "8080", --directory, /site]
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /a.git/info/refs
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: site
+              mountPath: /site
+              readOnly: true
+      volumes:
+        - name: bundle
+          configMap:
+            name: lab5-sources
+        - name: site
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab5-sources
+  namespace: ds-workshop-lab5
+spec:
+  selector:
+    app: lab5-sources
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: lab5-sources
+  namespace: ds-workshop-lab5
+spec:
+@ROUTE_HOST@  to:
+    kind: Service
+    name: lab5-sources
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab5-client-files
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: workspaces-config
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: file
+    controller.devfile.io/mount-path: /opt/workshop-baseline
+data:
+  settings.xml: |
+    <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+      <mirrors>
+        <mirror>
+          <id>lab5-mirror</id>
+          <mirrorOf>*</mirrorOf>
+          <url>http://lab5-mirror.ds-workshop-lab5.svc.cluster.local:8080/maven/</url>
+        </mirror>
+      </mirrors>
+    </settings>
+  .npmrc: |
+    registry=http://lab5-mirror.ds-workshop-lab5.svc.cluster.local:8080/npm/
+  pip.conf: |
+    [global]
+    index-url = http://lab5-mirror.ds-workshop-lab5.svc.cluster.local:8080/pypi/simple/
+    trusted-host = lab5-mirror.ds-workshop-lab5.svc.cluster.local
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab5-client-env
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: workspaces-config
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: env
+data:
+  NPM_CONFIG_USERCONFIG: /opt/workshop-baseline/.npmrc
+  PIP_CONFIG_FILE: /opt/workshop-baseline/pip.conf
+  COPILOT_CUSTOM_INSTRUCTIONS_DIRS: /.agent

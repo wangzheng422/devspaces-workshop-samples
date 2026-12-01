@@ -1,0 +1,28 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: lab5-build-udi-live
+  namespace: ds-workshop-lab5
+spec:
+  pipelineRef:
+    name: lab5-build-udi
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  params:
+  - name: BASE_IMAGE
+    value: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+  - name: IMAGE
+    value: image-registry.openshift-image-registry.svc:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+  workspaces:
+  - name: source
+    configMap:
+      name: lab5-udi-source
+      items:
+      - key: Containerfile
+        path: Containerfile
+  - name: dockerconfig
+    secret:
+      secretName: lab5-registry-dockerconfig
+      items:
+      - key: .dockerconfigjson
+        path: config.json

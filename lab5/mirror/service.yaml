@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab5-mirror
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab5-mirror
+  template:
+    metadata:
+      labels:
+        app: lab5-mirror
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: mirror
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          image: registry.access.redhat.com/ubi9/python-312@sha256:79ef37b5bd6a50bf0899f7d745706a4a57206ee7ce87c13b9870f351a5b8f361
+          command: ["python3", "-B", "/opt/lab5-mirror/server.py"]
+          env:
+            - name: MIRROR_PUBLIC_BASE
+              value: http://lab5-mirror.ds-workshop-lab5.svc.cluster.local:8080
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          volumeMounts:
+            - name: source
+              mountPath: /opt/lab5-mirror
+              readOnly: true
+      volumes:
+        - name: source
+          configMap:
+            name: lab5-mirror-source
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab5-mirror
+spec:
+  selector:
+    app: lab5-mirror
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
