@@ -1,0 +1,5 @@
+Looking in indexes: http://packages.example.invalid:8080/pypi/simple/
+Collecting lab5-workspace-baseline==1.0.0
+  Downloading lab5_workspace_baseline-1.0.0-py3-none-any.whl (1.2 kB)
+Saved /tmp/lab5-probe.yCcGsk/lab5_workspace_baseline-1.0.0-py3-none-any.whl
+Successfully downloaded lab5-workspace-baseline

@@ -1,0 +1,16 @@
+[INFO] Scanning for projects...
+[INFO] Downloading from lab5-mirror: http://packages.example.invalid:8080/maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.pom
+[INFO] Downloaded from lab5-mirror: http://packages.example.invalid:8080/maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.pom (211 B at 857 B/s)
+[INFO] Downloading from lab5-mirror: http://packages.example.invalid:8080/maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.jar
+[INFO] Downloaded from lab5-mirror: http://packages.example.invalid:8080/maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.jar (321 B at 54 kB/s)
+[INFO]
+[INFO] ------------------< com.example.lab5:consumer-probe >-------------------
+[INFO] Building consumer-probe 1.0.0
+[INFO]   from probe-pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.537 s
+[INFO] Finished at: 2026-12-01T14:06:51Z
+[INFO] ------------------------------------------------------------------------

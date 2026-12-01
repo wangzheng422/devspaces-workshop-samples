@@ -1,0 +1,16 @@
+schemaVersion: 2.2.2
+metadata:
+  name: lab5-b-team
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi9-latest
+      mountSources: true
+      sourceMapping: /projects
+      memoryLimit: 4Gi
+      cpuLimit: 2000m
+      env:
+        - name: LAB5_TOOLCHAIN
+          value: team-owned

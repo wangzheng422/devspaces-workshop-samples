@@ -1,0 +1,12 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  name: cluster
+spec:
+  identityProviders:
+  - htpasswd:
+      fileData:
+        name: workshop-lab5-htpasswd
+    mappingMethod: claim
+    name: workshop-lab5-htpasswd
+    type: HTPasswd

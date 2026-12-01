@@ -1,0 +1,7 @@
+{
+  "deployment": 1,
+  "service": 1,
+  "route": 3,
+  "persistentvolumeclaim": 0,
+  "devworkspacerouting": 1
+}

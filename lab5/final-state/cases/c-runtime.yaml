@@ -1,0 +1,1201 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  name: lab5-c-enterprise
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    controller.devfile.io/creator: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    kubernetes.io/metadata.name: lab5-c-enterprise
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: lab5-c-enterprise
+      projects:
+        - name: lab5-a
+          clonePath: lab5-a
+          git:
+            remotes:
+              origin: http://git-fixtures.example.invalid:8080/a.git
+            checkoutFrom:
+              remote: origin
+              revision: 8d61dd72923069a446fbda08739272f64c69e438
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+            mountSources: true
+            sourceMapping: /projects
+            memoryLimit: 4Gi
+            cpuLimit: 2000m
+            env:
+              - name: LAB5_TOOLCHAIN
+                value: enterprise-template
+      commands:
+        - id: verify-template
+          exec:
+            label: Verify Lab 5 enterprise template
+            component: tools
+            workingDir: /projects/lab5-a
+            commandLine: test "$(cat marker.txt)" = LAB5_A_NO_DEVFILE && test "$(git rev-parse HEAD)" = 8d61dd72923069a446fbda08739272f64c69e438 && copilot --version && echo LAB5_TEMPLATE_VERIFIED | tee .lab5-template-verified
+            group:
+              kind: run
+              isDefault: true
+    che.eclipse.org/devfile-source: |
+      url:
+        location: http://git-fixtures.example.invalid:8080/enterprise.devfile.yaml
+      factory:
+        params: >-
+          storageType=ephemeral&url=http://git-fixtures.example.invalid:8080/enterprise.devfile.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-01T14:07:43.650Z'
+    controller.devfile.io/started-at: '1796134102821'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-lab5-c-enterprise
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    commands:
+    - exec:
+        commandLine: test "$(cat marker.txt)" = LAB5_A_NO_DEVFILE && test "$(git rev-parse HEAD)" = 8d61dd72923069a446fbda08739272f64c69e438
+          && copilot --version && echo LAB5_TEMPLATE_VERIFIED | tee .lab5-template-verified
+        component: tools
+        group:
+          isDefault: true
+          kind: run
+        label: Verify Lab 5 enterprise template
+        workingDir: /projects/lab5-a
+      id: verify-template
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        cpuLimit: 2000m
+        env:
+        - name: LAB5_TOOLCHAIN
+          value: enterprise-template
+        - name: HOST_USERS
+          value: 'true'
+        image: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+        memoryLimit: 4Gi
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+    projects:
+    - clonePath: lab5-a
+      git:
+        checkoutFrom:
+          remote: origin
+          revision: 8d61dd72923069a446fbda08739272f64c69e438
+        remotes:
+          origin: http://git-fixtures.example.invalid:8080/a.git
+      name: lab5-a
+status:
+  phase: Running
+  mainUrl: https://devspaces.apps.example.invalid/workshop-lab5-a/lab5-c-enterprise/3100/
+  devworkspaceId: workspacefb6a6488a63049a2
+  conditions:
+  - lastTransitionTime: '2026-12-01T14:07:43Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-01T14:07:43Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-01T14:07:43Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-01T14:07:44Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-01T14:07:44Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-01T14:07:44Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-01T14:08:20Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-01T14:08:22Z'
+    status: 'True'
+    type: Ready
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: workspacefb6a6488a63049a2-db66955ff-575fj
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    controller.devfile.io/creator: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+    controller.devfile.io/devworkspace_name: lab5-c-enterprise
+    pod-template-hash: db66955ff
+  ownerReferences:
+  - apiVersion: apps/v1
+    kind: ReplicaSet
+    name: workspacefb6a6488a63049a2-db66955ff
+spec:
+  containers:
+  - env:
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: PROJECT_SOURCE
+      value: /projects/lab5-a
+    - name: DEVWORKSPACE_COMPONENT_NAME
+      value: tools
+    - name: CHE_DASHBOARD_URL
+      value: https://devspaces.apps.example.invalid
+    - name: CHE_PLUGIN_REGISTRY_URL
+      value: https://devspaces.apps.example.invalid/plugin-registry/v3
+    - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+      value: http://plugin-registry.service.example.invalid:8080/v3
+    - name: CLUSTER_CONSOLE_URL
+      value: https://console-openshift-console.apps.example.invalid
+    - name: CLUSTER_CONSOLE_TITLE
+      value: OpenShift console
+    - name: OPENVSX_REGISTRY_URL
+    - name: LAB5_TOOLCHAIN
+      value: enterprise-template
+    - name: HOST_USERS
+      value: 'true'
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-lab5-a-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: lab5-c-enterprise
+    - name: DEVWORKSPACE_ID
+      value: workspacefb6a6488a63049a2
+    - name: DEVWORKSPACE_CREATOR
+      value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - configMapRef:
+        name: lab5-client-env
+    image: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+    imagePullPolicy: Always
+    lifecycle:
+      postStart:
+        exec:
+          command:
+          - /bin/sh
+          - -c
+          - |
+            {
+            nohup /checode/entrypoint-volume.sh > /checode/entrypoint-logs.txt 2>&1 &
+            } 1>/tmp/poststart-stdout.txt 2>/tmp/poststart-stderr.txt
+    name: tools
+    ports:
+    - containerPort: 3100
+      name: che-code
+      protocol: TCP
+    - containerPort: 13131
+      name: code-redirect-1
+      protocol: TCP
+    - containerPort: 13132
+      name: code-redirect-2
+      protocol: TCP
+    - containerPort: 13133
+      name: code-redirect-3
+      protocol: TCP
+    resources:
+      limits:
+        cpu: 2500m
+        memory: 5Gi
+      requests:
+        cpu: 2500m
+        memory: 384Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000830000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /.agent
+      name: lab5-agent-release
+      readOnly: true
+    - mountPath: /opt/workshop-baseline
+      name: lab5-client-files
+      readOnly: true
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /opt/workshop-lab5-secret
+      name: lab5-demo-package-secret
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-2xws9
+      readOnly: true
+  - image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    imagePullPolicy: IfNotPresent
+    name: che-gateway
+    resources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000830000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/traefik
+      name: che-gateway
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-2xws9
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  imagePullSecrets:
+  - name: workspacefb6a6488a63049a2-sa-dockercfg-89dxm
+  initContainers:
+  - env:
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-lab5-a-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: lab5-c-enterprise
+    - name: DEVWORKSPACE_ID
+      value: workspacefb6a6488a63049a2
+    - name: DEVWORKSPACE_CREATOR
+      value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - configMapRef:
+        name: lab5-client-env
+    image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    imagePullPolicy: Always
+    name: project-clone
+    resources:
+      limits:
+        cpu: '1'
+        memory: 1Gi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      capabilities:
+        drop:
+        - KILL
+        - MKNOD
+      runAsNonRoot: true
+      runAsUser: 1000830000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /.agent
+      name: lab5-agent-release
+      readOnly: true
+    - mountPath: /opt/workshop-baseline
+      name: lab5-client-files
+      readOnly: true
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /opt/workshop-lab5-secret
+      name: lab5-demo-package-secret
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-2xws9
+      readOnly: true
+  - command:
+    - /entrypoint-init-container.sh
+    env:
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: PROJECT_SOURCE
+      value: /projects/lab5-a
+    - name: DEVWORKSPACE_COMPONENT_NAME
+      value: che-code-injector
+    - name: CHE_DASHBOARD_URL
+      value: https://devspaces.apps.example.invalid
+    - name: CHE_PLUGIN_REGISTRY_URL
+      value: https://devspaces.apps.example.invalid/plugin-registry/v3
+    - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+      value: http://plugin-registry.service.example.invalid:8080/v3
+    - name: CLUSTER_CONSOLE_URL
+      value: https://console-openshift-console.apps.example.invalid
+    - name: CLUSTER_CONSOLE_TITLE
+      value: OpenShift console
+    - name: OPENVSX_REGISTRY_URL
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-lab5-a-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: lab5-c-enterprise
+    - name: DEVWORKSPACE_ID
+      value: workspacefb6a6488a63049a2
+    - name: DEVWORKSPACE_CREATOR
+      value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - configMapRef:
+        name: lab5-client-env
+    image: registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+    imagePullPolicy: Always
+    name: che-code-injector
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 30m
+        memory: 32Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000830000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /.agent
+      name: lab5-agent-release
+      readOnly: true
+    - mountPath: /opt/workshop-baseline
+      name: lab5-client-files
+      readOnly: true
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /opt/workshop-lab5-secret
+      name: lab5-demo-package-secret
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-2xws9
+      readOnly: true
+  nodeName: node.example.invaliddemo
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000830000
+    seLinuxOptions:
+      level: s0:c29,c9
+  serviceAccount: workspacefb6a6488a63049a2-sa
+  serviceAccountName: workspacefb6a6488a63049a2-sa
+  terminationGracePeriodSeconds: 10
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - configMap:
+      defaultMode: 493
+      name: devworkspace-ssh-askpass
+    name: ssh-askpass
+  - configMap:
+      defaultMode: 292
+      name: ca-certs-merged
+    name: ca-certs-merged
+  - configMap:
+      defaultMode: 416
+      name: lab5-agent-release
+    name: lab5-agent-release
+  - configMap:
+      defaultMode: 416
+      name: lab5-client-files
+    name: lab5-client-files
+  - name: che-server-cert
+    secret:
+      defaultMode: 416
+      secretName: che-server-cert
+  - name: lab5-demo-package-secret
+    secret:
+      defaultMode: 416
+      secretName: lab5-demo-package-secret
+  - name: user-profile
+    secret:
+      defaultMode: 416
+      secretName: user-profile
+  - emptyDir: {}
+    name: checode
+  - emptyDir: {}
+    name: projects
+  - configMap:
+      defaultMode: 420
+      name: workspacefb6a6488a63049a2-metadata
+      optional: true
+    name: workspace-metadata
+  - configMap:
+      defaultMode: 420
+      name: workspacefb6a6488a63049a2-route
+    name: che-gateway
+  - name: kube-api-access-2xws9
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  phase: Running
+  containerStatuses:
+  - name: che-gateway
+    image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    imageID: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    ready: true
+    restartCount: 0
+  - name: tools
+    image: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+    imageID: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+    ready: true
+    restartCount: 0
+  initContainerStatuses:
+  - name: project-clone
+    image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    imageID: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    ready: true
+    restartCount: 0
+  - name: che-code-injector
+    image: registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+    imageID: registry.redhat.io/devspaces/code-rhel9@sha256:565de8098ba591e37d42250aa4353adb94f138112ff5ddb2530f905f697b938f
+    ready: true
+    restartCount: 0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workspacefb6a6488a63049a2
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    controller.devfile.io/creator: beb50179-4fa0-4c4d-b539-45bb8218ee37
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+    controller.devfile.io/devworkspace_name: lab5-c-enterprise
+  ownerReferences:
+  - apiVersion: workspace.devfile.io/v1alpha2
+    kind: DevWorkspace
+    name: lab5-c-enterprise
+spec:
+  progressDeadlineSeconds: 300
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        controller.devfile.io/creator: beb50179-4fa0-4c4d-b539-45bb8218ee37
+        controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+        controller.devfile.io/devworkspace_name: lab5-c-enterprise
+      name: workspacefb6a6488a63049a2
+      namespace: workshop-lab5-a-devspaces
+    spec:
+      containers:
+      - env:
+        - name: PROJECTS_ROOT
+          value: /projects
+        - name: PROJECT_SOURCE
+          value: /projects/lab5-a
+        - name: DEVWORKSPACE_COMPONENT_NAME
+          value: tools
+        - name: CHE_DASHBOARD_URL
+          value: https://devspaces.apps.example.invalid
+        - name: CHE_PLUGIN_REGISTRY_URL
+          value: https://devspaces.apps.example.invalid/plugin-registry/v3
+        - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+          value: http://plugin-registry.service.example.invalid:8080/v3
+        - name: CLUSTER_CONSOLE_URL
+          value: https://console-openshift-console.apps.example.invalid
+        - name: CLUSTER_CONSOLE_TITLE
+          value: OpenShift console
+        - name: OPENVSX_REGISTRY_URL
+        - name: LAB5_TOOLCHAIN
+          value: enterprise-template
+        - name: HOST_USERS
+          value: 'true'
+        - name: DEVWORKSPACE_NAMESPACE
+          value: workshop-lab5-a-devspaces
+        - name: DEVWORKSPACE_NAME
+          value: lab5-c-enterprise
+        - name: DEVWORKSPACE_ID
+          value: workspacefb6a6488a63049a2
+        - name: DEVWORKSPACE_CREATOR
+          value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+        - name: DEVWORKSPACE_IDLE_TIMEOUT
+          value: 15m
+        - name: SSH_ASKPASS
+          value: /.ssh-askpass/ssh-askpass.sh
+        - name: DISPLAY
+          value: :0
+        - name: DEVWORKSPACE_METADATA
+          value: /devworkspace-metadata
+        - name: DEVWORKSPACE_FLATTENED_DEVFILE
+          value: /devworkspace-metadata/flattened.devworkspace.yaml
+        - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+          value: /devworkspace-metadata/original.devworkspace.yaml
+        envFrom:
+        - configMapRef:
+            name: che-user-settings
+        - configMapRef:
+            name: lab5-client-env
+        image: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+        imagePullPolicy: Always
+        lifecycle:
+          postStart:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - |
+                {
+                nohup /checode/entrypoint-volume.sh > /checode/entrypoint-logs.txt 2>&1 &
+                } 1>/tmp/poststart-stdout.txt 2>/tmp/poststart-stderr.txt
+        name: tools
+        ports:
+        - containerPort: 3100
+          name: che-code
+          protocol: TCP
+        - containerPort: 13131
+          name: code-redirect-1
+          protocol: TCP
+        - containerPort: 13132
+          name: code-redirect-2
+          protocol: TCP
+        - containerPort: 13133
+          name: code-redirect-3
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 2500m
+            memory: 5Gi
+          requests:
+            memory: 384Mi
+        securityContext:
+          allowPrivilegeEscalation: true
+          capabilities:
+            add:
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /checode
+          name: checode
+        - mountPath: /projects
+          name: projects
+        - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+          name: ca-certs-merged
+          readOnly: true
+          subPath: tls-ca-bundle.pem
+        - mountPath: /.agent
+          name: lab5-agent-release
+          readOnly: true
+        - mountPath: /opt/workshop-baseline
+          name: lab5-client-files
+          readOnly: true
+        - mountPath: /tmp/che/secret/
+          name: che-server-cert
+          readOnly: true
+        - mountPath: /opt/workshop-lab5-secret
+          name: lab5-demo-package-secret
+          readOnly: true
+        - mountPath: /config/user/profile
+          name: user-profile
+          readOnly: true
+        - mountPath: /.ssh-askpass/ssh-askpass.sh
+          name: ssh-askpass
+          readOnly: true
+          subPath: ssh-askpass.sh
+        - mountPath: /devworkspace-metadata
+          name: workspace-metadata
+          readOnly: true
+      - image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+        imagePullPolicy: IfNotPresent
+        name: che-gateway
+        resources:
+          limits:
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: true
+          capabilities:
+            add:
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/traefik
+          name: che-gateway
+        - mountPath: /.ssh-askpass/ssh-askpass.sh
+          name: ssh-askpass
+          readOnly: true
+          subPath: ssh-askpass.sh
+        - mountPath: /devworkspace-metadata
+          name: workspace-metadata
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      imagePullSecrets:
+      - name: workspacefb6a6488a63049a2-sa-dockercfg-89dxm
+      initContainers:
+      - env:
+        - name: DEVWORKSPACE_NAMESPACE
+          value: workshop-lab5-a-devspaces
+        - name: DEVWORKSPACE_NAME
+          value: lab5-c-enterprise
+        - name: DEVWORKSPACE_ID
+          value: workspacefb6a6488a63049a2
+        - name: DEVWORKSPACE_CREATOR
+          value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+        - name: DEVWORKSPACE_IDLE_TIMEOUT
+          value: 15m
+        - name: SSH_ASKPASS
+          value: /.ssh-askpass/ssh-askpass.sh
+        - name: DISPLAY
+          value: :0
+        - name: PROJECTS_ROOT
+          value: /projects
+        - name: DEVWORKSPACE_METADATA
+          value: /devworkspace-metadata
+        - name: DEVWORKSPACE_FLATTENED_DEVFILE
+          value: /devworkspace-metadata/flattened.devworkspace.yaml
+        - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+          value: /devworkspace-metadata/original.devworkspace.yaml
+        envFrom:
+        - configMapRef:
+            name: che-user-settings
+        - configMapRef:
+            name: lab5-client-env
+        image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+        imagePullPolicy: Always
+        name: project-clone
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /projects
+          name: projects
+        - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+          name: ca-certs-merged
+          readOnly: true
+          subPath: tls-ca-bundle.pem
+        - mountPath: /.agent
+          name: lab5-agent-release
+          readOnly: true
+        - mountPath: /opt/workshop-baseline
+          name: lab5-client-files
+          readOnly: true
+        - mountPath: /tmp/che/secret/
+          name: che-server-cert
+          readOnly: true
+        - mountPath: /opt/workshop-lab5-secret
+          name: lab5-demo-package-secret
+          readOnly: true
+        - mountPath: /config/user/profile
+          name: user-profile
+          readOnly: true
+        - mountPath: /.ssh-askpass/ssh-askpass.sh
+          name: ssh-askpass
+          readOnly: true
+          subPath: ssh-askpass.sh
+        - mountPath: /devworkspace-metadata
+          name: workspace-metadata
+          readOnly: true
+      - command:
+        - /entrypoint-init-container.sh
+        env:
+        - name: PROJECTS_ROOT
+          value: /projects
+        - name: PROJECT_SOURCE
+          value: /projects/lab5-a
+        - name: DEVWORKSPACE_COMPONENT_NAME
+          value: che-code-injector
+        - name: CHE_DASHBOARD_URL
+          value: https://devspaces.apps.example.invalid
+        - name: CHE_PLUGIN_REGISTRY_URL
+          value: https://devspaces.apps.example.invalid/plugin-registry/v3
+        - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+          value: http://plugin-registry.service.example.invalid:8080/v3
+        - name: CLUSTER_CONSOLE_URL
+          value: https://console-openshift-console.apps.example.invalid
+        - name: CLUSTER_CONSOLE_TITLE
+          value: OpenShift console
+        - name: OPENVSX_REGISTRY_URL
+        - name: DEVWORKSPACE_NAMESPACE
+          value: workshop-lab5-a-devspaces
+        - name: DEVWORKSPACE_NAME
+          value: lab5-c-enterprise
+        - name: DEVWORKSPACE_ID
+          value: workspacefb6a6488a63049a2
+        - name: DEVWORKSPACE_CREATOR
+          value: beb50179-4fa0-4c4d-b539-45bb8218ee37
+        - name: DEVWORKSPACE_IDLE_TIMEOUT
+          value: 15m
+        - name: SSH_ASKPASS
+          value: /.ssh-askpass/ssh-askpass.sh
+        - name: DISPLAY
+          value: :0
+        - name: DEVWORKSPACE_METADATA
+          value: /devworkspace-metadata
+        - name: DEVWORKSPACE_FLATTENED_DEVFILE
+          value: /devworkspace-metadata/flattened.devworkspace.yaml
+        - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+          value: /devworkspace-metadata/original.devworkspace.yaml
+        envFrom:
+        - configMapRef:
+            name: che-user-settings
+        - configMapRef:
+            name: lab5-client-env
+        image: registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+        imagePullPolicy: Always
+        name: che-code-injector
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 30m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: true
+          capabilities:
+            add:
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /checode
+          name: checode
+        - mountPath: /projects
+          name: projects
+        - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+          name: ca-certs-merged
+          readOnly: true
+          subPath: tls-ca-bundle.pem
+        - mountPath: /.agent
+          name: lab5-agent-release
+          readOnly: true
+        - mountPath: /opt/workshop-baseline
+          name: lab5-client-files
+          readOnly: true
+        - mountPath: /tmp/che/secret/
+          name: che-server-cert
+          readOnly: true
+        - mountPath: /opt/workshop-lab5-secret
+          name: lab5-demo-package-secret
+          readOnly: true
+        - mountPath: /config/user/profile
+          name: user-profile
+          readOnly: true
+        - mountPath: /.ssh-askpass/ssh-askpass.sh
+          name: ssh-askpass
+          readOnly: true
+          subPath: ssh-askpass.sh
+        - mountPath: /devworkspace-metadata
+          name: workspace-metadata
+          readOnly: true
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: workspacefb6a6488a63049a2-sa
+      serviceAccountName: workspacefb6a6488a63049a2-sa
+      terminationGracePeriodSeconds: 10
+      volumes:
+      - configMap:
+          defaultMode: 493
+          name: devworkspace-ssh-askpass
+        name: ssh-askpass
+      - configMap:
+          defaultMode: 292
+          name: ca-certs-merged
+        name: ca-certs-merged
+      - configMap:
+          defaultMode: 416
+          name: lab5-agent-release
+        name: lab5-agent-release
+      - configMap:
+          defaultMode: 416
+          name: lab5-client-files
+        name: lab5-client-files
+      - name: che-server-cert
+        secret:
+          defaultMode: 416
+          secretName: che-server-cert
+      - name: lab5-demo-package-secret
+        secret:
+          defaultMode: 416
+          secretName: lab5-demo-package-secret
+      - name: user-profile
+        secret:
+          defaultMode: 416
+          secretName: user-profile
+      - emptyDir: {}
+        name: checode
+      - emptyDir: {}
+        name: projects
+      - configMap:
+          defaultMode: 420
+          name: workspacefb6a6488a63049a2-metadata
+          optional: true
+        name: workspace-metadata
+      - configMap:
+          defaultMode: 420
+          name: workspacefb6a6488a63049a2-route
+        name: che-gateway
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workspacefb6a6488a63049a2-service
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    app.kubernetes.io/component: exposure
+    app.kubernetes.io/name: devspaces
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  ownerReferences:
+  - apiVersion: controller.devfile.io/v1alpha1
+    kind: DevWorkspaceRouting
+    name: routing-workspacefb6a6488a63049a2
+spec:
+  clusterIP: 192.0.2.10
+  clusterIPs:
+  - 192.0.2.10
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: ws-route
+    port: 3030
+    protocol: TCP
+    targetPort: 3030
+  - name: code-redirect-1
+    port: 13131
+    protocol: TCP
+    targetPort: 13131
+  - name: code-redirect-2
+    port: 13132
+    protocol: TCP
+    targetPort: 13132
+  - name: code-redirect-3
+    port: 13133
+    protocol: TCP
+    targetPort: 13133
+  selector:
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  sessionAffinity: None
+  type: ClusterIP
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: workspacefb6a6488a63049a2-tools-13131-code-redirect-1
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  ownerReferences:
+  - apiVersion: controller.devfile.io/v1alpha1
+    kind: DevWorkspaceRouting
+    name: routing-workspacefb6a6488a63049a2
+spec:
+  host: workshop-lab5-a-lab5-c-enterprise-code-redirect-1.apps.example.invalid
+  port:
+    targetPort: 13131
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: workspacefb6a6488a63049a2-service
+    weight: 100
+  wildcardPolicy: None
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: workspacefb6a6488a63049a2-tools-13132-code-redirect-2
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  ownerReferences:
+  - apiVersion: controller.devfile.io/v1alpha1
+    kind: DevWorkspaceRouting
+    name: routing-workspacefb6a6488a63049a2
+spec:
+  host: workshop-lab5-a-lab5-c-enterprise-code-redirect-2.apps.example.invalid
+  port:
+    targetPort: 13132
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: workspacefb6a6488a63049a2-service
+    weight: 100
+  wildcardPolicy: None
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: workspacefb6a6488a63049a2-tools-13133-code-redirect-3
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  ownerReferences:
+  - apiVersion: controller.devfile.io/v1alpha1
+    kind: DevWorkspaceRouting
+    name: routing-workspacefb6a6488a63049a2
+spec:
+  host: workshop-lab5-a-lab5-c-enterprise-code-redirect-3.apps.example.invalid
+  port:
+    targetPort: 13133
+  tls:
+    insecureEdgeTerminationPolicy: Redirect
+    termination: edge
+  to:
+    kind: Service
+    name: workspacefb6a6488a63049a2-service
+    weight: 100
+  wildcardPolicy: None
+---
+apiVersion: controller.devfile.io/v1alpha1
+kind: DevWorkspaceRouting
+metadata:
+  name: routing-workspacefb6a6488a63049a2
+  namespace: workshop-lab5-a-devspaces
+  labels:
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  annotations:
+    controller.devfile.io/devworkspace-started: 'true'
+  ownerReferences:
+  - apiVersion: workspace.devfile.io/v1alpha2
+    kind: DevWorkspace
+    name: lab5-c-enterprise
+spec:
+  devworkspaceId: workspacefb6a6488a63049a2
+  endpoints:
+    tools:
+    - attributes:
+        cookiesAuthEnabled: true
+        discoverable: false
+        type: main
+        urlRewriteSupported: true
+      exposure: public
+      name: che-code
+      protocol: https
+      secure: true
+      targetPort: 3100
+    - attributes:
+        discoverable: false
+        urlRewriteSupported: false
+      exposure: public
+      name: code-redirect-1
+      protocol: https
+      targetPort: 13131
+    - attributes:
+        discoverable: false
+        urlRewriteSupported: false
+      exposure: public
+      name: code-redirect-2
+      protocol: https
+      targetPort: 13132
+    - attributes:
+        discoverable: false
+        urlRewriteSupported: false
+      exposure: public
+      name: code-redirect-3
+      protocol: https
+      targetPort: 13133
+  podSelector:
+    controller.devfile.io/devworkspace_id: workspacefb6a6488a63049a2
+  routingClass: che

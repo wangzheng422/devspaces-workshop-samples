@@ -1,0 +1,14 @@
+{
+  "revisions": {
+    "a": "8d61dd72923069a446fbda08739272f64c69e438",
+    "b": "20874e42a7d6fbf6194576bb8bdd924cf44583dc",
+    "instructions": "bbe1955220cd7cc59cfa9d9c90976a6da40568b6"
+  },
+  "urls": {
+    "a": "http://git-fixtures.example.invalid:8080/a.git",
+    "b": "http://git-fixtures.example.invalid:8080/b.git",
+    "instructions": "http://git-fixtures.example.invalid:8080/instructions.git",
+    "enterpriseDevfile": "http://git-fixtures.example.invalid:8080/enterprise.devfile.yaml"
+  },
+  "aContainsDevfile": false
+}

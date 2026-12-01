@@ -1,0 +1,82 @@
+{
+  "platform": {
+    "openshift": "4.22.22",
+    "devSpaces": "3.31.5",
+    "devWorkspaceOperator": "1.0.0"
+  },
+  "build": {
+    "result": "Succeeded",
+    "image": "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+    "copilotCli": "1.0.117"
+  },
+  "cases": {
+    "a-before": {
+      "namespace": "workshop-lab5-a-devspaces",
+      "workspace": "a-qoqy",
+      "image": "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a",
+      "phase": "Running",
+      "git_revision": "8d61dd72923069a446fbda08739272f64c69e438",
+      "marker": "LAB5_A_NO_DEVFILE"
+    },
+    "a-after": {
+      "namespace": "workshop-lab5-a-devspaces",
+      "workspace": "a-etoc",
+      "image": "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+      "phase": "Running",
+      "git_revision": "8d61dd72923069a446fbda08739272f64c69e438",
+      "marker": "LAB5_A_NO_DEVFILE"
+    },
+    "b": {
+      "namespace": "workshop-lab5-b-devspaces",
+      "workspace": "b-fqak",
+      "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+      "phase": "Running",
+      "git_revision": "20874e42a7d6fbf6194576bb8bdd924cf44583dc",
+      "marker": "LAB5_B_TEAM_DEVFILE"
+    },
+    "c": {
+      "namespace": "workshop-lab5-a-devspaces",
+      "workspace": "lab5-c-enterprise",
+      "image": "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+      "phase": "Running",
+      "git_revision": "8d61dd72923069a446fbda08739272f64c69e438",
+      "marker": "LAB5_A_NO_DEVFILE"
+    }
+  },
+  "rawTemplate": {
+    "result": "verified",
+    "source": "Raw Devfile with explicit projects"
+  },
+  "twoUserConfig": {
+    "users": [
+      "workshop-lab5-a-devspaces",
+      "workshop-lab5-b-devspaces"
+    ],
+    "readOnly": true,
+    "agentRevision": "bbe1955220cd7cc59cfa9d9c90976a6da40568b6",
+    "agentFileSha256": "786fab09978816b5ba2c54ab02f105edd35ce4ba1b7a73f35b59c00e173085d3"
+  },
+  "fileSecret": {
+    "a-after": {
+      "namespace": "workshop-lab5-a-devspaces",
+      "secretName": "lab5-demo-package-secret",
+      "mountFile": "/opt/workshop-lab5-secret/package-auth.conf",
+      "secretFound": true,
+      "fileFound": true,
+      "dataScope": "synthetic only"
+    },
+    "b": {
+      "namespace": "workshop-lab5-b-devspaces",
+      "secretName": "lab5-demo-package-secret",
+      "mountFile": "/opt/workshop-lab5-secret/package-auth.conf",
+      "secretFound": false,
+      "fileFound": false,
+      "dataScope": "synthetic only"
+    }
+  },
+  "packageFixture": {
+    "maven": true,
+    "npm": true,
+    "pip": true
+  }
+}

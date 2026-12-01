@@ -1,0 +1,91 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: lab5-build-udi-live
+  namespace: ds-workshop-lab5
+  labels:
+    tekton.dev/pipeline: lab5-build-udi
+spec:
+  params:
+  - name: BASE_IMAGE
+    value: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+  - name: IMAGE
+    value: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+  pipelineRef:
+    name: lab5-build-udi
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  timeouts:
+    pipeline: 1h0m0s
+  workspaces:
+  - configMap:
+      items:
+      - key: Containerfile
+        path: Containerfile
+      name: lab5-udi-source
+    name: source
+  - name: dockerconfig
+    secret:
+      items:
+      - key: .dockerconfigjson
+        path: config.json
+      secretName: lab5-registry-dockerconfig
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-01T13:59:55Z'
+    message: 'Tasks Completed: 1 (Failed: 0, Cancelled 0), Skipped: 0'
+    reason: Succeeded
+    status: 'True'
+    type: Succeeded
+  results:
+  - name: IMAGE_DIGEST
+    value: sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b
+  pipelineSpec:
+    description: Build the Lab 5 tools image and push it to the integrated registry.
+    params:
+    - default: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+      description: Base UDI reference pinned by SHA-256.
+      name: BASE_IMAGE
+      type: string
+    - default: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+      description: Destination repository and tag writable by the build service account.
+      name: IMAGE
+      type: string
+    results:
+    - description: SHA-256 of the pushed image manifest.
+      name: IMAGE_DIGEST
+      value: $(tasks.build-image.results.IMAGE_DIGEST)
+    tasks:
+    - name: build-image
+      params:
+      - name: IMAGE
+        value: registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+      - name: DOCKERFILE
+        value: ./Containerfile
+      - name: BUILD_EXTRA_ARGS
+        value: --build-arg BASE_IMAGE=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+      taskRef:
+        params:
+        - name: kind
+          value: task
+        - name: namespace
+          value: openshift-pipelines
+        - name: name
+          value: buildah
+        resolver: cluster
+      workspaces:
+      - name: source
+        workspace: source
+      - name: dockerconfig
+        workspace: dockerconfig
+    workspaces:
+    - description: The Lab 5 Containerfile and scripts directory.
+      name: source
+    - description: Registry credentials for Buildah if supplied separately.
+      name: dockerconfig
+      optional: true
+  childReferences:
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: lab5-build-udi-live-build-image
+    pipelineTaskName: build-image

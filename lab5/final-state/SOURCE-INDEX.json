@@ -1,0 +1,151 @@
+{
+  "platform/checluster-before.yaml": [
+    "oc -n openshift-devspaces get checluster devspaces -o json"
+  ],
+  "platform/checluster-after.yaml": [
+    "oc -n openshift-devspaces get checluster devspaces -o json"
+  ],
+  "platform/registry.yaml": [
+    "oc get configs.imageregistry.operator.openshift.io cluster -o json"
+  ],
+  "platform/devworkspace-operator.yaml": [
+    "oc get DevWorkspaceOperatorConfig in the OpenShift operator and Dev Spaces namespaces"
+  ],
+  "platform/versions.json": [
+    "oc get clusterversion and the Dev Spaces / DevWorkspace CSVs"
+  ],
+  "platform/shared-configmaps.yaml": [
+    "oc -n openshift-devspaces get configmap lab5-client-files lab5-client-env lab5-agent-release -o json"
+  ],
+  "git/instructions.md": [
+    "git show HEAD:AGENTS.md on the HTTP-served instructions repository",
+    "oc -n openshift-devspaces get configmap lab5-agent-release -o json",
+    "cat /.agent/AGENTS.md in both IDE containers"
+  ],
+  "cases/a-after-configmaps.yaml": [
+    "oc -n workshop-lab5-a-devspaces get configmap lab5-client-files lab5-client-env lab5-agent-release -o json"
+  ],
+  "cases/b-configmaps.yaml": [
+    "oc -n workshop-lab5-b-devspaces get configmap lab5-client-files lab5-client-env lab5-agent-release -o json"
+  ],
+  "cases/c-configmaps.yaml": [
+    "oc -n workshop-lab5-a-devspaces get configmap lab5-client-files lab5-client-env lab5-agent-release -o json"
+  ],
+  "platform/auth-provider.yaml": [
+    "oc get oauth cluster -o json, projected to the test provider"
+  ],
+  "platform/secret-shapes.yaml": [
+    "oc get secret by namespace and name; only metadata, type and data key names captured"
+  ],
+  "platform/access.yaml": [
+    "oc get namespace ds-workshop-lab5 -o json",
+    "oc -n ds-workshop-lab5 get serviceaccount pipeline and RoleBindings -o json"
+  ],
+  "build/pipeline.yaml": [
+    "oc -n ds-workshop-lab5 get pipeline lab5-build-udi -o json"
+  ],
+  "build/pipelinerun.yaml": [
+    "oc -n ds-workshop-lab5 get pipelinerun lab5-build-udi-live -o json"
+  ],
+  "build/taskrun.yaml": [
+    "oc -n ds-workshop-lab5 get taskrun lab5-build-udi-live-build-image -o json"
+  ],
+  "build/buildah-task.yaml": [
+    "oc -n openshift-pipelines get task buildah -o json"
+  ],
+  "build/build-pod.yaml": [
+    "oc -n ds-workshop-lab5 get pod -l tekton.dev/pipelineRun=lab5-build-udi-live -o json"
+  ],
+  "build/source-configmap.yaml": [
+    "oc -n ds-workshop-lab5 get configmap lab5-udi-source -o json"
+  ],
+  "build/Containerfile": [
+    "lab5-udi-source ConfigMap data.Containerfile"
+  ],
+  "build/buildah.log": [
+    "oc -n ds-workshop-lab5 logs pod/lab5-build-udi-live-build-image-pod -c step-build --tail=-1"
+  ],
+  "build/image-result.json": [
+    "oc -n ds-workshop-lab5 get imagestream enterprise-udi and imagestreamtag enterprise-udi:1.0.0 -o json",
+    "PipelineRun status.results and Buildah stdout independently match"
+  ],
+  "services/services.yaml": [
+    "oc -n ds-workshop-lab5 get deployment,service,route,configmap by name -o json"
+  ],
+  "services/readiness.json": [
+    "the two Deployments' live replica counts and the Git fixture Route's ingress conditions"
+  ],
+  "services/fixture-binary-index.json": [
+    "base64-decoded ConfigMap binary data, exact served Raw Devfile bytes checked"
+  ],
+  "git/team.devfile.yaml": [
+    "git show HEAD:.devfile.yaml from actual HTTP fixture"
+  ],
+  "git/enterprise.devfile.yaml": [
+    "HTTP GET /enterprise.devfile.yaml on running source Service; verified against actual lab5-sources archive"
+  ],
+  "git/pins.json": [
+    "git clone and git rev-parse HEAD from the running source Service",
+    "git ls-tree HEAD for Devfile absence in repository A"
+  ],
+  "cases/a-before-owned-resource-counts.json": [
+    "namespace inventory filtered against the workspace ID, owner references and name; zero is an observed result"
+  ],
+  "cases/a-before-runtime.yaml": [
+    "oc get DevWorkspace and Pod under the case namespace while Running",
+    "oc get Deployment, Service, Route, PVC and DevWorkspaceRouting, filtered to objects owned by the recorded workspace"
+  ],
+  "cases/a-after-owned-resource-counts.json": [
+    "namespace inventory filtered against the workspace ID, owner references and name; zero is an observed result"
+  ],
+  "cases/a-after-runtime.yaml": [
+    "oc get DevWorkspace and Pod under the case namespace while Running",
+    "oc get Deployment, Service, Route, PVC and DevWorkspaceRouting, filtered to objects owned by the recorded workspace"
+  ],
+  "cases/b-owned-resource-counts.json": [
+    "namespace inventory filtered against the workspace ID, owner references and name; zero is an observed result"
+  ],
+  "cases/b-runtime.yaml": [
+    "oc get DevWorkspace and Pod under the case namespace while Running",
+    "oc get Deployment, Service, Route, PVC and DevWorkspaceRouting, filtered to objects owned by the recorded workspace"
+  ],
+  "cases/c-owned-resource-counts.json": [
+    "namespace inventory filtered against the workspace ID, owner references and name; zero is an observed result"
+  ],
+  "cases/c-runtime.yaml": [
+    "oc get DevWorkspace and Pod under the case namespace while Running",
+    "oc get Deployment, Service, Route, PVC and DevWorkspaceRouting, filtered to objects owned by the recorded workspace"
+  ],
+  "observations.json": [
+    "direct running Pod and Git checkout",
+    "actual IDE task stdout",
+    "native mount and package probes"
+  ],
+  "checks/secret-scope.json": [
+    "oc get secret --ignore-not-found; oc get pod volumeMounts; read-only containers cat/test on file"
+  ],
+  "checks/c-secret-readability.json": [
+    "oc get Pod volumeMounts and oc exec test -r through the C tool container"
+  ],
+  "checks/shared-mounts.json": [
+    "oc get ConfigMap copies and Pod volumeMounts; oc exec reads profile paths, mounted instructions and /proc/self/mountinfo"
+  ],
+  "checks/package-results.json": [
+    "native Maven/npm/pip with clean cache and synthetic mirror HTTP 200"
+  ],
+  "checks/maven.log": [
+    "native maven client stdout from the A workspace"
+  ],
+  "checks/npm.log": [
+    "native npm client stdout from the A workspace"
+  ],
+  "checks/pip.log": [
+    "native pip client stdout from the A workspace"
+  ],
+  "checks/mirror-http.log": [
+    "oc -n ds-workshop-lab5 logs deployment/lab5-mirror, scoped to the three test endpoints"
+  ],
+  "checks/template-task.txt": [
+    "IDE Tasks: Run Task → devfile; oc exec reads the command result file"
+  ]
+}

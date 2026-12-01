@@ -1,0 +1,25 @@
+{
+  "digest": "sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+  "imageStreamTag": "enterprise-udi:1.0.0",
+  "imageStream": {
+    "apiVersion": "image.openshift.io/v1",
+    "kind": "ImageStream",
+    "metadata": {
+      "name": "enterprise-udi",
+      "namespace": "ds-workshop-lab5"
+    },
+    "spec": {
+      "lookupPolicy": {
+        "local": false
+      }
+    }
+  },
+  "publishedReference": "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+  "pipelineResults": [
+    {
+      "name": "IMAGE_DIGEST",
+      "value": "sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b"
+    }
+  ],
+  "copilotCli": "1.0.117"
+}

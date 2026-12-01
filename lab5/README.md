@@ -11,6 +11,8 @@ This directory contains the full configuration sources for the synthetic worksho
 | Distribute package profiles | [Workspace ConfigMaps](config/client-files.yaml), [package service](mirror/service.yaml), [service source](mirror/server.py), [Maven probe POM](mirror/probe-pom.xml) |
 | Mount reviewed instructions | [Instruction source](git-fixtures/instructions.md), [configuration sync and mount patch](config/agent-release-patch.yaml) |
 
+The [effective configuration archive](final-state/README.md) contains sanitized API readbacks, the actual Devfiles, build SHA-256 and runtime evidence from a replay.
+
 ## Build and pin
 
 Run from this directory. Create the build project, configure the integrated registry, and supply the project’s `lab5-registry-dockerconfig` Secret. The config must authorize pulls from the selected Red Hat registry and pushes to the build project. The Pipeline uses the OpenShift Pipelines `buildah` Task and the project’s `pipeline` ServiceAccount.

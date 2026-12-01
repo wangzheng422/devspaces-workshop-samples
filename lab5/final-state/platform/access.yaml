@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ds-workshop-lab5
+  labels:
+    kubernetes.io/metadata.name: ds-workshop-lab5
+    openshift-pipelines.tekton.dev/namespace-reconcile-version: 1.24.4
+    openshift-pipelines.tekton.dev/namespace-trusted-configmaps-version: 1.24.4
+    pod-security.kubernetes.io/audit: baseline
+    pod-security.kubernetes.io/audit-version: latest
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/warn-version: latest
+spec:
+  finalizers:
+  - kubernetes
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pipeline
+  namespace: ds-workshop-lab5
+  ownerReferences:
+  - apiVersion: operator.tekton.dev/v1alpha1
+    kind: TektonConfig
+    name: config
+imagePullSecrets:
+- name: pipeline-dockercfg-9rdbg
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: openshift-pipelines-edit
+  namespace: ds-workshop-lab5
+  ownerReferences:
+  - apiVersion: operator.tekton.dev/v1alpha1
+    kind: TektonInstallerSet
+    name: rhosp-rbac-frl9c
+subjects:
+- kind: ServiceAccount
+  name: pipeline
+  namespace: ds-workshop-lab5
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pipelines-scc-rolebinding
+  namespace: ds-workshop-lab5
+  ownerReferences:
+  - apiVersion: operator.tekton.dev/v1alpha1
+    kind: TektonInstallerSet
+    name: rhosp-rbac-frl9c
+subjects:
+- kind: ServiceAccount
+  name: pipeline
+  namespace: ds-workshop-lab5
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: pipelines-scc-clusterrole
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: system:image-puller
+  namespace: ds-workshop-lab5
+subjects:
+- apiGroup: rbac.authorization.k8s.io
+  kind: Group
+  name: system:serviceaccounts:workshop-lab5-a-devspaces
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:image-puller

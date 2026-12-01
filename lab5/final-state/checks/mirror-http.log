@@ -1,0 +1,9 @@
+192.0.2.10 - - [01/Dec/2026 14:06:51] GET /maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.pom 200
+192.0.2.10 - - [01/Dec/2026 14:06:51] GET /maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.pom.sha1 200
+192.0.2.10 - - [01/Dec/2026 14:06:51] GET /maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.jar 200
+192.0.2.10 - - [01/Dec/2026 14:06:51] GET /maven/com/example/lab5/workspace-baseline/1.0.0/workspace-baseline-1.0.0.jar.sha1 200
+192.0.2.10 - - [01/Dec/2026 14:06:54] GET /npm/lab5-workspace-baseline 200
+192.0.2.10 - - [01/Dec/2026 14:06:54] GET /npm/lab5-workspace-baseline 200
+192.0.2.10 - - [01/Dec/2026 14:06:54] GET /npm/lab5-workspace-baseline/-/lab5-workspace-baseline-1.0.0.tgz 200
+192.0.2.10 - - [01/Dec/2026 14:06:57] GET /pypi/simple/lab5-workspace-baseline/ 200
+192.0.2.10 - - [01/Dec/2026 14:06:57] GET /pypi/packages/lab5_workspace_baseline-1.0.0-py3-none-any.whl 200

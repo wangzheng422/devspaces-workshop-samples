@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab5-client-files
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/component: workspaces-config
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/mount-to-devworkspace: 'true'
+    controller.devfile.io/watch-configmap: 'true'
+  annotations:
+    controller.devfile.io/mount-as: file
+    controller.devfile.io/mount-path: /opt/workshop-baseline
+data:
+  .npmrc: |
+    registry=http://packages.example.invalid:8080/npm/
+  pip.conf: |
+    [global]
+    index-url = http://packages.example.invalid:8080/pypi/simple/
+    trusted-host = packages.example.invalid
+  settings.xml: |
+    <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0">
+      <mirrors>
+        <mirror>
+          <id>lab5-mirror</id>
+          <mirrorOf>*</mirrorOf>
+          <url>http://packages.example.invalid:8080/maven/</url>
+        </mirror>
+      </mirrors>
+    </settings>
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab5-client-env
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/component: workspaces-config
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/mount-to-devworkspace: 'true'
+    controller.devfile.io/watch-configmap: 'true'
+  annotations:
+    controller.devfile.io/mount-as: env
+data:
+  COPILOT_CUSTOM_INSTRUCTIONS_DIRS: /.agent
+  NPM_CONFIG_USERCONFIG: /opt/workshop-baseline/.npmrc
+  PIP_CONFIG_FILE: /opt/workshop-baseline/pip.conf
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: lab5-agent-release
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/component: workspaces-config
+    app.kubernetes.io/part-of: che.eclipse.org
+    controller.devfile.io/mount-to-devworkspace: 'true'
+    controller.devfile.io/watch-configmap: 'true'
+  annotations:
+    controller.devfile.io/mount-as: file
+    controller.devfile.io/mount-path: /.agent
+data:
+  AGENTS.md: |
+    # Lab 5 synthetic workspace instructions
+
+    - Read the project README before suggesting changes.
+    - Validate changes with the project's existing checks and report the results.
+    - Keep credentials out of source files, command output, and generated artifacts.
+  REVISION: |
+    bbe1955220cd7cc59cfa9d9c90976a6da40568b6

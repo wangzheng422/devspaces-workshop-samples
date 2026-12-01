@@ -1,0 +1,7 @@
+{
+  "passed": {
+    "maven": true,
+    "npm": true,
+    "pip": true
+  }
+}

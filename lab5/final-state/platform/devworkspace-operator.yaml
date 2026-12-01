@@ -1,0 +1,15 @@
+apiVersion: controller.devfile.io/v1alpha1
+kind: DevWorkspaceOperatorConfig
+metadata:
+  name: devworkspace-operator-config
+  namespace: openshift-operators
+---
+apiVersion: controller.devfile.io/v1alpha1
+kind: DevWorkspaceOperatorConfig
+metadata:
+  name: devworkspace-config
+  namespace: openshift-devspaces
+  ownerReferences:
+  - apiVersion: org.eclipse.che/v2
+    kind: CheCluster
+    name: devspaces

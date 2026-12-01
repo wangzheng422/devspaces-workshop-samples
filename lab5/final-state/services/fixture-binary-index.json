@@ -1,0 +1,33 @@
+{
+  "configMap": "lab5-sources",
+  "key": "fixture.tgz",
+  "sha256": "3349ebc54fe7a9da3386d6470ec0115e2d16216d0162f6ab5ca0f685b9eadd76",
+  "size": 3109,
+  "members": [
+    "a.git/HEAD",
+    "a.git/info/refs",
+    "a.git/objects/0d/64bd2dd55d3666e04dc268edcdf7ffdfaf1d17",
+    "a.git/objects/6f/4ad5f84f15c2599bab5e3f6979fdbb7e505e17",
+    "a.git/objects/8d/61dd72923069a446fbda08739272f64c69e438",
+    "a.git/objects/c3/68bc3e7c51174465017d16baa278319e4008ab",
+    "a.git/objects/info/packs",
+    "a.git/refs/heads/main",
+    "b.git/HEAD",
+    "b.git/info/refs",
+    "b.git/objects/20/874e42a7d6fbf6194576bb8bdd924cf44583dc",
+    "b.git/objects/68/54f05558acd6257f4bcc5b4cc48d7c945d2de6",
+    "b.git/objects/8d/fbf6a8492eaee2ada91f39fa06ffbed3f51bce",
+    "b.git/objects/b9/81a0741bcb5258b4f017b13dff5aada497f496",
+    "b.git/objects/f2/421ea766ed533009901421f81e8cfb2349c599",
+    "b.git/objects/info/packs",
+    "b.git/refs/heads/main",
+    "enterprise.devfile.yaml",
+    "instructions.git/HEAD",
+    "instructions.git/info/refs",
+    "instructions.git/objects/68/7088287b89837a50ac441e4028b3706a63e23e",
+    "instructions.git/objects/b3/c64a1a99cc58cd6bf1e863abf98f7d0704f1fe",
+    "instructions.git/objects/bb/e1955220cd7cc59cfa9d9c90976a6da40568b6",
+    "instructions.git/objects/info/packs",
+    "instructions.git/refs/heads/main"
+  ]
+}

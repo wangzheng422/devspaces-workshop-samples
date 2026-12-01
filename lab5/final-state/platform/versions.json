@@ -1,0 +1,5 @@
+{
+  "openshift": "4.22.22",
+  "devSpaces": "3.31.5",
+  "devWorkspaceOperator": "1.0.0"
+}

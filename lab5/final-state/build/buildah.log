@@ -1,0 +1,49 @@
+/scripts/buildah-bud.sh
+/scripts/buildah-common.sh
+Running Script /scripts/buildah-bud.sh
+---> Phase: Inspecting source workspace '/workspace/source' (PWD='/workspace/source')...
+---> Phase: Asserting the dockerfile/containerfile '/workspace/source/./Containerfile' exists...
+---> Phase: Inspecting context '.'...
+---> Phase: Building build args...
+---> Phase: Building 'registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0' based on '/workspace/source/./Containerfile'...
+---> Phase: Extra 'buildah bud' arguments informed: '--build-arg BASE_IMAGE=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a'...
+STEP 1/6: FROM registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+Trying to pull registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a...
+Getting image source signatures
+Checking if image destination supports signatures
+Copying blob sha256:53e8525497c13f1dc23360905efbaf82b5ce689af26574a9d0778d2ac681cced
+Copying blob sha256:42dd82cfea990337e85629f4800f64d42e5fca052db254cd3386d99051476958
+Copying config sha256:d4ec795ffe867af2b12617f17bff7fb7e3efa60ae4c70148562ae0bb7465b511
+Writing manifest to image destination
+Storing signatures
+STEP 2/6: USER 0
+STEP 3/6: ARG COPILOT_VERSION=1.0.117
+STEP 4/6: RUN node --version && npm --version &&     node -e 'if (Number(process.versions.node.split(".")[0]) < 22) process.exit(1)' &&     npm install --global --prefix /opt/workshop-copilot       --registry=https://registry.npmjs.org/ --no-audit --no-fund       "@github/copilot@${COPILOT_VERSION}" &&     ln -s /opt/workshop-copilot/bin/copilot /usr/local/bin/copilot
+v22.23.4
+10.9.9
+
+added 3 packages in 4s
+STEP 5/6: USER 1001
+STEP 6/6: RUN copilot --version
+GitHub Copilot CLI 1.0.117.
+Run 'copilot update' to check for updates.
+COMMIT registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+Getting image source signatures
+Copying blob sha256:72ad11390884d98ea058a6d1667768566cecd33e1a5533e2188b32f2fec9b38e
+Copying blob sha256:0643717884f4350dede31f3f9057fb95e2b35b94d85846c37ad491b8c1ca615b
+Copying blob sha256:b410ef59c4b5dcfa30fb8cd6b9f4f6bde4540fe04875f86ae620185f699f3eda
+Copying config sha256:6c88c8c3f308e89d09bf580dc4bb304a8bd413f2e3ab915989a6708137226c65
+Writing manifest to image destination
+--> 6c88c8c3f308
+Successfully tagged registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0
+6c88c8c3f308e89d09bf580dc4bb304a8bd413f2e3ab915989a6708137226c65
+---> Phase: Pushing 'registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0' to the container registry...
+Getting image source signatures
+Copying blob sha256:b410ef59c4b5dcfa30fb8cd6b9f4f6bde4540fe04875f86ae620185f699f3eda
+Copying blob sha256:72ad11390884d98ea058a6d1667768566cecd33e1a5533e2188b32f2fec9b38e
+Copying blob sha256:0643717884f4350dede31f3f9057fb95e2b35b94d85846c37ad491b8c1ca615b
+Copying config sha256:6c88c8c3f308e89d09bf580dc4bb304a8bd413f2e3ab915989a6708137226c65
+Writing manifest to image destination
+---> Phase: Inspecting digest report ('/tmp/buildah-digest.txt')...
+---> Phase: Successfuly built container image 'registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0' ('sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b')...
+registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi:1.0.0sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b

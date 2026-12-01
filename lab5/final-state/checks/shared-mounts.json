@@ -1,0 +1,20 @@
+{
+  "a-after": {
+    "namespace": "workshop-lab5-a-devspaces",
+    "pod": "workspacef293690f69fa4322-66fd4b49b6-774dj",
+    "image": "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b",
+    "agentCommit": "bbe1955220cd7cc59cfa9d9c90976a6da40568b6",
+    "agentFileSha256": "786fab09978816b5ba2c54ab02f105edd35ce4ba1b7a73f35b59c00e173085d3",
+    "mountsReadOnly": true,
+    "profiles": "/opt/workshop-baseline/.npmrc\n/opt/workshop-baseline/pip.conf\n/.agent\n.\n..\n..2026_12_01_14_03_31.1710666096\n..data\n.npmrc\npip.conf\nsettings.xml\n786fab09978816b5ba2c54ab02f105edd35ce4ba1b7a73f35b59c00e173085d3  /.agent/AGENTS.md\n"
+  },
+  "b": {
+    "namespace": "workshop-lab5-b-devspaces",
+    "pod": "workspace7d86539437f143d9-5766d5cf6d-zq9qc",
+    "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "agentCommit": "bbe1955220cd7cc59cfa9d9c90976a6da40568b6",
+    "agentFileSha256": "786fab09978816b5ba2c54ab02f105edd35ce4ba1b7a73f35b59c00e173085d3",
+    "mountsReadOnly": true,
+    "profiles": "/opt/workshop-baseline/.npmrc\n/opt/workshop-baseline/pip.conf\n/.agent\n.\n..\n..2026_12_01_14_03_50.3550510969\n..data\n.npmrc\npip.conf\nsettings.xml\n786fab09978816b5ba2c54ab02f105edd35ce4ba1b7a73f35b59c00e173085d3  /.agent/AGENTS.md\n"
+  }
+}

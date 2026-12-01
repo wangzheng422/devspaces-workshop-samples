@@ -1,0 +1,39 @@
+schemaVersion: 2.2.2
+metadata:
+  name: lab5-c-enterprise
+projects:
+  - name: lab5-a
+    clonePath: lab5-a
+    git:
+      remotes:
+        origin: "http://git-fixtures.example.invalid:8080/a.git"
+      checkoutFrom:
+        remote: origin
+        revision: "8d61dd72923069a446fbda08739272f64c69e438"
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: "registry.example.invalid:5000/ds-workshop-lab5/enterprise-udi@sha256:c13e648a777f50230639e1c8beee339b848b082e599b73418cec5d320e0f8b1b"
+      mountSources: true
+      sourceMapping: /projects
+      memoryLimit: 4Gi
+      cpuLimit: 2000m
+      env:
+        - name: LAB5_TOOLCHAIN
+          value: enterprise-template
+commands:
+  - id: verify-template
+    exec:
+      label: Verify Lab 5 enterprise template
+      component: tools
+      workingDir: /projects/lab5-a
+      commandLine: >-
+        test "$(cat marker.txt)" = LAB5_A_NO_DEVFILE &&
+        test "$(git rev-parse HEAD)" = 8d61dd72923069a446fbda08739272f64c69e438 &&
+        copilot --version &&
+        echo LAB5_TEMPLATE_VERIFIED | tee .lab5-template-verified
+      group:
+        kind: run
+        isDefault: true

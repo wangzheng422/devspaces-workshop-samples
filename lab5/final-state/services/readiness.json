@@ -1,0 +1,24 @@
+{
+  "sourceDeployment": {
+    "replicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1
+  },
+  "packageMirrorDeployment": {
+    "replicas": 1,
+    "readyReplicas": 1,
+    "availableReplicas": 1
+  },
+  "sourceRouteIngress": [
+    {
+      "host": "lab5-sources.apps.example.invalid",
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-01T13:57:25Z",
+          "status": "True",
+          "type": "Admitted"
+        }
+      ]
+    }
+  ]
+}
