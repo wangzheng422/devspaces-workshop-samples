@@ -1,0 +1,12 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-python
+  displayName: Workshop Python
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: registry.access.redhat.com/ubi9/python-312:latest
+      mountSources: true
+      memoryLimit: 2Gi

@@ -1,0 +1,12 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-nodejs
+  displayName: Workshop Node.js
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: registry.access.redhat.com/ubi9/nodejs-22:latest
+      mountSources: true
+      memoryLimit: 2Gi
