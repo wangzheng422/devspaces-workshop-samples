@@ -7,34 +7,6 @@
       "kind": "committed configuration source",
       "source": "lab1-factory-url-matrix/ai-tool-registry.yaml"
     },
-    "source/fixtures/lab2/devfile.yaml": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/lab2/devfile.yaml"
-    },
-    "source/fixtures/lab2/poststart.sh": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/lab2/poststart.sh"
-    },
-    "source/fixtures/lab3/ops-cockpit-editor.yaml": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/lab3/ops-cockpit-editor.yaml"
-    },
-    "source/fixtures/source/base.yaml": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/source/base.yaml"
-    },
-    "source/fixtures/source/build.sh": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/source/build.sh"
-    },
-    "source/fixtures/source/devfiles/python-ai.yaml": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/source/devfiles/python-ai.yaml"
-    },
-    "source/fixtures/source/workshop-source.yaml": {
-      "kind": "committed configuration source",
-      "source": "lab1-factory-url-matrix/fixtures/source/workshop-source.yaml"
-    },
     "source/samples.lock.json": {
       "kind": "pinned public fixture inputs",
       "source": "labs/samples.lock.json"

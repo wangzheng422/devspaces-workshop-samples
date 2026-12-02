@@ -11,13 +11,6 @@
 ## 配置源码
 
 - [ai-tool-registry.yaml](source/ai-tool-registry.yaml) · committed configuration source
-- [fixtures/lab2/devfile.yaml](source/fixtures/lab2/devfile.yaml) · committed configuration source
-- [fixtures/lab2/poststart.sh](source/fixtures/lab2/poststart.sh) · committed configuration source
-- [fixtures/lab3/ops-cockpit-editor.yaml](source/fixtures/lab3/ops-cockpit-editor.yaml) · committed configuration source
-- [fixtures/source/base.yaml](source/fixtures/source/base.yaml) · committed configuration source
-- [fixtures/source/build.sh](source/fixtures/source/build.sh) · committed configuration source
-- [fixtures/source/devfiles/python-ai.yaml](source/fixtures/source/devfiles/python-ai.yaml) · committed configuration source
-- [fixtures/source/workshop-source.yaml](source/fixtures/source/workshop-source.yaml) · committed configuration source
 - [samples.lock.json](source/samples.lock.json) · pinned public fixture inputs
 
 ## 实机取证
@@ -100,3 +93,18 @@
 - [replay-2026-12-01/commands/temporary-revision.command.txt](observed/replay-2026-12-01/commands/temporary-revision.command.txt) · command for the adjacent readback
 - [replay-2026-12-01/commands/temporary-workspace.stdout.txt](observed/replay-2026-12-01/commands/temporary-workspace.stdout.txt) · native runtime readback
 - [replay-2026-12-01/commands/temporary-workspace.command.txt](observed/replay-2026-12-01/commands/temporary-workspace.command.txt) · command for the adjacent readback
+
+## 和成片对照
+
+当前成片为 02:06。成片先讲存储，手册先讲 `devfilePath`。
+
+| 成片时间 | 跟着看 |
+| --- | --- |
+| 00:07–00:28 | 默认 PVC 与临时存储 |
+| 00:28–01:20 | 同一提交切换 Python / Node.js，以及复用 |
+| 01:20–01:30 | Raw Devfile 的工具镜像和资源 |
+| 01:30–01:43 | 三个 Git remotes |
+| 01:43–01:47 | Raw 编辑器作为主入口 |
+| 01:47–02:06 | OpenCode 初始化注入 |
+
+[回到 Lab 1 操作步骤](../README.md)
