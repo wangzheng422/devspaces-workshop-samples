@@ -1,0 +1,2 @@
+NAME                   DEVWORKSPACE ID             PHASE     INFO
+workshop-sample-btzq   workspacef266dfb301d94707   Running   https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-btzq/3100/

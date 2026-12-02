@@ -1,0 +1,2 @@
+/opt/workshop/bin/yq
+/opt/workshop/bin/uv

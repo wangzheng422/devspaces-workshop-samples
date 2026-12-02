@@ -1,0 +1,163 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-nodejs\n  displayName: Workshop Node.js\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 2Gi\n      env:\n        - name: WORKSHOP_STACK\n          value: nodejs\ncommands:\n  - id: workshop-nodejs\n    exec:\n      component: tools\n      commandLine: node hello.js\n      workingDir: ${PROJECT_SOURCE}\n      group:\n        kind: run\n        isDefault: true\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94\n  fileName: devfiles/nodejs.yaml\nfactory:\n  params: >-\n    override.devfileFilename=devfiles/nodejs.yaml&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:00:29.684Z",
+          "controller.devfile.io/started-at": "1796086860560",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:00:27Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-nodejs"
+        },
+        "name": "workshop-nodejs",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "142261",
+        "uid": "4e37f1f4-594e-47ea-8290-563bed6c7cc9"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-nodejs"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "commands": [
+            {
+              "exec": {
+                "commandLine": "node hello.js",
+                "component": "tools",
+                "group": {
+                  "isDefault": true,
+                  "kind": "run"
+                },
+                "workingDir": "${PROJECT_SOURCE}"
+              },
+              "id": "workshop-nodejs"
+            }
+          ],
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "WORKSHOP_STACK",
+                    "value": "nodejs"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "2Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:00:29Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:29Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:29Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:30Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:30Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:30Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:00Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:03Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace4e37f1f4594e47ea",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-nodejs/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-nodejs/3100/",
+        "phase": "Running"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+NAME                IMAGE                                                                                                                                                                      CPU_LIMIT   MEMORY_LIMIT
+tools,che-gateway   quay.io/devfile/universal-developer-image:ubi9-latest,registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065   2500m       5Gi,256Mi

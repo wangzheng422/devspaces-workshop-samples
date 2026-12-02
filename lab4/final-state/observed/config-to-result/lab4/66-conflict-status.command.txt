@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:07:35.876100+08:00
+Working directory: labs
+Command: oc -n ds331-v3-faults get devworkspace workshop-automount-conflict -o 'jsonpath={.status}{"\n"}'
+Exit code: 0

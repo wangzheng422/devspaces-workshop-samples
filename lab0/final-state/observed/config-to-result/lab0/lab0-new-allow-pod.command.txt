@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:03:42.555274+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get pod -l controller.devfile.io/devworkspace_name=workshop-allow -o 'jsonpath={.items[0].metadata.name}'
+Exit code: 0

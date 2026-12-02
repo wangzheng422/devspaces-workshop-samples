@@ -1,0 +1,34 @@
+schemaVersion: 2.2.0
+metadata:
+  name: workshop-lab2
+projects:
+  - name: sample
+    git:
+      remotes:
+        origin: http://workshop-source.ds331-workshop-fixtures.svc.example.invalid:8080/sample.git
+components:
+  - name: lab2-prestart
+    container:
+      image: registry.redhat.io/devspaces/udi-rhel9:3.31
+      mountSources: false
+      memoryLimit: 256Mi
+      command: ['/bin/bash', '-ec']
+      args: ['printf "%s\n" "LAB2_PRESTART_OK: no project source mount required"']
+  - name: tools
+    container:
+      image: registry.redhat.io/devspaces/udi-rhel9:3.31
+      mountSources: true
+      sourceMapping: /projects
+      memoryLimit: 1Gi
+commands:
+  - id: run-prestart
+    apply:
+      component: lab2-prestart
+  - id: run-poststart
+    exec:
+      component: tools
+      workingDir: /projects/sample
+      commandLine: /bin/bash ./scripts/poststart.sh
+events:
+  preStart: [run-prestart]
+  postStart: [run-poststart]

@@ -1,0 +1,1 @@
+registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a	2000m	4Gi

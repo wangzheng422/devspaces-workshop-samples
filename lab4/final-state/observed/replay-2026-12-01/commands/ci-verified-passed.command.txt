@@ -1,0 +1,4 @@
+Time: 2026-12-01T08:56:29.181795+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace75b67dec0e9640ed-6f44cfcc5c-88fhd -c tools -- python3 /projects/workshop/ci/check.py
+Exit code: 0

@@ -1,0 +1,48 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: lab2-build-udi
+spec:
+  description: Build the Lab 2 tools image and push it to the integrated registry.
+  params:
+    - name: BASE_IMAGE
+      type: string
+      description: Base UDI reference pinned by SHA-256.
+      default: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+    - name: IMAGE
+      type: string
+      description: Destination repository and tag writable by the build service account.
+      default: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+  workspaces:
+    - name: source
+      description: The Lab 2 Containerfile and scripts directory.
+    - name: dockerconfig
+      optional: true
+      description: Registry credentials for Buildah if supplied separately.
+  tasks:
+    - name: build-image
+      taskRef:
+        resolver: cluster
+        params:
+          - name: kind
+            value: task
+          - name: namespace
+            value: openshift-pipelines
+          - name: name
+            value: buildah
+      params:
+        - name: IMAGE
+          value: $(params.IMAGE)
+        - name: DOCKERFILE
+          value: ./Containerfile
+        - name: BUILD_EXTRA_ARGS
+          value: --build-arg BASE_IMAGE=$(params.BASE_IMAGE)
+      workspaces:
+        - name: source
+          workspace: source
+        - name: dockerconfig
+          workspace: dockerconfig
+  results:
+    - name: IMAGE_DIGEST
+      description: SHA-256 of the pushed image manifest.
+      value: $(tasks.build-image.results.IMAGE_DIGEST)

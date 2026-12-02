@@ -1,0 +1,356 @@
+{
+  "lab": 1,
+  "edition": "public",
+  "scope": "另收录各场景已捕获的 DevWorkspace API 快照，以及实际 PVC 和资源字段。部分场景的 Pod、PVC、Route 没有独立完整对象。",
+  "files": {
+    "source/ai-tool-registry.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/ai-tool-registry.yaml"
+    },
+    "source/fixtures/lab2/devfile.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/lab2/devfile.yaml"
+    },
+    "source/fixtures/lab2/poststart.sh": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/lab2/poststart.sh"
+    },
+    "source/fixtures/lab3/ops-cockpit-editor.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/lab3/ops-cockpit-editor.yaml"
+    },
+    "source/fixtures/source/base.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/source/base.yaml"
+    },
+    "source/fixtures/source/build.sh": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/source/build.sh"
+    },
+    "source/fixtures/source/devfiles/python-ai.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/source/devfiles/python-ai.yaml"
+    },
+    "source/fixtures/source/workshop-source.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab1-factory-url-matrix/fixtures/source/workshop-source.yaml"
+    },
+    "source/samples.lock.json": {
+      "kind": "pinned public fixture inputs",
+      "source": "labs/samples.lock.json"
+    },
+    "observed/api/workshop-v3-python-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/python-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-python-new-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/python-new-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-nodejs-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/nodejs-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-temporary-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/temporary-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-resources-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/resources-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-opencode-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/opencode-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-remotes-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/remotes-workspaces.stdout.txt"
+    },
+    "observed/api/workshop-v3-raw-editor-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/raw-editor-workspaces.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-phase.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-phase.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-phase.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-phase.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-pvc.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-pvc.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-pvc.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-pvc.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-storage.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-storage.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-default-storage.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-default-storage.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-nodejs-result.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-nodejs-result.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-nodejs-result.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-nodejs-result.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-nodejs-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-nodejs-uid.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-nodejs-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-nodejs-uid.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-opencode-version.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-opencode-version.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-opencode-version.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-opencode-version.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-new-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-new-uid.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-new-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-new-uid.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-result.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-result.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-result.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-result.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-reuse-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-reuse-uid.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-reuse-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-reuse-uid.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-uid.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-python-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-python-uid.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-remotes-three-remotes.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-remotes-three-remotes.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-remotes-three-remotes.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-remotes-three-remotes.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-base-pod-images.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-base-pod-images.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-base-pod-images.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-base-pod-images.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-base-tools-spec.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-base-tools-spec.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-base-tools-spec.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-base-tools-spec.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-pod-images.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-pod-images.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-pod-images.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-pod-images.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-tools-spec.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-tools-spec.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-resources-tools-spec.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-resources-tools-spec.command.txt"
+    },
+    "observed/config-to-result/lab1/lab1-temporary-storage.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-temporary-storage.stdout.txt"
+    },
+    "observed/config-to-result/lab1/lab1-temporary-storage.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab1/lab1-temporary-storage.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-actual-pvc.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-actual-pvc.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-actual-pvc.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-actual-pvc.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-actual-workspaces.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-actual-workspaces.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-actual-workspaces.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-actual-workspaces.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-live-pvc.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-live-pvc.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-live-pvc.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-live-pvc.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-live-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-live-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-live-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-live-workspace.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-policy.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-policy.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/default-policy.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/default-policy.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-result.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-result.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-result.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-result.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-revision.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-revision.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-revision.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-revision.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-stack.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-stack.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-stack.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-stack.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-uid.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/nodejs-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/nodejs-uid.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-existing-ide-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-existing-ide-uid.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-existing-ide-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-existing-ide-uid.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-new-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-new-uid.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-new-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-new-uid.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-result.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-result.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-result.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-result.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-revision.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-revision.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-revision.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-revision.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-stack.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-stack.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-stack.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-stack.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-uid.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-uid.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/python-uid.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/python-uid.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/raw-editor-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/raw-editor-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/raw-editor-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/raw-editor-workspace.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/resources-limits.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/resources-limits.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/resources-limits.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/resources-limits.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/temporary-revision.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/temporary-revision.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/temporary-revision.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/temporary-revision.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/temporary-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/temporary-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/temporary-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/temporary-workspace.command.txt"
+    }
+  },
+  "excluded_by_credential_scan": []
+}

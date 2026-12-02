@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:24:36.134629+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace6318a235bfb44bf1-78676dbd7f-fv89w -c tools -- cat /tmp/workshop-lab4-pr-head.log
+Exit code: 0

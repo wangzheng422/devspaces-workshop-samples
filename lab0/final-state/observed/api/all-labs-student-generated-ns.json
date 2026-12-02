@@ -1,0 +1,214 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T09:03:02.282Z",
+          "controller.devfile.io/started-at": "1796115773239",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": ""
+        },
+        "creationTimestamp": "2026-12-01T09:02:29Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 1,
+        "labels": {
+          "app.kubernetes.io/part-of": "ds331-workshop",
+          "controller.devfile.io/creator": ""
+        },
+        "name": "scope-control",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "219765",
+        "uid": "41525b51-28ff-4f7d-a54f-b60e5d80c4d6"
+      },
+      "spec": {
+        "routingClass": "basic",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "container": {
+                "args": [
+                  "sleep 3600"
+                ],
+                "command": [
+                  "/bin/sh",
+                  "-c"
+                ],
+                "cpuLimit": "200m",
+                "cpuRequest": "10m",
+                "image": "registry.access.redhat.com/ubi9/ubi-minimal:latest",
+                "memoryLimit": "128Mi",
+                "memoryRequest": "32Mi",
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T09:02:29Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:29Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:29Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:29Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:29Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:34Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:53Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:53Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace41525b5128ff4f7d",
+        "message": "Workspace is running",
+        "phase": "Running"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T09:03:02.283Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": ""
+        },
+        "creationTimestamp": "2026-12-01T09:02:28Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 2,
+        "labels": {
+          "app.kubernetes.io/part-of": "ds331-workshop",
+          "controller.devfile.io/creator": ""
+        },
+        "name": "workshop-allow",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "220148",
+        "uid": "8f244b3b-5905-4560-80cc-ae677fd7d78d"
+      },
+      "spec": {
+        "routingClass": "basic",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "container": {
+                "args": [
+                  "sleep 3600"
+                ],
+                "command": [
+                  "/bin/sh",
+                  "-c"
+                ],
+                "cpuLimit": "200m",
+                "cpuRequest": "10m",
+                "image": "registry.access.redhat.com/ubi9/ubi-minimal:latest",
+                "memoryLimit": "128Mi",
+                "memoryRequest": "32Mi",
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:02:33Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T09:03:26Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace8f244b3b59054560",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+origin	https://github.com/wangzheng422/devspaces-workshop-samples.git (fetch)
+origin	https://github.com/wangzheng422/devspaces-workshop-samples.git (push)
+upstream	https://github.com/wangzheng422/devspaces-workshop-samples.git (fetch)
+upstream	https://github.com/wangzheng422/devspaces-workshop-samples.git (push)
+workshop-ref	https://github.com/wangzheng422/devspaces-workshop-samples.git (fetch)
+workshop-ref	https://github.com/wangzheng422/devspaces-workshop-samples.git (push)

@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:04:08.898995+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get devworkspace -o 'custom-columns=NAME:.metadata.name,PHASE:.status.phase,STORAGE:.spec.template.attributes.controller\.devfile\.io/storage-type'
+Exit code: 0

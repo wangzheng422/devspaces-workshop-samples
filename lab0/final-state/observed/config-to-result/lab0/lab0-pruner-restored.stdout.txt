@@ -1,0 +1,1 @@
+{"dryRun":true,"enable":true,"retainTime":2592000,"schedule":"0 0 1 * *"}

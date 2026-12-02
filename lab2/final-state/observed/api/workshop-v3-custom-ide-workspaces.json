@@ -1,0 +1,299 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-custom-ide\n  displayName: Full Custom IDE Workshop\nattributes:\n  pod-overrides:\n    metadata:\n      annotations:\n        io.kubernetes.cri-o.Devices: /dev/fuse\nprojects:\n  - name: app-backend\n    clonePath: app-backend\n    git:\n      remotes:\n        origin: https://github.com/wangzheng422/devspaces-workshop-samples.git\n      checkoutFrom:\n        remote: origin\n        revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940\n  - name: shared-contracts\n    clonePath: shared-contracts\n    git:\n      remotes:\n        origin: https://github.com/wangzheng422/devspaces-workshop-samples.git\n      checkoutFrom:\n        remote: origin\n        revision: 68bad2fb3aca39cecb4f64127252667c0c4f3c63\ncomponents:\n  - name: preflight\n    container:\n      image: '{{workshop-udi}}'\n      command:\n        - /bin/bash\n        - /opt/workshop/bin/preflight-init.sh\n      mountSources: true\n      sourceMapping: /projects\n      memoryLimit: 256Mi\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: '{{workshop-udi}}'\n      memoryRequest: 1Gi\n      memoryLimit: 4Gi\n      cpuRequest: 500m\n      cpuLimit: 2000m\n      env:\n        - name: WORKSPACE_TARGET_DIR\n          value: /projects/app-backend\n        - name: KUBEDOCK_ENABLED\n          value: 'false'\n        - name: DB_HOST\n          value: 127.0.0.1\n        - name: DB_PORT\n          value: '5432'\n      endpoints:\n        - name: app-http\n          targetPort: 8080\n          exposure: public\n          protocol: http\n          secure: true\n      mountSources: true\n      sourceMapping: /projects\n      volumeMounts:\n        - name: workshop-cache\n          path: /home/user/.cache/workshop\n  - name: postgres\n    container:\n      image: registry.redhat.io/rhel9/postgresql-16:latest\n      memoryRequest: 256Mi\n      memoryLimit: 1Gi\n      env:\n        - name: POSTGRESQL_USER\n          value: workshop\n        - name: POSTGRESQL_PASSWORD\n          value: workshop-demo-pass\n        - name: POSTGRESQL_DATABASE\n          value: appdb\n      endpoints:\n        - name: postgres-tcp\n          targetPort: 5432\n          exposure: none\n  - name: workshop-cache\n    volume:\n      size: 2Gi\ncommands:\n  - id: preflight-init\n    apply:\n      component: preflight\n  - id: poststart-audit\n    exec:\n      component: tools\n      commandLine: bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log 2>&1\n      workingDir: /projects/app-backend\n  - id: run-dev-server\n    exec:\n      component: tools\n      commandLine: cd /projects/app-backend && python3 -m http.server 8080\n      workingDir: /projects/app-backend\n      group:\n        kind: run\n        isDefault: true\nvariables:\n  workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-v3-images/workshop-udi@sha256:b72f198585cf0e552b2376c52faac7667ceca6b8f5d1fc43b3db830228b66402\nevents:\n  preStart:\n    - preflight-init\n  postStart:\n    - poststart-audit\n",
+          "che.eclipse.org/devfile-source": "url:\n  location: http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile.yaml\nfactory:\n  params: >-\n    storageType=ephemeral&url=http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile.yaml\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T00:59:17.853Z",
+          "controller.devfile.io/started-at": "1796086807124",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T00:59:15Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-custom-ide"
+        },
+        "name": "workshop-custom-ide",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "141744",
+        "uid": "5a700133-cfec-4713-9577-217a3503e499"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-custom-ide"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral",
+            "pod-overrides": {
+              "metadata": {
+                "annotations": {
+                  "io.kubernetes.cri-o.Devices": "/dev/fuse"
+                }
+              }
+            }
+          },
+          "commands": [
+            {
+              "apply": {
+                "component": "preflight"
+              },
+              "id": "preflight-init"
+            },
+            {
+              "exec": {
+                "commandLine": "bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log 2>&1",
+                "component": "tools",
+                "workingDir": "/projects/app-backend"
+              },
+              "id": "poststart-audit"
+            },
+            {
+              "exec": {
+                "commandLine": "cd /projects/app-backend && python3 -m http.server 8080",
+                "component": "tools",
+                "group": {
+                  "isDefault": true,
+                  "kind": "run"
+                },
+                "workingDir": "/projects/app-backend"
+              },
+              "id": "run-dev-server"
+            }
+          ],
+          "components": [
+            {
+              "container": {
+                "command": [
+                  "/bin/bash",
+                  "/opt/workshop/bin/preflight-init.sh"
+                ],
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-v3-images/workshop-udi@sha256:b72f198585cf0e552b2376c52faac7667ceca6b8f5d1fc43b3db830228b66402",
+                "memoryLimit": "256Mi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "preflight"
+            },
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "cpuLimit": "2000m",
+                "cpuRequest": "500m",
+                "endpoints": [
+                  {
+                    "exposure": "public",
+                    "name": "app-http",
+                    "protocol": "http",
+                    "secure": true,
+                    "targetPort": 8080
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "WORKSPACE_TARGET_DIR",
+                    "value": "/projects/app-backend"
+                  },
+                  {
+                    "name": "KUBEDOCK_ENABLED",
+                    "value": "false"
+                  },
+                  {
+                    "name": "DB_HOST",
+                    "value": "127.0.0.1"
+                  },
+                  {
+                    "name": "DB_PORT",
+                    "value": "5432"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-v3-images/workshop-udi@sha256:b72f198585cf0e552b2376c52faac7667ceca6b8f5d1fc43b3db830228b66402",
+                "memoryLimit": "4Gi",
+                "memoryRequest": "1Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "workshop-cache",
+                    "path": "/home/user/.cache/workshop"
+                  }
+                ]
+              },
+              "name": "tools"
+            },
+            {
+              "container": {
+                "endpoints": [
+                  {
+                    "exposure": "none",
+                    "name": "postgres-tcp",
+                    "protocol": "http",
+                    "targetPort": 5432
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "POSTGRESQL_USER",
+                    "value": "workshop"
+                  },
+                  {
+                    "name": "POSTGRESQL_PASSWORD",
+                    "value": "[REDACTED: environment credential]"
+                  },
+                  {
+                    "name": "POSTGRESQL_DATABASE",
+                    "value": "appdb"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "registry.redhat.io/rhel9/postgresql-16:latest",
+                "memoryLimit": "1Gi",
+                "memoryRequest": "256Mi",
+                "sourceMapping": "/projects"
+              },
+              "name": "postgres"
+            },
+            {
+              "name": "workshop-cache",
+              "volume": {
+                "size": "2Gi"
+              }
+            }
+          ],
+          "events": {
+            "postStart": [
+              "poststart-audit"
+            ],
+            "preStart": [
+              "preflight-init"
+            ]
+          },
+          "projects": [
+            {
+              "clonePath": "app-backend",
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "dc200ab2e7d57f093daaf9dd8329d5248ee6c940"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "app-backend"
+            },
+            {
+              "clonePath": "shared-contracts",
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "68bad2fb3aca39cecb4f64127252667c0c4f3c63"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "shared-contracts"
+            }
+          ],
+          "variables": {
+            "workshop-udi": "image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-v3-images/workshop-udi@sha256:b72f198585cf0e552b2376c52faac7667ceca6b8f5d1fc43b3db830228b66402"
+          }
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T00:59:17Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:59:18Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:59:18Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:59:18Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:59:18Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:59:18Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:07Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:00:07Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace5a700133cfec4713",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-custom-ide/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-custom-ide/3100/",
+        "phase": "Running"
+      }
+    }
+  ]
+}

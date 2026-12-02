@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:22:27.155564+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace703b2acc91e64519-bf6b44f9d-8ndhz -c tools -- git -C /projects/devspaces-workshop-samples remote -v
+Exit code: 0

@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:00:31.418747+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace5a700133cfec4713-6c77db4d46-4w6g7 -c tools -- python3 /projects/app-backend/app.py
+Exit code: 0

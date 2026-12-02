@@ -1,0 +1,92 @@
+{
+  "lab": 3,
+  "edition": "public",
+  "scope": "收录 Ops 编辑器 ConfigMap、JupyterLab 和 Ops 相关 DevWorkspace 的 API 快照。应用 Pod、Service 与 Route 主要有部分字段和 HTTP 回读。",
+  "files": {
+    "source/.che/che-editor.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab3-beyond-vscode-apps/.che/che-editor.yaml"
+    },
+    "source/editor-jupyterlab-cm.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab3-beyond-vscode-apps/editor-jupyterlab-cm.yaml"
+    },
+    "source/editor-ops-portal-cm.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab3-beyond-vscode-apps/editor-ops-portal-cm.yaml"
+    },
+    "source/samples.lock.json": {
+      "kind": "pinned public fixture inputs",
+      "source": "labs/samples.lock.json"
+    },
+    "observed/api/all-labs-lab3-all-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "all-labs/commands/lab3-all-workspaces.stdout.txt"
+    },
+    "observed/api/all-labs-ops-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "all-labs/commands/ops-workspaces.stdout.txt"
+    },
+    "observed/api/video-v2-editor-registered.json": {
+      "kind": "scoped API object snapshot",
+      "source": "video-v2/commands/editor-registered.stdout.txt"
+    },
+    "observed/config-to-result/lab3/jupyter-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab3/jupyter-workspace.stdout.txt"
+    },
+    "observed/config-to-result/lab3/jupyter-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab3/jupyter-workspace.command.txt"
+    },
+    "observed/config-to-result/lab3/lab3-ops-main-url.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab3/lab3-ops-main-url.stdout.txt"
+    },
+    "observed/config-to-result/lab3/lab3-ops-main-url.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab3/lab3-ops-main-url.command.txt"
+    },
+    "observed/config-to-result/lab3/ops-editor-data.yaml": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab3/ops-editor-data.yaml"
+    },
+    "observed/config-to-result/lab3/ops-same-route-readback.json": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab3/ops-same-route-readback.json"
+    },
+    "observed/config-to-result/lab3/ops-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab3/ops-workspace.stdout.txt"
+    },
+    "observed/config-to-result/lab3/ops-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab3/ops-workspace.command.txt"
+    },
+    "observed/replay-2026-11-30/lab3/commands/30-editor-configmaps.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-11-30/lab3/commands/30-editor-configmaps.stdout.txt"
+    },
+    "observed/replay-2026-11-30/lab3/commands/30-editor-configmaps.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-11-30/lab3/commands/30-editor-configmaps.command.txt"
+    },
+    "observed/replay-2026-11-30/lab3/commands/34-jupyter-workspace-inspect.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-11-30/lab3/commands/34-jupyter-workspace-inspect.stdout.txt"
+    },
+    "observed/replay-2026-11-30/lab3/commands/34-jupyter-workspace-inspect.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-11-30/lab3/commands/34-jupyter-workspace-inspect.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/ops-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ops-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/ops-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ops-workspace.command.txt"
+    }
+  },
+  "excluded_by_credential_scan": []
+}

@@ -1,0 +1,12 @@
+apiVersion: controller.devfile.io/v1alpha1
+kind: DevWorkspaceOperatorConfig
+metadata:
+  name: devworkspace-operator-config
+  namespace: openshift-operators
+config:
+  workspace:
+    cleanupCronJob:
+      enable: true
+      dryRun: true
+      retainTime: 2592000
+      schedule: "0 0 1 * *"

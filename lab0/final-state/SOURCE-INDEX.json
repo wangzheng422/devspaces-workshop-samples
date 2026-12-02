@@ -1,0 +1,168 @@
+{
+  "lab": 0,
+  "edition": "public",
+  "scope": "CheCluster 和 DWO 历史记录主要是实际字段投影、配置写入结果与工作区验证。未保存这轮的完整对象快照。 两个自动挂载对照的 DevWorkspace 有保留的 API 快照。",
+  "files": {
+    "source/automount-fuse-storage.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab0-platform-setup/automount-fuse-storage.yaml"
+    },
+    "source/automount-team-env.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab0-platform-setup/automount-team-env.yaml"
+    },
+    "source/automount-workspaces.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab0-platform-setup/automount-workspaces.yaml"
+    },
+    "source/checluster-patch.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab0-platform-setup/checluster-patch.yaml"
+    },
+    "source/dwoc-pruner.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab0-platform-setup/dwoc-pruner.yaml"
+    },
+    "source/samples.lock.json": {
+      "kind": "pinned public fixture inputs",
+      "source": "labs/samples.lock.json"
+    },
+    "observed/api/all-labs-student-generated-ns.json": {
+      "kind": "scoped API object snapshot",
+      "source": "all-labs/commands/student-generated-ns.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-before.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-before.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-before.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-before.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-new-pod.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-new-pod.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-new-pod.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-new-pod.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-old-pod.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-old-pod.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-env-old-pod.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-env-old-pod.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-gitconfig.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-gitconfig.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-gitconfig.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-gitconfig.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-storage-conf.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-storage-conf.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-allow-storage-conf.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-allow-storage-conf.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-checluster-defaults.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-checluster-defaults.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-checluster-defaults.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-checluster-defaults.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-control-gitconfig.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-control-gitconfig.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-control-gitconfig.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-control-gitconfig.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-control-storage-conf.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-control-storage-conf.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-control-storage-conf.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-control-storage-conf.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-new-allow-pod.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-new-allow-pod.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-new-allow-pod.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-new-allow-pod.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-original-allow-pod.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-original-allow-pod.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-original-allow-pod.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-original-allow-pod.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-log-03.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-log-03.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-log-03.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-log-03.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-restored.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-restored.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-restored.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-restored.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-short-config.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-short-config.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-short-config.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-short-config.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-uid-after.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-uid-after.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-uid-after.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-uid-after.command.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-uid-before.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-uid-before.stdout.txt"
+    },
+    "observed/config-to-result/lab0/lab0-pruner-uid-before.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab0/lab0-pruner-uid-before.command.txt"
+    },
+    "observed/replay-2026-11-30/lab0/commands/10-checluster-existing-config.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-11-30/lab0/commands/10-checluster-existing-config.stdout.txt"
+    },
+    "observed/replay-2026-11-30/lab0/commands/10-checluster-existing-config.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-11-30/lab0/commands/10-checluster-existing-config.command.txt"
+    },
+    "observed/replay-2026-12-01/prune-after.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/prune-after.stdout.txt"
+    }
+  },
+  "excluded_by_credential_scan": []
+}

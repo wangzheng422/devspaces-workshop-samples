@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: podman-fuse-storage-conf
+  labels:
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: subpath
+    controller.devfile.io/mount-path: /opt/workshop-config/containers
+    controller.devfile.io/mount-on-start: "true"
+data:
+  storage.conf: |
+    [storage]
+    driver = "overlay"
+    [storage.options.overlay]
+    mount_program = "/usr/bin/fuse-overlayfs"

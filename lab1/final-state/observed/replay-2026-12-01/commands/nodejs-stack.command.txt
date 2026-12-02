@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:01:29.637490+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace4e37f1f4594e47ea-74868df44c-dvm88 -c tools -- printenv WORKSHOP_STACK
+Exit code: 0

@@ -1,0 +1,14 @@
+schemaVersion: 2.2.0
+metadata:
+  name: workshop-python-ai
+components:
+  - name: tools
+    container:
+      image: registry.redhat.io/devspaces/udi-rhel9:3.31
+      mountSources: true
+      memoryLimit: 1Gi
+commands:
+  - id: verify-python
+    exec:
+      component: tools
+      commandLine: python3 --version

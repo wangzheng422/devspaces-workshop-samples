@@ -1,0 +1,6 @@
+STEP 1/2: FROM scratch
+STEP 2/2: COPY marker /marker
+COMMIT localhost/workshop-example:lab2
+--> f0962a243ed5
+Successfully tagged localhost/workshop-example:lab2
+f0962a243ed5e3a4bd0b98717461eb64c15d8bcbee3597a152a25558a77e5720

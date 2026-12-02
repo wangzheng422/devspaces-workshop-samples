@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: workshop-reproduce-ci
+  namespace: ds331-v3-runtime
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/bash
+        - -ec
+        - 'git init /tmp/workshop
+
+          git -C /tmp/workshop fetch --depth=1 "$GIT_ORIGIN" "$CI_REVISION"
+
+          git -C /tmp/workshop checkout --detach FETCH_HEAD
+
+          printf ''CI verified SHA: %s\n'' "$(git -C /tmp/workshop rev-parse HEAD)"
+
+          printf ''Open the failing revision: %s\n'' "$CI_FACTORY_URL"
+
+          python3 /tmp/workshop/ci/check.py
+
+          '
+        env:
+        - name: GIT_ORIGIN
+          value: https://github.com/wangzheng422/devspaces-workshop-samples.git
+        - name: CI_REVISION
+          value: cafaa0fdcf433d99e3d0ef2c1219e3d2d91a02be
+        - name: CI_FACTORY_URL
+          value: https://devspaces.apps.example.invalid/#https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml?storageType=ephemeral&new
+        image: quay.io/devfile/universal-developer-image:ubi9-latest
+        imagePullPolicy: IfNotPresent
+        name: ci-check
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30

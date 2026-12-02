@@ -1,0 +1,23 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-tools
+  displayName: Workshop Tools
+variables:
+  workshop-udi: registry.example.com/workshop/workshop-udi:lesson
+projects:
+  - name: app-backend
+    clonePath: app-backend
+    git:
+      remotes:
+        origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      checkoutFrom:
+        remote: origin
+        revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+components:
+  - name: tools
+    attributes:
+      controller.devfile.io/merge-contribution: true
+    container:
+      image: "{{workshop-udi}}"
+      mountSources: true
+      sourceMapping: /projects

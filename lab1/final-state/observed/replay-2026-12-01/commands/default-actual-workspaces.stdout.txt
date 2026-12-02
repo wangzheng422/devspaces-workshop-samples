@@ -1,0 +1,15 @@
+NAME                   PHASE      STORAGE
+workshop-ci-debug      Running    ephemeral
+workshop-custom-ide    Running    ephemeral
+workshop-nodejs        Stopped    ephemeral
+workshop-python        Stopped    ephemeral
+workshop-python-kk2n   Stopped    ephemeral
+workshop-python-niq8   Starting   ephemeral
+workshop-sample        Stopped    ephemeral
+workshop-sample-btzq   Stopped    ephemeral
+workshop-sample-ebmh   Stopped    ephemeral
+workshop-sample-efoa   Running    ephemeral
+workshop-sample-f0r5   Starting   per-user
+workshop-sample-fopg   Running    ephemeral
+workshop-sample-gjqg   Running    ephemeral
+workshop-sample-koss   Stopped    ephemeral

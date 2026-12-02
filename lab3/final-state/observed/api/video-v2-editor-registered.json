@@ -1,0 +1,25 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "data": {
+        "ops-cockpit-devfile.yaml": "schemaVersion: 2.2.0\nmetadata:\n  name: ops-cockpit\n  displayName: Workshop Ops Cockpit\n  description: Synthetic non-IDE workspace endpoint for Workshop Lab 3.\n  attributes:\n    publisher: workshop\n    version: 1.0.0\ncomponents:\n  - name: ops-cockpit\n    container:\n      image: registry.access.redhat.com/ubi9/python-311:latest\n      command: [\"/bin/bash\", \"-ec\"]\n      args:\n        - |\n          cockpit_dir=$(mktemp -d)\n          printf '%s\\n' \\\n            '<!doctype html><html lang=\"en\"><meta charset=\"utf-8\">' \\\n            '<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">' \\\n            '<title>Workshop Ops Cockpit | Lab 3</title>' \\\n            '<body style=\"font:18px system-ui;margin:3rem auto;padding:0 1rem;max-width:48rem\">' \\\n            '<main><h1>Workshop Ops Cockpit</h1><p>Dev Spaces Workshop · Lab 3 · Non-IDE application</p>' \\\n            '<p><strong>DS331-LAB3-OPS-COCKPIT</strong></p>' \\\n            '<p>Synthetic demo. No production data or operational controls.</p></main></body></html>' \\\n            > \"$cockpit_dir/index.html\"\n          exec python3 -m http.server 8080 --bind 0.0.0.0 --directory \"$cockpit_dir\"\n      mountSources: false\n      memoryRequest: 64Mi\n      memoryLimit: 256Mi\n      endpoints:\n        - name: ops-cockpit\n          targetPort: 8080\n          exposure: public\n          protocol: http\n          secure: true\n          attributes:\n            type: main\n            cookiesAuthEnabled: true\n            urlRewriteSupported: true\n"
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "annotations": {},
+        "creationTimestamp": "2026-11-25T16:36:24Z",
+        "labels": {
+          "app.kubernetes.io/component": "editor-definition",
+          "app.kubernetes.io/part-of": "che.eclipse.org"
+        },
+        "name": "ds331-workshop-ops-cockpit-editor",
+        "namespace": "openshift-devspaces",
+        "resourceVersion": "54436",
+        "uid": "d7f7aea2-eac0-46b5-9268-e6ed19e4ed41"
+      }
+    }
+  ]
+}

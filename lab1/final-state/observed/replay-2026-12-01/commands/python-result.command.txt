@@ -1,0 +1,4 @@
+Time: 2026-12-01T08:58:36.262224+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace21170131402a40c9-545ddff884-cm7f9 -c tools -- python3 /projects/devspaces-workshop-samples/hello.py
+Exit code: 0

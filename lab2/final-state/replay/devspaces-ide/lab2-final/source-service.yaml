@@ -1,0 +1,109 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ds331-v3-source
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-devfiles
+  namespace: ds331-v3-source
+data:
+  devfile.yaml: "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-custom-ide\n  displayName:\
+    \ Full Custom IDE Workshop\nattributes:\n  pod-overrides:\n    metadata:\n   \
+    \   annotations:\n        io.kubernetes.cri-o.Devices: /dev/fuse\nvariables:\n\
+    \  workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-ide-images/workshop-udi@sha256:106c0f353ed36872025fb5a477986212ad1c8c1571641aa26e69a59c0b90dc94\n\
+    projects:\n- name: app-backend\n  clonePath: app-backend\n  git:\n    remotes:\n\
+    \      origin: https://github.com/wangzheng422/devspaces-workshop-samples.git\n\
+    \    checkoutFrom:\n      remote: origin\n      revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940\n\
+    - name: shared-contracts\n  clonePath: shared-contracts\n  git:\n    remotes:\n\
+    \      origin: https://github.com/wangzheng422/devspaces-workshop-samples.git\n\
+    \    checkoutFrom:\n      remote: origin\n      revision: 68bad2fb3aca39cecb4f64127252667c0c4f3c63\n\
+    components:\n- name: preflight\n  container:\n    image: '{{workshop-udi}}'\n\
+    \    command:\n    - /bin/bash\n    - /opt/workshop/bin/preflight-init.sh\n  \
+    \  mountSources: true\n    sourceMapping: /projects\n    memoryLimit: 256Mi\n\
+    - name: tools\n  attributes:\n    controller.devfile.io/merge-contribution: true\n\
+    \  container:\n    image: '{{workshop-udi}}'\n    memoryRequest: 1Gi\n    memoryLimit:\
+    \ 4Gi\n    cpuRequest: 500m\n    cpuLimit: 2000m\n    env:\n    - name: WORKSPACE_TARGET_DIR\n\
+    \      value: /projects/app-backend\n    - name: KUBEDOCK_ENABLED\n      value:\
+    \ 'false'\n    - name: DB_HOST\n      value: 127.0.0.1\n    - name: DB_PORT\n\
+    \      value: '5432'\n    endpoints:\n    - name: app-http\n      targetPort:\
+    \ 8080\n      exposure: public\n      protocol: http\n      secure: true\n   \
+    \ mountSources: true\n    sourceMapping: /projects\n    volumeMounts:\n    - name:\
+    \ workshop-cache\n      path: /home/user/.cache/workshop\n- name: postgres\n \
+    \ container:\n    image: registry.redhat.io/rhel9/postgresql-16:latest\n    memoryRequest:\
+    \ 256Mi\n    memoryLimit: 1Gi\n    env:\n    - name: POSTGRESQL_USER\n      value:\
+    \ workshop\n    - name: POSTGRESQL_PASSWORD\n      value: workshop-demo-pass\n\
+    \    - name: POSTGRESQL_DATABASE\n      value: appdb\n    endpoints:\n    - name:\
+    \ postgres-tcp\n      targetPort: 5432\n      exposure: none\n- name: workshop-cache\n\
+    \  volume:\n    size: 2Gi\ncommands:\n- id: preflight-init\n  apply:\n    component:\
+    \ preflight\n- id: poststart-audit\n  exec:\n    component: tools\n    commandLine:\
+    \ bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log\n\
+    \      2>&1\n    workingDir: /projects/app-backend\n- id: run-dev-server\n  exec:\n\
+    \    component: tools\n    commandLine: cd /projects/app-backend && python3 -m\
+    \ http.server 8080\n    workingDir: /projects/app-backend\n    group:\n      kind:\
+    \ run\n      isDefault: true\nevents:\n  preStart:\n  - preflight-init\n  postStart:\n\
+    \  - poststart-audit\n"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workshop-devfiles
+  namespace: ds331-v3-source
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &id001
+      app: workshop-devfiles
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: http
+        image: registry.access.redhat.com/ubi9/python-312:latest
+        command:
+        - python3
+        - -m
+        - http.server
+        - '8080'
+        - --directory
+        - /source
+        ports:
+        - name: http
+          containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /devfile.yaml
+            port: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: source
+          mountPath: /source
+          readOnly: true
+      volumes:
+      - name: source
+        configMap:
+          name: workshop-devfiles
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workshop-devfiles
+  namespace: ds331-v3-source
+spec:
+  selector:
+    app: workshop-devfiles
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http

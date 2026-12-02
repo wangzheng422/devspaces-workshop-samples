@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:22:50.509392+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspacede37568e0e0b4c19-845d584c64-r55mj -c tools -- cat /tmp/workshop-lab4-ci-ide-repair-head.log
+Exit code: 0

@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:24:11.024205+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get pvc claim-devworkspace -o custom-columns=NAME:.metadata.name,STATUS:.status.phase
+Exit code: 0

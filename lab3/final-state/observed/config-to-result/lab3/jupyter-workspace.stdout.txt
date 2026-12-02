@@ -1,0 +1,2 @@
+NAME                   DEVWORKSPACE ID             PHASE     INFO
+workshop-sample-8nih   workspace3c83517b1f33487a   Running   https://workshop-d01-workshop-sample-8nih-jupyter-main.apps.example.invalid/

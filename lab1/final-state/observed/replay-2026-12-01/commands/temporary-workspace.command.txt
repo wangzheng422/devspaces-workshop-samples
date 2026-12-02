@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:02:43.312568+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-sample-ebmh -o wide
+Exit code: 0

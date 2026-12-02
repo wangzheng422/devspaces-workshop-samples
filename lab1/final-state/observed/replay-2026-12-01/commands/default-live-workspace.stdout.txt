@@ -1,0 +1,2 @@
+NAME                   DEVWORKSPACE ID             PHASE     INFO
+workshop-sample-f0r5   workspace42617c06933f4529   Running   https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-f0r5/3100/

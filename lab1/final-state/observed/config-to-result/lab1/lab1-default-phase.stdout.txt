@@ -1,0 +1,2 @@
+NAME                   DEVWORKSPACE ID             PHASE      INFO
+workshop-sample-8wk1   workspace50135c21022e4183   Starting   Waiting for editor to start

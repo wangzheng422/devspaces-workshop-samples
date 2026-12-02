@@ -1,0 +1,2 @@
+NAME                  DEVWORKSPACE ID             PHASE     INFO
+workshop-custom-ide   workspace5a700133cfec4713   Running   https://devspaces.apps.example.invalid/workshop-d01/workshop-custom-ide/3100/

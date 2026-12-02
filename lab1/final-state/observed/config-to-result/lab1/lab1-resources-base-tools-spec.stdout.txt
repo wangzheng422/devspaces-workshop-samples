@@ -1,0 +1,1 @@
+quay.io/devfile/universal-developer-image:ubi9-latest		3Gi

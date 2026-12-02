@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-getting-started-samples
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/part-of: che.eclipse.org
+    app.kubernetes.io/component: getting-started-samples
+data:
+  workshop-samples.json: "[\n  {\n    \"displayName\": \"Workshop Python Sample\"\
+    ,\n    \"description\": \"Open the pinned workshop sample with the Dashboard storage\
+    \ selection\",\n    \"tags\": [\n      \"Python\",\n      \"Workshop\"\n    ],\n\
+    \    \"url\": \"https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\"\
+    \n  },\n  {\n    \"displayName\": \"Workshop Non-IDE Portal (Ops Cockpit)\",\n\
+    \    \"description\": \"Use Editor Selector, then Use an Editor Definition with\
+    \ workshop/ops-cockpit/1.0.0\",\n    \"tags\": [\n      \"Non-IDE\",\n      \"\
+    Portal\",\n      \"Workshop\"\n    ],\n    \"url\": \"https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\"\
+    \n  }\n]"

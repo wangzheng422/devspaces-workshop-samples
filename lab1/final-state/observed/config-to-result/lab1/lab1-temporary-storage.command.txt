@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:10:01.489037+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-sample-u40z -o 'jsonpath={.spec.template.attributes.controller\.devfile\.io/storage-type}'
+Exit code: 0

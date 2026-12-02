@@ -1,0 +1,51 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  name: workshop-allow
+  labels:
+    app.kubernetes.io/part-of: ds331-workshop
+spec:
+  started: true
+  routingClass: basic
+  template:
+    components:
+    - name: tools
+      container:
+        image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+        command:
+        - /bin/sh
+        - -c
+        args:
+        - sleep 3600
+        memoryRequest: 32Mi
+        memoryLimit: 128Mi
+        cpuRequest: 10m
+        cpuLimit: 200m
+    attributes:
+      controller.devfile.io/storage-type: ephemeral
+---
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  name: scope-control
+  labels:
+    app.kubernetes.io/part-of: ds331-workshop
+spec:
+  started: true
+  routingClass: basic
+  template:
+    components:
+    - name: tools
+      container:
+        image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+        command:
+        - /bin/sh
+        - -c
+        args:
+        - sleep 3600
+        memoryRequest: 32Mi
+        memoryLimit: 128Mi
+        cpuRequest: 10m
+        cpuLimit: 200m
+    attributes:
+      controller.devfile.io/storage-type: ephemeral

@@ -1,0 +1,147 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-ci-debug\nprojects:\n  - name: workshop\n    clonePath: workshop\n    git:\n      remotes:\n        origin: https://github.com/wangzheng422/devspaces-workshop-samples.git\n      checkoutFrom:\n        remote: origin\n        revision: cafaa0fdcf433d99e3d0ef2c1219e3d2d91a02be\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 4Gi\n      cpuLimit: 2000m\n",
+          "che.eclipse.org/devfile-source": "url:\n  location: >-\n    https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml\nfactory:\n  params: >-\n    storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T00:54:45.662Z",
+          "controller.devfile.io/started-at": "1796086518868",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T00:54:43Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-ci-debug"
+        },
+        "name": "workshop-ci-debug",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "139310",
+        "uid": "75b67dec-0e96-40ed-bd17-7b743c8fb105"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-ci-debug"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "cpuLimit": "2000m",
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "4Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "clonePath": "workshop",
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "cafaa0fdcf433d99e3d0ef2c1219e3d2d91a02be"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "workshop"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T00:54:45Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:45Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:45Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:46Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:46Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:46Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:55:18Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:55:18Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace75b67dec0e9640ed",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-ci-debug/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-ci-debug/3100/",
+        "phase": "Running"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:01:24.931434+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-nodejs -o 'jsonpath={.metadata.uid}'
+Exit code: 0

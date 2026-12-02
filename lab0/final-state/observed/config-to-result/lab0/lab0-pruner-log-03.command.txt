@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:04:04.050882+08:00
+Working directory: labs
+Command: oc -n openshift-operators logs deploy/devworkspace-controller-manager --since-time=2026-12-01T09:03:48Z --request-timeout=15s
+Exit code: 0

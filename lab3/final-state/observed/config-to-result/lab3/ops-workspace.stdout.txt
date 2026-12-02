@@ -1,0 +1,2 @@
+NAME                   DEVWORKSPACE ID             PHASE     INFO
+workshop-sample-idk6   workspaceddff2a6844ef49d3   Running   https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-idk6/8080/

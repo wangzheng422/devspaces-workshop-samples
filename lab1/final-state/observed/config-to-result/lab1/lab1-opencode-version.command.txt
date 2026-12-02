@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:32:44.241440+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace146f58ed53d14e07-d957488d-nmprr -c tools -- /injected-tools/bin/opencode --version
+Exit code: 0

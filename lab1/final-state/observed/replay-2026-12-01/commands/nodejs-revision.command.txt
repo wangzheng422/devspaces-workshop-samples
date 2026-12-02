@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:01:28.278170+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace4e37f1f4594e47ea-74868df44c-dvm88 -c tools -- git -C /projects/devspaces-workshop-samples rev-parse HEAD
+Exit code: 0

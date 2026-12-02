@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:07:24.108747+08:00
+Working directory: labs
+Command: oc -n ds331-v3-faults get pod workshop-oom-killed -o 'jsonpath={.status.containerStatuses[0].state.terminated}{"\n"}'
+Exit code: 0

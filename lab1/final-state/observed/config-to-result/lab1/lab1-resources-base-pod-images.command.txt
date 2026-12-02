@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:13:43.579616+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get pod workspace2625d08248944127-65b8dddb49-7mf7s -o 'jsonpath={range .spec.initContainers[*]}{.name}{"\t"}{.image}{"\n"}{end}{range .spec.containers[*]}{.name}{"\t"}{.image}{"\t"}{.resources.limits.cpu}{"\t"}{.resources.limits.memory}{"\n"}{end}'
+Exit code: 0

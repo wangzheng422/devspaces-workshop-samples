@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:06:03.960984+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get pvc claim-devworkspace
+Exit code: 0

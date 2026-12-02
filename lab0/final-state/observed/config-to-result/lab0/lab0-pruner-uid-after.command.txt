@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:04:04.832911+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw scope-control -o 'jsonpath={.metadata.uid}{"\n"}'
+Exit code: 0

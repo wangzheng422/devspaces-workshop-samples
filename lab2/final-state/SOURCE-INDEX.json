@@ -1,0 +1,304 @@
+{
+  "lab": 2,
+  "edition": "public",
+  "scope": "保留 PipelineRun 实机 JSON、安装的 Buildah Task、镜像 SHA-256 等证据。历史记录未保存全部工具与进阶工作区的完整 Pod、Route 或扩展状态快照。流水线教学轮和进阶工作区各用自己的镜像，按各自证据核对。",
+  "files": {
+    "source/.vscode/extensions.json": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/.vscode/extensions.json"
+    },
+    "source/.vscode/settings.json": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/.vscode/settings.json"
+    },
+    "source/Containerfile": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/Containerfile"
+    },
+    "source/devfile-tools.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/devfile-tools.yaml"
+    },
+    "source/devfile.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/devfile.yaml"
+    },
+    "source/extension-example/.vscodeignore": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/extension-example/.vscodeignore"
+    },
+    "source/extension-example/package.json": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/extension-example/package.json"
+    },
+    "source/extension-example/snippets/yaml.json": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/extension-example/snippets/yaml.json"
+    },
+    "source/extension-example/validation/profile.schema.json": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/extension-example/validation/profile.schema.json"
+    },
+    "source/extension-example/validation/profile.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/extension-example/validation/profile.yaml"
+    },
+    "source/pipeline/pipeline.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/pipeline/pipeline.yaml"
+    },
+    "source/pipeline/pipelinerun.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/pipeline/pipelinerun.yaml"
+    },
+    "source/scripts/poststart-check.sh": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/scripts/poststart-check.sh"
+    },
+    "source/scripts/preflight-init.sh": {
+      "kind": "committed configuration source",
+      "source": "lab2-full-custom-ide/scripts/preflight-init.sh"
+    },
+    "source/samples.lock.json": {
+      "kind": "pinned public fixture inputs",
+      "source": "labs/samples.lock.json"
+    },
+    "replay/devspaces-pipeline/tested-pipelinerun.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-pipeline/tested-pipelinerun.yaml"
+    },
+    "replay/devspaces-pipeline/commands/final-pipeline-readback.json": {
+      "kind": "captured API readback",
+      "source": "devspaces-pipeline/commands/final-pipeline-readback.json"
+    },
+    "replay/devspaces-pipeline/commands/live-buildah-task.json": {
+      "kind": "captured API readback",
+      "source": "devspaces-pipeline/commands/live-buildah-task.json"
+    },
+    "replay/devspaces-pipeline/openshift-pipelines-subscription.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-pipeline/openshift-pipelines-subscription.yaml"
+    },
+    "replay/devspaces-pipeline/lab2-rendered/devfile-tools.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-pipeline/lab2-rendered/devfile-tools.yaml"
+    },
+    "replay/devspaces-ide/lab2-final/devfile.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-ide/lab2-final/devfile.yaml"
+    },
+    "replay/devspaces-ide/lab2-final/source-service.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-ide/lab2-final/source-service.yaml"
+    },
+    "replay/devspaces-ide/workshop-udi-build.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-ide/workshop-udi-build.yaml"
+    },
+    "observed/api/pipeline-pipeline-readback.json": {
+      "kind": "scoped API object snapshot",
+      "source": "pipeline/commands/pipeline-readback.stdout.txt"
+    },
+    "observed/api/pipeline-pipeline-task-final.json": {
+      "kind": "scoped API object snapshot",
+      "source": "pipeline/commands/pipeline-task-final.stdout.txt"
+    },
+    "observed/api/pipeline-stock-pod-def.json": {
+      "kind": "scoped API object snapshot",
+      "source": "pipeline/commands/stock-pod-def.stdout.txt"
+    },
+    "observed/api/workshop-v3-custom-ide-workspaces.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/custom-ide-workspaces.stdout.txt"
+    },
+    "observed/ide-tools/advanced-app-image-id.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-app-image-id.txt"
+    },
+    "observed/ide-tools/advanced-build-app-image.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-build-app-image.txt"
+    },
+    "observed/ide-tools/advanced-kubedock-setting.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-kubedock-setting.txt"
+    },
+    "observed/ide-tools/advanced-postgres.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-postgres.txt"
+    },
+    "observed/ide-tools/advanced-rootless-driver.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-rootless-driver.txt"
+    },
+    "observed/ide-tools/advanced-storage-config-path.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/advanced-storage-config-path.txt"
+    },
+    "observed/ide-tools/app-result.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/app-result.txt"
+    },
+    "observed/ide-tools/build-tools-image.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/build-tools-image.txt"
+    },
+    "observed/ide-tools/custom-id.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/custom-id.txt"
+    },
+    "observed/ide-tools/custom-pod-images.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/custom-pod-images.txt"
+    },
+    "observed/ide-tools/custom-tools-path.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/custom-tools-path.txt"
+    },
+    "observed/ide-tools/custom-uv.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/custom-uv.txt"
+    },
+    "observed/ide-tools/custom-yq.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/custom-yq.txt"
+    },
+    "observed/ide-tools/installed-extensions.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/installed-extensions.txt"
+    },
+    "observed/ide-tools/package-workshop-vsix.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/package-workshop-vsix.txt"
+    },
+    "observed/ide-tools/snippet-after-insert.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/snippet-after-insert.txt"
+    },
+    "observed/ide-tools/stock-editor-libraries.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/stock-editor-libraries.txt"
+    },
+    "observed/ide-tools/stock-id.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/stock-id.txt"
+    },
+    "observed/ide-tools/stock-pod-images.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/stock-pod-images.txt"
+    },
+    "observed/ide-tools/stock-yq.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/stock-yq.txt"
+    },
+    "observed/ide-tools/yaml-after-edit.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/ide-tools/yaml-after-edit.txt"
+    },
+    "observed/lab2-pipeline/base-image.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/base-image.txt"
+    },
+    "observed/lab2-pipeline/buildah-original-log.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/buildah-original-log.txt"
+    },
+    "observed/lab2-pipeline/built-image.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/built-image.txt"
+    },
+    "observed/lab2-pipeline/imagestream-sha256.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/imagestream-sha256.txt"
+    },
+    "observed/lab2-pipeline/install-own-vsix.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/install-own-vsix.txt"
+    },
+    "observed/lab2-pipeline/pipelinerun-result.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/pipelinerun-result.txt"
+    },
+    "observed/lab2-pipeline/stock-pod-images.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/stock-pod-images.txt"
+    },
+    "observed/lab2-pipeline/stock-yq.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/stock-yq.txt"
+    },
+    "observed/lab2-pipeline/tools-command-readback.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/tools-command-readback.txt"
+    },
+    "observed/lab2-pipeline/workspace-pod-images.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/workspace-pod-images.txt"
+    },
+    "observed/lab2-pipeline/workspace-recommendations.json": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/workspace-recommendations.json"
+    },
+    "observed/lab2-pipeline/yaml-after-fix.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/lab2-pipeline/yaml-after-fix.txt"
+    },
+    "observed/replay-2026-12-01/commands/38-actual-build-id.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/38-actual-build-id.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/38-actual-build-id.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/38-actual-build-id.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/38-actual-build.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/38-actual-build.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/38-actual-build.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/38-actual-build.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-app-backend.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-app-backend.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-app-backend.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-app-backend.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-postgres.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-postgres.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-postgres.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-postgres.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-result.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-result.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-result.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-result.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-shared-contracts.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-shared-contracts.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-shared-contracts.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-shared-contracts.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/custom-ide-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/custom-ide-workspace.command.txt"
+    }
+  },
+  "excluded_by_credential_scan": []
+}

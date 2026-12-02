@@ -1,0 +1,304 @@
+{
+  "lab": 4,
+  "edition": "public",
+  "scope": "保留实际提交、CI、模型和故障恢复结果。SCC 工作区 JSON 来自单独的排查场景；其他场景没有完整的控制台对象快照。Secret 值使用占位。",
+  "files": {
+    "source/ai-assistant-automount-secret.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/ai-assistant-automount-secret.yaml"
+    },
+    "source/dashboard-samples-cm.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/dashboard-samples-cm.yaml"
+    },
+    "source/fixtures/byom-check.py": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/byom-check.py"
+    },
+    "source/fixtures/byom-cpu-model.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/byom-cpu-model.yaml"
+    },
+    "source/fixtures/ci-debug-devfile.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/ci-debug-devfile.yaml"
+    },
+    "source/fixtures/git-ci-job.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/git-ci-job.yaml"
+    },
+    "source/fixtures/git-fixture-server.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/git-fixture-server.yaml"
+    },
+    "source/fixtures/prepare-lab4-git.py": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/prepare-lab4-git.py"
+    },
+    "source/fixtures/t1-ephemeral-storage.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t1-ephemeral-storage.yaml"
+    },
+    "source/fixtures/t1-unbound-storage.yaml": {
+      "kind": "reproduction fixture",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t1-unbound-storage.yaml"
+    },
+    "source/fixtures/t2-memory-fixed.yaml": {
+      "kind": "committed configuration source",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t2-memory-fixed.yaml"
+    },
+    "source/fixtures/t2-oom-killed.yaml": {
+      "kind": "reproduction fixture",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t2-oom-killed.yaml"
+    },
+    "source/fixtures/t4-tls-service.yaml": {
+      "kind": "reproduction fixture",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t4-tls-service.yaml"
+    },
+    "source/fixtures/t6-automount-conflict.yaml": {
+      "kind": "reproduction fixture",
+      "source": "lab4-workflow-ai-troubleshooting/fixtures/t6-automount-conflict.yaml"
+    },
+    "source/samples.lock.json": {
+      "kind": "pinned public fixture inputs",
+      "source": "labs/samples.lock.json"
+    },
+    "replay/devspaces-all-labs/live-4/git-ci-job.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-all-labs/live-4/git-ci-job.yaml"
+    },
+    "replay/devspaces-all-labs/live-4/namespace.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-all-labs/live-4/namespace.yaml"
+    },
+    "replay/devspaces-all-labs/live-4/dashboard-samples.yaml": {
+      "kind": "retained replay input",
+      "source": "devspaces-all-labs/live-4/dashboard-samples.yaml"
+    },
+    "observed/api/workshop-v3-63-scc-current-workspace.json": {
+      "kind": "scoped API object snapshot",
+      "source": "workshop-v3/commands/63-scc-current-workspace.stdout.txt"
+    },
+    "observed/config-to-result/lab4/59-model-no-credential.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/59-model-no-credential.stdout.txt"
+    },
+    "observed/config-to-result/lab4/59-model-no-credential.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/59-model-no-credential.command.txt"
+    },
+    "observed/config-to-result/lab4/59-model-real-answer.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/59-model-real-answer.stdout.txt"
+    },
+    "observed/config-to-result/lab4/59-model-real-answer.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/59-model-real-answer.command.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-ephemeral-read.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-ephemeral-read.stdout.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-ephemeral-read.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-ephemeral-read.command.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-original-events.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-original-events.stdout.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-original-events.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-original-events.command.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-original-pvc.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-original-pvc.stdout.txt"
+    },
+    "observed/config-to-result/lab4/61-storage-original-pvc.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/61-storage-original-pvc.command.txt"
+    },
+    "observed/config-to-result/lab4/62-oom-fixed-output.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/62-oom-fixed-output.stdout.txt"
+    },
+    "observed/config-to-result/lab4/62-oom-fixed-output.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/62-oom-fixed-output.command.txt"
+    },
+    "observed/config-to-result/lab4/62-oom-termination.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/62-oom-termination.stdout.txt"
+    },
+    "observed/config-to-result/lab4/62-oom-termination.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/62-oom-termination.command.txt"
+    },
+    "observed/config-to-result/lab4/63-websocket-browser-statuses.json": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/63-websocket-browser-statuses.json"
+    },
+    "observed/config-to-result/lab4/64-tls-curl-after.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/64-tls-curl-after.stdout.txt"
+    },
+    "observed/config-to-result/lab4/64-tls-curl-after.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/64-tls-curl-after.command.txt"
+    },
+    "observed/config-to-result/lab4/66-conflict-recovered-content.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/66-conflict-recovered-content.stdout.txt"
+    },
+    "observed/config-to-result/lab4/66-conflict-recovered-content.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/66-conflict-recovered-content.command.txt"
+    },
+    "observed/config-to-result/lab4/66-conflict-status.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/66-conflict-status.stdout.txt"
+    },
+    "observed/config-to-result/lab4/66-conflict-status.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/66-conflict-status.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-failing-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-failing-head.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-failing-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-failing-head.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-failure.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-failure.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-failure.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-failure.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-fixed.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-fixed.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-fixed.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-fixed.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-repair-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-repair-head.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-ide-repair-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-ide-repair-head.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-job-raw.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-job-raw.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-ci-job-raw.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-ci-job-raw.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-answer.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-answer.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-answer.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-answer.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-automount.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-automount.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-automount.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-automount.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-denied.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-denied.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-denied.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-denied.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-deployment.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-deployment.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-model-deployment.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-model-deployment.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-pr-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-pr-head.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-pr-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-pr-head.command.txt"
+    },
+    "observed/config-to-result/lab4/lab4-readme-opened-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-readme-opened-head.stdout.txt"
+    },
+    "observed/config-to-result/lab4/lab4-readme-opened-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/config-to-result/lab4/lab4-readme-opened-head.command.txt"
+    },
+    "observed/replay-2026-11-30/lab4-troubleshooting/63-scc-current-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-11-30/lab4-troubleshooting/63-scc-current-workspace.stdout.txt"
+    },
+    "observed/replay-2026-11-30/lab4-troubleshooting/63-scc-current-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-11-30/lab4-troubleshooting/63-scc-current-workspace.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/ci-verified-failing-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ci-verified-failing-head.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/ci-verified-failing-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ci-verified-failing-head.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/ci-verified-passed.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ci-verified-passed.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/ci-verified-passed.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/ci-verified-passed.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-pr-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-pr-head.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-pr-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-pr-head.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-pr-workspace.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-pr-workspace.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-pr-workspace.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-pr-workspace.command.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-readme-launched-head.stdout.txt": {
+      "kind": "native runtime readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-readme-launched-head.stdout.txt"
+    },
+    "observed/replay-2026-12-01/commands/public-readme-launched-head.command.txt": {
+      "kind": "command for the adjacent readback",
+      "source": "Demo 01/replay-2026-12-01/commands/public-readme-launched-head.command.txt"
+    }
+  },
+  "excluded_by_credential_scan": []
+}

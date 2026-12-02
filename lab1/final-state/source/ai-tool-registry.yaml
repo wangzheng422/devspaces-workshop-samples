@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-ai-tool-registry
+  namespace: openshift-devspaces
+  labels:
+    app.kubernetes.io/component: ai-tool-registry
+    app.kubernetes.io/part-of: che.eclipse.org
+data:
+  registry.json: |
+    {
+      "providers": [
+        {
+          "id": "opencodeai/opencode",
+          "name": "OpenCode",
+          "publisher": "opencode.ai",
+          "description": "OpenCode CLI for the workshop injection test.",
+          "docsUrl": "https://opencode.ai"
+        }
+      ],
+      "tools": [
+        {
+          "providerId": "opencodeai/opencode",
+          "tag": "next",
+          "name": "OpenCode",
+          "url": "https://opencode.ai",
+          "binary": "opencode",
+          "pattern": "init",
+          "injectorImage": "quay.io/che-incubator/dashboard-ai/opencode:next",
+          "envVarName": "OPENAI_API_KEY"
+        }
+      ]
+    }

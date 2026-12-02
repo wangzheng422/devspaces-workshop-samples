@@ -1,0 +1,1 @@
+{"containerID":"cri-o://a9be74ad2651843c37189bde44127262546852fa90b5630f105cc37bf3f01ec3","exitCode":137,"finishedAt":"2026-12-01T09:07:21Z","reason":"OOMKilled","startedAt":"2026-12-01T09:07:13Z"}

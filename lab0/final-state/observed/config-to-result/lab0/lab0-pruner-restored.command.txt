@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:04:06.671320+08:00
+Working directory: labs
+Command: oc -n openshift-operators get dwoc devworkspace-operator-config -o 'jsonpath={.config.workspace.cleanupCronJob}{"\n"}'
+Exit code: 0

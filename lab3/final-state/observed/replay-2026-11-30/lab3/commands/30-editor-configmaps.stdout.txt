@@ -1,0 +1,3 @@
+NAME                                DATA   AGE     LABELS
+workshop-jupyterlab-editor          1      4d21h   app.kubernetes.io/component=editor-definition,app.kubernetes.io/part-of=che.eclipse.org
+ds331-workshop-ops-cockpit-editor   1      4d21h   app.kubernetes.io/component=editor-definition,app.kubernetes.io/part-of=che.eclipse.org

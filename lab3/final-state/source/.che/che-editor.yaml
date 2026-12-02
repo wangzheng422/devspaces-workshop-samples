@@ -1,0 +1,3 @@
+# Place this file at /.che/che-editor.yaml in a Git repository to set a repo-wide default editor.
+# Note: URL parameter ?che-editor=... takes higher precedence and overrides this file.
+id: workshop/jupyterlab/latest

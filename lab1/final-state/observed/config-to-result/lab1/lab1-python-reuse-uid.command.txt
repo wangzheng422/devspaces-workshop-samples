@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:21:50.195352+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-python -o 'jsonpath={.metadata.uid}'
+Exit code: 0

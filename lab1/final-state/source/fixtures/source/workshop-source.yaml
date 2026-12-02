@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workshop-source
+  namespace: ds331-workshop-fixtures
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workshop-source
+  template:
+    metadata:
+      labels:
+        app: workshop-source
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: unpack
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -m, tarfile, --filter, data, -e, /input/fixture.tgz, /site]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: input
+              mountPath: /input
+              readOnly: true
+            - name: site
+              mountPath: /site
+      containers:
+        - name: http
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -m, http.server, "8080", --bind, 0.0.0.0, --directory, /site]
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /devfile.yaml
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: site
+              mountPath: /site
+              readOnly: true
+      volumes:
+        - name: input
+          configMap:
+            name: workshop-source-content
+        - name: site
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workshop-source
+  namespace: ds331-workshop-fixtures
+spec:
+  type: ClusterIP
+  selector:
+    app: workshop-source
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

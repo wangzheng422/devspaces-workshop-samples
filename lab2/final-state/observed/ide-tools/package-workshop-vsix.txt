@@ -1,0 +1,11 @@
+ INFO  Files included in the VSIX:
+workshop-lab.ide-profile-snippets-0.0.1.vsix
+├─ [Content_Types].xml
+├─ extension.vsixmanifest
+└─ extension/
+   ├─ package.json [0.41 KB]
+   ├─ readme.md [0.28 KB]
+   └─ snippets/
+      └─ yaml.json [0.16 KB]
+
+ DONE  Packaged: [LOCAL-PATH] (5 files, 1.97 KB)

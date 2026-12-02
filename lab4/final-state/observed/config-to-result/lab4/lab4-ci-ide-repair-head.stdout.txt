@@ -1,0 +1,5 @@
+From https://github.com/wangzheng422/devspaces-workshop-samples
+ * branch            7cfb0dee0601dca914844de0d00195275f419a3a -> FETCH_HEAD
+Previous HEAD position was cafaa0f Add workshop samples and failing CI fixture
+HEAD is now at 7cfb0de Fix CI and pin the failing checkout in its Raw Devfile
+7cfb0dee0601dca914844de0d00195275f419a3a

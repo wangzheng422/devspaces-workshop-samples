@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-automount-first
+  labels:
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: subpath
+    controller.devfile.io/mount-path: /tmp/workshop-config
+    controller.devfile.io/mount-to-devworkspace-include: workshop-automount-conflict
+data:
+  check.txt: first
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-automount-second
+  labels:
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: subpath
+    controller.devfile.io/mount-path: /tmp/workshop-config
+    controller.devfile.io/mount-to-devworkspace-include: workshop-automount-conflict
+data:
+  check.txt: second
+---
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  name: workshop-automount-conflict
+spec:
+  started: true
+  routingClass: basic
+  template:
+    attributes:
+      controller.devfile.io/storage-type: ephemeral
+    components:
+      - name: tools
+        container:
+          image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+          command: ["/bin/sleep", "infinity"]
+          memoryRequest: 32Mi
+          memoryLimit: 128Mi
+          mountSources: false

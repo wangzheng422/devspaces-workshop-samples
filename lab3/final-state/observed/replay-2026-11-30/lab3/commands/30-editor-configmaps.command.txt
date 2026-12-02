@@ -1,0 +1,4 @@
+Time: 2026-11-30T22:24:34.844054+08:00
+Working directory: labs
+Command: oc -n openshift-devspaces get configmap workshop-jupyterlab-editor ds331-workshop-ops-cockpit-editor --show-labels
+Exit code: 0

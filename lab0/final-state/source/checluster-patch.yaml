@@ -1,0 +1,31 @@
+spec:
+  components:
+    dashboard:
+      headerMessage:
+        show: true
+        text: "OpenShift Dev Spaces 3.31 Workshop — 所有工作区运行于受管沙箱命名空间"
+  devEnvironments:
+    persistUserHome:
+      enabled: true
+    disableContainerBuildCapabilities: false
+    secondsOfInactivityBeforeIdling: 1800
+    defaultContainerResources:
+      limits:
+        cpu: "2"
+        memory: 3Gi
+      requests:
+        cpu: 500m
+        memory: 1Gi
+    containerResourceCaps:
+      limits:
+        cpu: "4"
+        memory: 8Gi
+      requests:
+        cpu: "2"
+        memory: 4Gi
+    storage:
+      pvcStrategy: per-user
+      perUserStrategyPvcConfig:
+        claimSize: 10Gi
+      perWorkspaceStrategyPvcConfig:
+        claimSize: 5Gi

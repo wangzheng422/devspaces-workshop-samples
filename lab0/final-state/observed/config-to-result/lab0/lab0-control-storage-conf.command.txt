@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:03:21.404269+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace41525b5128ff4f7d-779f8574df-8ns96 -c tools -- cat /opt/workshop-config/containers/storage.conf
+Exit code: 0

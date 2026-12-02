@@ -1,0 +1,79 @@
+Adding cluster TLS certificate authority to trust store
+Receiving source from STDIN as archive ...
+Adding cluster TLS certificate authority to trust store
+Adding cluster TLS certificate authority to trust store
+time="2026-12-01T06:46:00Z" level=info msg="Not using native diff for overlay, this may cause degraded performance for building images: kernel has CONFIG_OVERLAY_FS_REDIRECT_DIR enabled"
+I1201 06:46:00.061490       1 defaults.go:112] Defaulting to storage driver "overlay" with options [mountopt=metacopy=on].
+Caching blobs under "/var/cache/blobs".
+
+Pulling image docker.io/mikefarah/yq:4.54.3 ...
+Trying to pull docker.io/mikefarah/yq:4.54.3...
+Getting image source signatures
+Copying blob sha256:518936fae57ed1c6bf5330c6dadd81893d8083464b1880c8c833ad885d27beab
+Copying blob sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788
+Copying blob sha256:014ed6f36aa5db69292bbfe1fb3ea9c17c66859bcba27b369b75fbed621ea085
+Copying blob sha256:7dee2ab0bb5d4b7fa6f9d9c8079be4f629788c9405ccc5c919a111a8aaac69c3
+Copying blob sha256:71e15347268cd1f187bfa3ee4c71b6683511f95e4a1ac1cec49096da72f02cc8
+Copying config sha256:07511b0a3c9142cc6be00163e882ff3726051163be01059a3f2b5030b96848ac
+Writing manifest to image destination
+
+Pulling image ghcr.io/astral-sh/uv:0.13.10 ...
+Trying to pull ghcr.io/astral-sh/uv:0.13.10...
+Getting image source signatures
+Copying blob sha256:f7381e89659e889c8a96ff3d4b2a2cb9f7bf087d7e4720e6914f614f296dc54a
+Copying blob sha256:d3cf3ce9490778fee2974a388fda4a300d3efadc1a0d70a21c4108b99ddc53bd
+Copying config sha256:dac3b321b249d289ee8d1e7fc6eb0cb6dff3c9368d5d3edf99a40ce38064b59f
+Writing manifest to image destination
+
+Pulling image registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a ...
+Trying to pull registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a...
+Getting image source signatures
+Copying blob sha256:53e8525497c13f1dc23360905efbaf82b5ce689af26574a9d0778d2ac681cced
+Copying blob sha256:42dd82cfea990337e85629f4800f64d42e5fca052db254cd3386d99051476958
+Copying config sha256:d4ec795ffe867af2b12617f17bff7fb7e3efa60ae4c70148562ae0bb7465b511
+Writing manifest to image destination
+Adding transient rw bind mount for /run/secrets/rhsm
+STEP 1/13: FROM registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+STEP 2/13: USER 0
+--> 06ea751d63dd
+STEP 3/13: RUN mkdir -p /opt/workshop/bin
+--> f8505824097b
+STEP 4/13: COPY --from=docker.io/mikefarah/yq:4.54.3 /usr/bin/yq /opt/workshop/bin/yq
+--> 72bba2b4e58b
+STEP 5/13: COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /opt/workshop/bin/
+--> 3396e991dfd7
+STEP 6/13: COPY scripts/preflight-init.sh scripts/poststart-check.sh /opt/workshop/bin/
+--> 1727e0e221dd
+STEP 7/13: RUN chmod 0755 /opt/workshop/bin/preflight-init.sh /opt/workshop/bin/poststart-check.sh
+--> 4a3fd9f26c15
+STEP 8/13: RUN cat <<'EOF' > /opt/workshop/bin/ws-doctor (#!/usr/bin/env bash...)
+--> c4738cb8a7cc
+STEP 9/13: RUN chmod +x /opt/workshop/bin/ws-doctor && ln -sf /opt/workshop/bin/ws-doctor /usr/local/bin/ws-doctor
+--> f7ff9f1508cf
+STEP 10/13: USER 1001
+--> 7eb24397cc04
+STEP 11/13: ENV PATH="/opt/workshop/bin:${PATH}"
+--> 6a992b8a2fce
+STEP 12/13: ENV "OPENSHIFT_BUILD_NAME"="workshop-udi-4" "OPENSHIFT_BUILD_NAMESPACE"="ds331-ide-images"
+--> 84e42f0595cc
+STEP 13/13: LABEL "io.openshift.build.name"="workshop-udi-4" "io.openshift.build.namespace"="ds331-ide-images"
+COMMIT temp.builder.openshift.io/ds331-ide-images/workshop-udi-4:25d17d76
+--> 51b87fe00520
+Successfully tagged temp.builder.openshift.io/ds331-ide-images/workshop-udi-4:25d17d76
+51b87fe00520d4ac6d09ad12890446f912b5b68de6359e4ad198c8cd45dfac7b
+
+Pushing image image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-ide-images/workshop-udi:lesson ...
+Getting image source signatures
+Copying blob sha256:f1c0604c3d7d45a761a6f714e61ed14851f62b2eeb21274795b6ad17d95241de
+Copying blob sha256:53e8525497c13f1dc23360905efbaf82b5ce689af26574a9d0778d2ac681cced
+Copying blob sha256:6969ed2fc49aab3bedfe4cc8cfc023cee527d97c89f31c1fc7fea835ecbaa677
+Copying blob sha256:42dd82cfea990337e85629f4800f64d42e5fca052db254cd3386d99051476958
+Copying blob sha256:d863eaa75fae1eca5a0bc93c96ac2d6b3a1e8c408a3ca535eee28a39cfc5c324
+Copying blob sha256:0083ad80bf20a0478c640abb37d4ee457ecac398807425f127b0675d0366ebee
+Copying blob sha256:4be07e92cc3309f8c2a3a9e3acf27120fa57131f9d911f95b52363fd47d02a61
+Copying blob sha256:8c858003d502c1d4b3eaefb7185a759be55c19ccd631e46478234a9b427eb14a
+Copying blob sha256:56b37d41b9f46d30eee925c567df90fe4afe1203455dae8e8e14090dff026643
+Copying config sha256:51b87fe00520d4ac6d09ad12890446f912b5b68de6359e4ad198c8cd45dfac7b
+Writing manifest to image destination
+Successfully pushed image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-ide-images/workshop-udi@sha256:106c0f353ed36872025fb5a477986212ad1c8c1571641aa26e69a59c0b90dc94
+Push successful

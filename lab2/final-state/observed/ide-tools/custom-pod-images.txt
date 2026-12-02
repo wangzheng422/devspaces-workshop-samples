@@ -1,0 +1,4 @@
+project-clone	registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+che-code-injector	registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+tools	image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-ide-images/workshop-udi@sha256:106c0f353ed36872025fb5a477986212ad1c8c1571641aa26e69a59c0b90dc94
+che-gateway	registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065

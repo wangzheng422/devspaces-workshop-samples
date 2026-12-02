@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:03:51.256818+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get pod workspaceb0b9984880d64af5-5d869974c-jvbd9 -o 'custom-columns=NAME:.spec.containers[*].name,IMAGE:.spec.containers[*].image,CPU_LIMIT:.spec.containers[*].resources.limits.cpu,MEMORY_LIMIT:.spec.containers[*].resources.limits.memory'
+Exit code: 0

@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:00:38.897344+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace5a700133cfec4713-6c77db4d46-4w6g7 -c tools -- env XDG_CONFIG_HOME=/tmp/workshop-fuse/config /usr/bin/podman.orig --root /tmp/workshop-fuse/storage --runroot /tmp/workshop-fuse/run build --pull=never -t localhost/workshop-test:n30 /tmp/workshop-fuse/context
+Exit code: 0

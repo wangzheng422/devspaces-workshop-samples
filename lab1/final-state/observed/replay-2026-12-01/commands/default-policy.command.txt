@@ -1,0 +1,4 @@
+Time: 2026-12-01T09:04:10.467155+08:00
+Working directory: labs
+Command: oc -n openshift-devspaces get checluster devspaces -o 'jsonpath={.spec.devEnvironments.storage.pvcStrategy}'
+Exit code: 0

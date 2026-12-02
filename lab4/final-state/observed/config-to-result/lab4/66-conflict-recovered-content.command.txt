@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:07:53.728100+08:00
+Working directory: labs
+Command: oc -n ds331-v3-faults exec workspace4c2558225dcc4294-ffc5cd458-hn57f -c tools -- cat /tmp/workshop-config/check.txt
+Exit code: 0

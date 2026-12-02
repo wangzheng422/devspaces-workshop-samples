@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-team-env
+  labels:
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: env
+    controller.devfile.io/mount-on-start: "true"
+    controller.devfile.io/mount-to-devworkspace-include: "workshop-*"
+data:
+  WORKSHOP_MODE: "enabled"
+  PIP_INDEX_URL: "https://pypi.org/simple"
+  CORP_ARTIFACT_MIRROR: "https://mirror.example.invalid.example.com"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workshop-gitconfig
+  labels:
+    controller.devfile.io/mount-to-devworkspace: "true"
+    controller.devfile.io/watch-configmap: "true"
+  annotations:
+    controller.devfile.io/mount-as: subpath
+    controller.devfile.io/mount-path: /home/user
+    controller.devfile.io/mount-on-start: "true"
+data:
+  .gitconfig: |
+    [core]
+      autocrlf = input
+    [pull]
+      rebase = true
+    [init]
+      defaultBranch = main

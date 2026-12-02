@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:19:23.394276+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspacef98b379724c847d3-65c55bf98d-ncjwg -c tools -- cat /tmp/workshop-lab4-model-answer.log
+Exit code: 0

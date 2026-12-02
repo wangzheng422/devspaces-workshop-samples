@@ -1,0 +1,31 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: lab2-build-udi-
+spec:
+  pipelineRef:
+    name: lab2-build-udi
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  params:
+  - name: BASE_IMAGE
+    value: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+  - name: IMAGE
+    value: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+  workspaces:
+  - name: source
+    configMap:
+      name: lab2-udi-source
+      items:
+      - key: Containerfile
+        path: Containerfile
+      - key: preflight-init.sh
+        path: scripts/preflight-init.sh
+      - key: poststart-check.sh
+        path: scripts/poststart-check.sh
+  - name: dockerconfig
+    secret:
+      secretName: lab2-registry-dockerconfig
+      items:
+      - key: .dockerconfigjson
+        path: config.json

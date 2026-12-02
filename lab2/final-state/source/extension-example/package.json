@@ -1,0 +1,19 @@
+{
+  "name": "ide-profile-snippets",
+  "displayName": "Workshop Profile Snippets",
+  "description": "A YAML snippet for the Dev Spaces workspace customization lab.",
+  "version": "0.0.1",
+  "publisher": "workshop-lab",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Snippets"],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "yaml",
+        "path": "./snippets/yaml.json"
+      }
+    ]
+  }
+}

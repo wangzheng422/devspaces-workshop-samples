@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workshop-git
+  labels:
+    app: workshop-git
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workshop-git
+  template:
+    metadata:
+      labels:
+        app: workshop-git
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: extract
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -c]
+          args: ['import tarfile; tarfile.open("/source/fixture.tgz").extractall("/build", filter="data")']
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: bundle
+              mountPath: /source
+              readOnly: true
+            - name: work
+              mountPath: /build
+      containers:
+        - name: http
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: [python3, -m, http.server, "8080", --directory, /build]
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /workshop.git/info/refs
+              port: http
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: work
+              mountPath: /build
+              readOnly: true
+      volumes:
+        - name: bundle
+          configMap:
+            name: workshop-git-fixture
+        - name: work
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workshop-git
+spec:
+  selector:
+    app: workshop-git
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

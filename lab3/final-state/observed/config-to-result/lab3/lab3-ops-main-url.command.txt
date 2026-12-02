@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:06:54.648084+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-sample-idk6 -o 'jsonpath={.status.mainUrl}'
+Exit code: 0

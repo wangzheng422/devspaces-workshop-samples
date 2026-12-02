@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workshop-model
+  labels:
+    app: workshop-model
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: workshop-model
+  template:
+    metadata:
+      labels:
+        app: workshop-model
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: fetch-model
+          image: registry.access.redhat.com/ubi9/python-312:latest
+          command: ["python3", "-c"]
+          args:
+            - |
+              import hashlib
+              import urllib.request
+              from pathlib import Path
+
+              url = ("https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/"
+                     "9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf")
+              expected = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+              digest = hashlib.sha256()
+              partial = Path("/models/model.gguf.part")
+              with urllib.request.urlopen(url, timeout=120) as response, partial.open("wb") as file:
+                  for chunk in iter(lambda: response.read(1024 * 1024), b""):
+                      digest.update(chunk)
+                      file.write(chunk)
+              if digest.hexdigest() != expected:
+                  partial.unlink()
+                  raise SystemExit("Model SHA-256 verification failed")
+              partial.rename("/models/model.gguf")
+              print("Verified model SHA-256:", digest.hexdigest())
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 256Mi
+          volumeMounts:
+            - name: model
+              mountPath: /models
+      containers:
+        - name: llama-server
+          image: ghcr.io/ggml-org/llama.cpp@sha256:8088e24a4a458a35eea1b6b9e9c333876da2a0cf4c77ca8e79fcab7cc4a097c8
+          args:
+            - --model
+            - /models/model.gguf
+            - --alias
+            - workshop-qwen
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --ctx-size
+            - "2048"
+            - --threads
+            - "2"
+            - --no-webui
+            - --api-key-file
+            - /model-auth/WORKSHOP_MODEL_KEY
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 500m
+              memory: 768Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          volumeMounts:
+            - name: model
+              mountPath: /models
+              readOnly: true
+            - name: model-auth
+              mountPath: /model-auth
+              readOnly: true
+      volumes:
+        - name: model
+          emptyDir:
+            sizeLimit: 1Gi
+        - name: model-auth
+          secret:
+            secretName: workshop-model-auth
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: workshop-model
+  labels:
+    app: workshop-model
+spec:
+  selector:
+    app: workshop-model
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

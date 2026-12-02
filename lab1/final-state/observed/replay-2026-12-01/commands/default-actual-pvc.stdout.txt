@@ -1,0 +1,2 @@
+NAME                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+claim-devworkspace   Bound    pvc-a4b44a23-89c5-46ba-95ae-e404544209ff   10Gi       RWO            nfs-csi        <unset>                 2m32s

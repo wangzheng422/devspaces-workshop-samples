@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON               OBJECT                                           MESSAGE
+3s          Warning   ProvisioningFailed   persistentvolumeclaim/workshop-unbound-storage   storageclass.storage.k8s.io "workshop-missing-storage-class" not found

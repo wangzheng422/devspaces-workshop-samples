@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:07:15.676374+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace66e1a50a5e4f4646-f5b6df444-tr9p2 -c tools -- curl -sS -i --max-time 15 --cacert /tmp/workshop-lab-ca.crt https://workshop-tls.ds331-v3-faults.svc.example.invalid:8443/
+Exit code: 0

@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:18:15.704808+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get secret workshop-model-client -o 'go-template={{index .metadata.labels "controller.devfile.io/mount-to-devworkspace"}} {{index .metadata.labels "controller.devfile.io/watch-secret"}} {{index .metadata.annotations "controller.devfile.io/mount-as"}} {{index .metadata.annotations "controller.devfile.io/mount-on-start"}}'
+Exit code: 0

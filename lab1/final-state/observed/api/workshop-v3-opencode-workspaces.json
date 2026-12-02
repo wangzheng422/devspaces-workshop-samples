@@ -1,0 +1,1554 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "workshop/ops-cockpit/1.0.0",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    che-editor=workshop/ops-cockpit/1.0.0&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T00:54:16.277Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T00:54:13Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample"
+        },
+        "name": "workshop-sample",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "138820",
+        "uid": "ed863731-d0ae-42db-8c93-53258a00ab53"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "ops-cockpit-workshop-sample"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:54:41Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspaceed863731d0ae42db",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample/8080/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 246f7690f99b3d83e9c0e5a86a4458ce4e5830ab\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/246f7690f99b3d83e9c0e5a86a4458ce4e5830ab\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:02:37.333Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:02:34Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-btzq"
+        },
+        "name": "workshop-sample-btzq",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "143654",
+        "uid": "f266dfb3-01d9-4707-ab81-20104082bd9e"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-btzq"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "246f7690f99b3d83e9c0e5a86a4458ce4e5830ab"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:36Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspacef266dfb301d94707",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-btzq/3100/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:01:47.545Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:01:45Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-ebmh"
+        },
+        "name": "workshop-sample-ebmh",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "143269",
+        "uid": "16a77acb-64a5-4b00-a54f-4125d4d951ca"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-ebmh"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:02:49Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace16a77acb64a54b00",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-ebmh/3100/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "workshop/ops-cockpit/1.0.0",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    ai-provider=opencodeai/opencode&che-editor=workshop/ops-cockpit/1.0.0&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:02:25.701Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:02:23Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-efoa"
+        },
+        "name": "workshop-sample-efoa",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "144451",
+        "uid": "32c3cc60-ebb0-4c0f-adf7-f213c0a0b790"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "ops-cockpit-workshop-sample-efoa"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "commands": [
+            {
+              "apply": {
+                "component": "opencode-injector"
+              },
+              "id": "install-opencode"
+            },
+            {
+              "exec": {
+                "commandLine": "for rc in \"$HOME/.bashrc\" \"$HOME/.profile\"; do grep -q injected-tools \"$rc\" 2>/dev/null || echo 'export PATH=\"/injected-tools/bin:$PATH\"' >> \"$rc\" 2>/dev/null; done; true",
+                "component": "tools",
+                "label": "Set up OpenCode",
+                "workingDir": "${CHE_PROJECTS_ROOT}"
+              },
+              "id": "symlink-opencode"
+            }
+          ],
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "PATH",
+                    "value": "/injected-tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "tools"
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "name": "injected-tools",
+              "volume": {
+                "size": "512Mi"
+              }
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "container": {
+                "args": [
+                  "-c",
+                  "rm -f /injected-tools/bin/opencode /injected-tools/bin/opencode-bin 2>/dev/null; mkdir -p /injected-tools/bin && cp /usr/local/bin/opencode /injected-tools/bin/opencode && { test -f /usr/local/bin/opencode-bin && cp /usr/local/bin/opencode-bin /injected-tools/bin/opencode-bin || true; }"
+                ],
+                "command": [
+                  "/bin/sh"
+                ],
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/che-incubator/dashboard-ai/opencode:next",
+                "memoryLimit": "1024Mi",
+                "mountSources": false,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "opencode-injector"
+            }
+          ],
+          "events": {
+            "postStart": [
+              "symlink-opencode"
+            ],
+            "preStart": [
+              "install-opencode"
+            ]
+          },
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:04:57Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace32c3cc60ebb04c0f",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-efoa/8080/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:01:36.902Z",
+          "controller.devfile.io/started-at": "1796087072844",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:01:34Z",
+        "finalizers": [
+          "storage.controller.devfile.io",
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-f0r5"
+        },
+        "name": "workshop-sample-f0r5",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "144182",
+        "uid": "42617c06-933f-4529-978c-976c82176a17"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-f0r5"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "per-user"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:37Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:29Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:32Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace42617c06933f4529",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-f0r5/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-f0r5/3100/",
+        "phase": "Running"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "workshop/jupyterlab/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    che-editor=workshop/jupyterlab/latest&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T00:54:56.737Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T00:54:54Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-fopg"
+        },
+        "name": "workshop-sample-fopg",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "144447",
+        "uid": "69501112-ba5a-4d79-bd6b-63cc7bfbf5a4"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "jupyterlab-workshop-sample-fopg"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:04:57Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace69501112ba5a4d79",
+        "mainUrl": "https://workshop-d01-workshop-sample-fopg-jupyter-main.apps.example.invalid/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    ai-provider=opencodeai/opencode&che-editor=che-incubator/che-code/latest&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:01:20.192Z",
+          "controller.devfile.io/started-at": "1796086915936",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:01:17Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-gjqg"
+        },
+        "name": "workshop-sample-gjqg",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "142795",
+        "uid": "9150a1a8-7f70-4a74-be62-8b9a1957cb35"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-gjqg"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "commands": [
+            {
+              "apply": {
+                "component": "opencode-injector"
+              },
+              "id": "install-opencode"
+            },
+            {
+              "exec": {
+                "commandLine": "for rc in \"$HOME/.bashrc\" \"$HOME/.profile\"; do grep -q injected-tools \"$rc\" 2>/dev/null || echo 'export PATH=\"/injected-tools/bin:$PATH\"' >> \"$rc\" 2>/dev/null; done; true",
+                "component": "tools",
+                "label": "Set up OpenCode",
+                "workingDir": "${CHE_PROJECTS_ROOT}"
+              },
+              "id": "symlink-opencode"
+            }
+          ],
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "PATH",
+                    "value": "/injected-tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "tools"
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "name": "injected-tools",
+              "volume": {
+                "size": "512Mi"
+              }
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "container": {
+                "args": [
+                  "-c",
+                  "rm -f /injected-tools/bin/opencode /injected-tools/bin/opencode-bin 2>/dev/null; mkdir -p /injected-tools/bin && cp /usr/local/bin/opencode /injected-tools/bin/opencode && { test -f /usr/local/bin/opencode-bin && cp /usr/local/bin/opencode-bin /injected-tools/bin/opencode-bin || true; }"
+                ],
+                "command": [
+                  "/bin/sh"
+                ],
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/che-incubator/dashboard-ai/opencode:next",
+                "memoryLimit": "1024Mi",
+                "mountSources": false,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "opencode-injector"
+            }
+          ],
+          "events": {
+            "postStart": [
+              "symlink-opencode"
+            ],
+            "preStart": [
+              "install-opencode"
+            ]
+          },
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:20Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:53Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:01:55Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace9150a1a87f704a74",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-gjqg/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-gjqg/3100/",
+        "phase": "Running"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "url:\n  location: >-\n    https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml\nfactory:\n  params: >-\n    cpuLimit=2000m&image=quay.io/devfile/universal-developer-image:ubi9-latest&memoryLimit=4Gi&storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:03:04.425Z",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:03:03Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 5,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-koss"
+        },
+        "name": "workshop-sample-koss",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "143808",
+        "uid": "b0b99848-80d6-4af5-9ab0-6e3df85eddbf"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-koss"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": false,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "cpuLimit": "2000m",
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "4Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "message": "Workspace is stopped",
+            "status": "False",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:03:52Z",
+            "status": "Unknown",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspaceb0b9984880d64af5",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-koss/3100/",
+        "message": "Stopped",
+        "phase": "Stopped"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "url:\n  location: >-\n    https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml\nfactory:\n  params: >-\n    ai-provider=opencodeai/opencode&cpuLimit=2000m&image=quay.io/devfile/universal-developer-image:ubi9-latest&memoryLimit=4Gi&storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:05:13.914Z",
+          "controller.devfile.io/started-at": "1796087146334",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:05:12Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-q4dk"
+        },
+        "name": "workshop-sample-q4dk",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "144992",
+        "uid": "0b80cb44-53bf-4d7e-bf10-636e770aff56"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-q4dk"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "commands": [
+            {
+              "apply": {
+                "component": "opencode-injector"
+              },
+              "id": "install-opencode"
+            },
+            {
+              "exec": {
+                "commandLine": "for rc in \"$HOME/.bashrc\" \"$HOME/.profile\"; do grep -q injected-tools \"$rc\" 2>/dev/null || echo 'export PATH=\"/injected-tools/bin:$PATH\"' >> \"$rc\" 2>/dev/null; done; true",
+                "component": "tools",
+                "label": "Set up OpenCode",
+                "workingDir": "${CHE_PROJECTS_ROOT}"
+              },
+              "id": "symlink-opencode"
+            }
+          ],
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "cpuLimit": "2000m",
+                "env": [
+                  {
+                    "name": "PATH",
+                    "value": "/injected-tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "4Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "tools"
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "name": "injected-tools",
+              "volume": {
+                "size": "512Mi"
+              }
+            },
+            {
+              "attributes": {
+                "che.eclipse.org/admin-manageable": true
+              },
+              "container": {
+                "args": [
+                  "-c",
+                  "rm -f /injected-tools/bin/opencode /injected-tools/bin/opencode-bin 2>/dev/null; mkdir -p /injected-tools/bin && cp /usr/local/bin/opencode /injected-tools/bin/opencode && { test -f /usr/local/bin/opencode-bin && cp /usr/local/bin/opencode-bin /injected-tools/bin/opencode-bin || true; }"
+                ],
+                "command": [
+                  "/bin/sh"
+                ],
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/che-incubator/dashboard-ai/opencode:next",
+                "memoryLimit": "1024Mi",
+                "mountSources": false,
+                "sourceMapping": "/projects",
+                "volumeMounts": [
+                  {
+                    "name": "injected-tools",
+                    "path": "/injected-tools"
+                  }
+                ]
+              },
+              "name": "opencode-injector"
+            }
+          ],
+          "events": {
+            "postStart": [
+              "symlink-opencode"
+            ],
+            "preStart": [
+              "install-opencode"
+            ]
+          }
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:14Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:44Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:46Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace0b80cb4453bf4d7e",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-q4dk/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-q4dk/3100/",
+        "phase": "Running"
+      }
+    },
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-sample\n  displayName: Workshop Sample\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 3Gi\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: 7cfb0dee0601dca914844de0d00195275f419a3a\n  fileName: devfile.yaml\nfactory:\n  params: >-\n    override.devfileFilename=devfile.yaml&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T01:04:55.967Z",
+          "controller.devfile.io/started-at": "1796087130366",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T01:04:53Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-sample-qlsl"
+        },
+        "name": "workshop-sample-qlsl",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "144819",
+        "uid": "eeef908f-0f7d-4f6c-b09a-28528a719d6c"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-sample-qlsl"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "3Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "7cfb0dee0601dca914844de0d00195275f419a3a"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:56Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:57Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:57Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:04:57Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:27Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T01:05:30Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspaceeeef908f0f7d4f6c",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-qlsl/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample-qlsl/3100/",
+        "phase": "Running"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-n30-ci-debug
+projects:
+- name: workshop
+  clonePath: workshop
+  git:
+    remotes:
+      origin: http://workshop-git.ds331-lab4-runtime.svc.example.invalid:8080/workshop.git
+    checkoutFrom:
+      remote: origin
+      revision: 0703949cd0003f1600b71aa02a225be8af07146c
+components:
+- name: tools
+  attributes:
+    controller.devfile.io/merge-contribution: true
+  container:
+    image: '{{workshop-udi}}'
+    mountSources: true
+    sourceMapping: /projects
+    memoryLimit: 4Gi
+    cpuLimit: 2000m
+variables:
+  workshop-udi: registry.example.com/workshop/workshop-udi:3.31

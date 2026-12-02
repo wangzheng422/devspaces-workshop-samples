@@ -1,0 +1,6 @@
+{
+  "terminal.integrated.cwd": "/projects/app-backend",
+  "yaml.format.enable": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000
+}

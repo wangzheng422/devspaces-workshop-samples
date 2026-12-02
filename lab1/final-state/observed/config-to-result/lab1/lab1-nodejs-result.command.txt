@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:32:47.487139+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces exec workspace1d093c458bd74431-f849b8b9d-rcxh6 -c tools -- sh -c 'cd /projects/devspaces-workshop-samples && printenv WORKSHOP_STACK && git rev-parse HEAD && node hello.js'
+Exit code: 0

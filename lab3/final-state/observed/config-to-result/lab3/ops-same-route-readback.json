@@ -1,0 +1,19 @@
+{
+  "target": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample/8080/",
+  "workspace": "workshop-sample",
+  "authenticated_first": {
+    "marker": "DS331-LAB3-OPS-COCKPIT"
+  },
+  "anonymous": {
+    "final_host": "devspaces.apps.example.invalid",
+    "final_path": "/workshop-d01/workshop-sample/8080/",
+    "visible": "Log in with OpenShift",
+    "final_http": 403,
+    "marker_present": false
+  },
+  "authenticated_final": {
+    "final_url": "https://devspaces.apps.example.invalid/workshop-d01/workshop-sample/8080/",
+    "http": 200,
+    "marker": "DS331-LAB3-OPS-COCKPIT"
+  }
+}

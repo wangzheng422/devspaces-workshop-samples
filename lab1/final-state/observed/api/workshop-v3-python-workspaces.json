@@ -1,0 +1,163 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "workspace.devfile.io/v1alpha2",
+      "kind": "DevWorkspace",
+      "metadata": {
+        "annotations": {
+          "che.eclipse.org/che-editor": "che-incubator/che-code/latest",
+          "che.eclipse.org/devfile": "schemaVersion: 2.2.2\nmetadata:\n  name: workshop-python\n  displayName: Workshop Python\ncomponents:\n  - attributes:\n      controller.devfile.io/merge-contribution: true\n    name: tools\n    container:\n      image: quay.io/devfile/universal-developer-image:ubi9-latest\n      mountSources: true\n      memoryLimit: 2Gi\n      env:\n        - name: WORKSHOP_STACK\n          value: python\ncommands:\n  - id: workshop-python\n    exec:\n      component: tools\n      commandLine: python3 hello.py\n      workingDir: ${PROJECT_SOURCE}\n      group:\n        kind: run\n        isDefault: true\n",
+          "che.eclipse.org/devfile-source": "scm:\n  repo: https://github.com/wangzheng422/devspaces-workshop-samples.git\n  revision: b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94\n  fileName: devfiles/python.yaml\nfactory:\n  params: >-\n    override.devfileFilename=devfiles/python.yaml&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94\n",
+          "che.eclipse.org/last-updated-timestamp": "2026-12-01T00:57:32.104Z",
+          "controller.devfile.io/started-at": "1796086688698",
+          "controller.devfile.io/validated-kubernetes-resources": "[]",
+          "controller.devfile.io/validated-scc": "container-build"
+        },
+        "creationTimestamp": "2026-12-01T00:57:29Z",
+        "finalizers": [
+          "rbac.controller.devfile.io"
+        ],
+        "generation": 4,
+        "labels": {
+          "controller.devfile.io/creator": "a683dcef-e0ba-4c47-9624-075fe1b60e17",
+          "kubernetes.io/metadata.name": "workshop-python"
+        },
+        "name": "workshop-python",
+        "namespace": "workshop-d01-devspaces",
+        "resourceVersion": "140738",
+        "uid": "21170131-402a-40c9-a251-479c41a940b3"
+      },
+      "spec": {
+        "contributions": [
+          {
+            "kubernetes": {
+              "name": "che-code-workshop-python"
+            },
+            "name": "editor"
+          }
+        ],
+        "routingClass": "che",
+        "started": true,
+        "template": {
+          "attributes": {
+            "controller.devfile.io/devworkspace-config": {
+              "name": "devworkspace-config",
+              "namespace": "openshift-devspaces"
+            },
+            "controller.devfile.io/scc": "container-build",
+            "controller.devfile.io/storage-type": "ephemeral"
+          },
+          "commands": [
+            {
+              "exec": {
+                "commandLine": "python3 hello.py",
+                "component": "tools",
+                "group": {
+                  "isDefault": true,
+                  "kind": "run"
+                },
+                "workingDir": "${PROJECT_SOURCE}"
+              },
+              "id": "workshop-python"
+            }
+          ],
+          "components": [
+            {
+              "attributes": {
+                "controller.devfile.io/merge-contribution": true
+              },
+              "container": {
+                "env": [
+                  {
+                    "name": "WORKSHOP_STACK",
+                    "value": "python"
+                  },
+                  {
+                    "name": "HOST_USERS",
+                    "value": "true"
+                  }
+                ],
+                "image": "quay.io/devfile/universal-developer-image:ubi9-latest",
+                "memoryLimit": "2Gi",
+                "mountSources": true,
+                "sourceMapping": "/projects"
+              },
+              "name": "tools"
+            }
+          ],
+          "projects": [
+            {
+              "git": {
+                "checkoutFrom": {
+                  "remote": "origin",
+                  "revision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+                },
+                "remotes": {
+                  "origin": "https://github.com/wangzheng422/devspaces-workshop-samples.git"
+                }
+              },
+              "name": "devspaces-workshop-samples"
+            }
+          ]
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "DevWorkspace is starting",
+            "status": "True",
+            "type": "Started"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "Resolved plugins and parents from DevWorkspace",
+            "status": "True",
+            "type": "DevWorkspaceResolved"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "Storage ready",
+            "status": "True",
+            "type": "StorageReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "Networking ready",
+            "status": "True",
+            "type": "RoutingReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "DevWorkspace serviceaccount ready",
+            "status": "True",
+            "type": "ServiceAccountReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:57:32Z",
+            "message": "DevWorkspace secrets ready",
+            "status": "True",
+            "type": "PullSecretsReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:58:06Z",
+            "message": "DevWorkspace deployment ready",
+            "status": "True",
+            "type": "DeploymentReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-01T00:58:08Z",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "devworkspaceId": "workspace21170131402a40c9",
+        "mainUrl": "https://devspaces.apps.example.invalid/workshop-d01/workshop-python/3100/",
+        "message": "https://devspaces.apps.example.invalid/workshop-d01/workshop-python/3100/",
+        "phase": "Running"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+che-code-injector	registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+tools	quay.io/devfile/universal-developer-image:ubi9-latest	2500m	4Gi
+che-gateway	registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065		256Mi

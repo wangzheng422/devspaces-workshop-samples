@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:11:35.790597+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-sample-8nih -o wide
+Exit code: 0

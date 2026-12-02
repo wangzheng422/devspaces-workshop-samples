@@ -1,0 +1,4 @@
+Time: 2026-12-01T17:13:42.759698+08:00
+Working directory: labs
+Command: oc -n workshop-d01-devspaces get dw workshop-sample-fgcv -o 'jsonpath={range .spec.template.components[?(@.name=="tools")]}{.container.image}{"\t"}{.container.cpuLimit}{"\t"}{.container.memoryLimit}{end}'
+Exit code: 0
