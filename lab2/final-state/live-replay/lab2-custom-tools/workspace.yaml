@@ -1,0 +1,124 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-tools
+        displayName: Workshop Tools
+      projects:
+        - name: app-backend
+          clonePath: app-backend
+          git:
+            remotes:
+              origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+            checkoutFrom:
+              remote: origin
+              revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: '{{workshop-udi}}'
+            mountSources: true
+            sourceMapping: /projects
+      variables:
+        workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+    che.eclipse.org/devfile-source: |
+      url:
+        location: >-
+          http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile-tools.yaml
+      factory:
+        params: >-
+          storageType=ephemeral&url=http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile-tools.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:29:44.748Z'
+    controller.devfile.io/started-at: '1796196623085'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:29:42Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+    kubernetes.io/metadata.name: workshop-tools
+  name: workshop-tools
+  namespace: workshop-archive-b-devspaces
+  resourceVersion: '363141'
+  uid: b1c864cf-fabb-41be-b150-547584300db4
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-tools
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+    projects:
+    - clonePath: app-backend
+      git:
+        checkoutFrom:
+          remote: origin
+          revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+        remotes:
+          origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      name: app-backend
+    variables:
+      workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:29:44Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:29:44Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:29:44Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:29:45Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:29:45Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:29:45Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:30:21Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:30:23Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspaceb1c864cffabb41be
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-tools/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-tools/3100/
+  phase: Running

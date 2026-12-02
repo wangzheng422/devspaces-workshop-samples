@@ -1,0 +1,165 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: '1'
+  creationTimestamp: '2026-12-02T07:17:55Z'
+  generation: 1
+  labels:
+    app: workshop-model
+  name: workshop-model
+  namespace: ds331-v3-runtime
+  resourceVersion: '354456'
+  uid: 87ce32bd-3989-44cb-bea6-2337d4b3bb05
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: workshop-model
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: workshop-model
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --model
+        - /models/model.gguf
+        - --alias
+        - workshop-qwen
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8080'
+        - --ctx-size
+        - '2048'
+        - --threads
+        - '2'
+        - --no-webui
+        - --api-key-file
+        - /model-auth/WORKSHOP_MODEL_KEY
+        image: ghcr.io/ggml-org/llama.cpp@sha256:8088e24a4a458a35eea1b6b9e9c333876da2a0cf4c77ca8e79fcab7cc4a097c8
+        imagePullPolicy: IfNotPresent
+        name: llama-server
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2Gi
+          requests:
+            cpu: 500m
+            memory: 768Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /models
+          name: model
+          readOnly: true
+        - mountPath: /model-auth
+          name: model-auth
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      initContainers:
+      - args:
+        - |
+          import hashlib
+          import urllib.request
+          from pathlib import Path
+
+          url = ("https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/"
+                 "9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf")
+          expected = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+          digest = hashlib.sha256()
+          partial = Path("/models/model.gguf.part")
+          with urllib.request.urlopen(url, timeout=120) as response, partial.open("wb") as file:
+              for chunk in iter(lambda: response.read(1024 * 1024), b""):
+                  digest.update(chunk)
+                  file.write(chunk)
+          if digest.hexdigest() != expected:
+              partial.unlink()
+              raise SystemExit("Model SHA-256 verification failed")
+          partial.rename("/models/model.gguf")
+          print("Verified model SHA-256:", digest.hexdigest())
+        command:
+        - python3
+        - -c
+        image: registry.access.redhat.com/ubi9/python-312:latest
+        imagePullPolicy: Always
+        name: fetch-model
+        resources:
+          limits:
+            cpu: '1'
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /models
+          name: model
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - emptyDir:
+          sizeLimit: 1Gi
+        name: model
+      - name: model-auth
+        secret:
+          defaultMode: 420
+          secretName: workshop-model-auth
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:18:11Z'
+    lastUpdateTime: '2026-12-02T07:18:11Z'
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: 'True'
+    type: Available
+  - lastTransitionTime: '2026-12-02T07:17:55Z'
+    lastUpdateTime: '2026-12-02T07:18:11Z'
+    message: ReplicaSet "workshop-model-6f5cd4878" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: 'True'
+    type: Progressing
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1

@@ -1,0 +1,103 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-sample
+        displayName: Workshop Sample
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: quay.io/devfile/universal-developer-image:ubi9-latest
+            mountSources: true
+            memoryLimit: 3Gi
+    che.eclipse.org/devfile-source: |
+      url:
+        location: >-
+          https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+      factory:
+        params: >-
+          storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:31:16.788Z'
+    controller.devfile.io/started-at: '1796196713629'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:31:15Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: 7f7d5dd9-097c-49df-b015-63763607bb87
+    kubernetes.io/metadata.name: workshop-sample-peeq
+  name: workshop-sample-peeq
+  namespace: workshop-archive-devspaces
+  resourceVersion: '364274'
+  uid: 35c61719-dde4-4a81-9bf4-53b418e4e019
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-sample-peeq
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: quay.io/devfile/universal-developer-image:ubi9-latest
+        memoryLimit: 3Gi
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:31:16Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:31:16Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:31:16Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:31:17Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:31:17Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:31:17Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:31:51Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:31:53Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspace35c61719dde44a81
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-peeq/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-peeq/3100/
+  phase: Running

@@ -1,0 +1,2 @@
+custom-tools	https://devspaces.apps.example.invalid/#http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile-tools.yaml?storageType=ephemeral&new
+custom-ide	https://devspaces.apps.example.invalid/#http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile.yaml?storageType=ephemeral&new

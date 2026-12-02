@@ -1,0 +1,45 @@
+items:
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      che.routing.controller.devfile.io/component-name: jupyterlab-runtime
+      che.routing.controller.devfile.io/endpoint-name: jupyter-main
+    creationTimestamp: '2026-12-02T07:34:20Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspace6667abc68c564d15
+    name: workspace6667abc68c564d15-jupyterlab-runtime-8888-jupyter-main
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspace6667abc68c564d15
+      uid: 130e1421-c9b8-4108-b1b3-744a15472921
+    resourceVersion: '366100'
+    uid: f6a7d746-b0f6-4dcd-8626-8f0edc5d2df6
+  spec:
+    host: workshop-archive-b-workshop-sample-6cgh-jupyter-main.apps.example.invalid
+    port:
+      targetPort: 8888
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: edge
+    to:
+      kind: Service
+      name: workspace6667abc68c564d15-service
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: '2026-12-02T07:34:20Z'
+        status: 'True'
+        type: Admitted
+      host: workshop-archive-b-workshop-sample-6cgh-jupyter-main.apps.example.invalid
+      routerCanonicalHostname: router-default.apps.example.invalid
+      routerName: default
+      wildcardPolicy: None

@@ -1,0 +1,696 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["192.0.2.10/23"],"mac_address":"0a:58:0a:85:00:48","gateway_ips":["192.0.2.10"],"routes":[{"dest":"192.0.2.10/14","nextHop":"192.0.2.10"},{"dest":"192.0.2.10/16","nextHop":"192.0.2.10"},{"dest":"169.254.0.5/32","nextHop":"192.0.2.10"},{"dest":"100.64.0.0/16","nextHop":"192.0.2.10"}],"ip_address":"192.0.2.10/23","gateway_ip":"192.0.2.10","role":"primary"}}'
+    k8s.v1.cni.cncf.io/network-status: |-
+      [{
+          "name": "ovn-kubernetes",
+          "interface": "eth0",
+          "ips": [
+              "192.0.2.10"
+          ],
+          "mac": "0a:58:0a:85:00:48",
+          "default": true,
+          "dns": {}
+      }]
+    openshift.io/scc: container-build
+    security.openshift.io/validated-scc-subject-type: serviceaccount
+  creationTimestamp: '2026-12-02T07:23:30Z'
+  generateName: workspace004ec12c51114ead-6cd44d479-
+  generation: 1
+  labels:
+    controller.devfile.io/creator: 7f7d5dd9-097c-49df-b015-63763607bb87
+    controller.devfile.io/devworkspace_id: workspace004ec12c51114ead
+    controller.devfile.io/devworkspace_name: workshop-nodejs
+    pod-template-hash: 6cd44d479
+  name: workspace004ec12c51114ead-6cd44d479-s6tx9
+  namespace: workshop-archive-devspaces
+  ownerReferences:
+  - apiVersion: apps/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ReplicaSet
+    name: workspace004ec12c51114ead-6cd44d479
+    uid: bb9448c9-6e88-4e35-86fb-9e79a4d035ac
+  resourceVersion: '358763'
+  uid: 5d93bbb1-1a87-4121-826b-75ddbd497084
+spec:
+  containers:
+  - env:
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: PROJECT_SOURCE
+      value: /projects/devspaces-workshop-samples
+    - name: DEVWORKSPACE_COMPONENT_NAME
+      value: tools
+    - name: CHE_DASHBOARD_URL
+      value: https://devspaces.apps.example.invalid
+    - name: CHE_PLUGIN_REGISTRY_URL
+      value: https://devspaces.apps.example.invalid/plugin-registry/v3
+    - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+      value: http://plugin-registry.openshift-devspaces.svc.example.invalid:8080/v3
+    - name: CLUSTER_CONSOLE_URL
+      value: https://console-openshift-console.apps.example.invalid
+    - name: CLUSTER_CONSOLE_TITLE
+      value: OpenShift console
+    - name: OPENVSX_REGISTRY_URL
+    - name: WORKSHOP_STACK
+      value: nodejs
+    - name: HOST_USERS
+      value: 'true'
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-archive-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: workshop-nodejs
+    - name: DEVWORKSPACE_ID
+      value: workspace004ec12c51114ead
+    - name: DEVWORKSPACE_CREATOR
+      value: 7f7d5dd9-097c-49df-b015-63763607bb87
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - secretRef:
+        name: workshop-model-client
+    image: quay.io/devfile/universal-developer-image:ubi9-latest
+    imagePullPolicy: Always
+    lifecycle:
+      postStart:
+        exec:
+          command:
+          - /bin/sh
+          - -c
+          - |
+            {
+            nohup /checode/entrypoint-volume.sh > /checode/entrypoint-logs.txt 2>&1 &
+            } 1>/tmp/poststart-stdout.txt 2>/tmp/poststart-stderr.txt
+    name: tools
+    ports:
+    - containerPort: 3100
+      name: che-code
+      protocol: TCP
+    - containerPort: 13131
+      name: code-redirect-1
+      protocol: TCP
+    - containerPort: 13132
+      name: code-redirect-2
+      protocol: TCP
+    - containerPort: 13133
+      name: code-redirect-3
+      protocol: TCP
+    resources:
+      limits:
+        memory: 3Gi
+      requests:
+        memory: 384Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000790000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+  - image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    imagePullPolicy: IfNotPresent
+    name: che-gateway
+    resources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000790000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /etc/traefik
+      name: che-gateway
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  imagePullSecrets:
+  - name: workspace004ec12c51114ead-sa-dockercfg-598vg
+  initContainers:
+  - env:
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-archive-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: workshop-nodejs
+    - name: DEVWORKSPACE_ID
+      value: workspace004ec12c51114ead
+    - name: DEVWORKSPACE_CREATOR
+      value: 7f7d5dd9-097c-49df-b015-63763607bb87
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - secretRef:
+        name: workshop-model-client
+    image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    imagePullPolicy: Always
+    name: project-clone
+    resources:
+      limits:
+        cpu: '1'
+        memory: 1Gi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      capabilities:
+        drop:
+        - KILL
+        - MKNOD
+      runAsNonRoot: true
+      runAsUser: 1000790000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+  - command:
+    - /entrypoint-init-container.sh
+    env:
+    - name: PROJECTS_ROOT
+      value: /projects
+    - name: PROJECT_SOURCE
+      value: /projects/devspaces-workshop-samples
+    - name: DEVWORKSPACE_COMPONENT_NAME
+      value: che-code-injector
+    - name: CHE_DASHBOARD_URL
+      value: https://devspaces.apps.example.invalid
+    - name: CHE_PLUGIN_REGISTRY_URL
+      value: https://devspaces.apps.example.invalid/plugin-registry/v3
+    - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+      value: http://plugin-registry.openshift-devspaces.svc.example.invalid:8080/v3
+    - name: CLUSTER_CONSOLE_URL
+      value: https://console-openshift-console.apps.example.invalid
+    - name: CLUSTER_CONSOLE_TITLE
+      value: OpenShift console
+    - name: OPENVSX_REGISTRY_URL
+    - name: DEVWORKSPACE_NAMESPACE
+      value: workshop-archive-devspaces
+    - name: DEVWORKSPACE_NAME
+      value: workshop-nodejs
+    - name: DEVWORKSPACE_ID
+      value: workspace004ec12c51114ead
+    - name: DEVWORKSPACE_CREATOR
+      value: 7f7d5dd9-097c-49df-b015-63763607bb87
+    - name: DEVWORKSPACE_IDLE_TIMEOUT
+      value: 15m
+    - name: SSH_ASKPASS
+      value: /.ssh-askpass/ssh-askpass.sh
+    - name: DISPLAY
+      value: :0
+    - name: DEVWORKSPACE_METADATA
+      value: /devworkspace-metadata
+    - name: DEVWORKSPACE_FLATTENED_DEVFILE
+      value: /devworkspace-metadata/flattened.devworkspace.yaml
+    - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+      value: /devworkspace-metadata/original.devworkspace.yaml
+    envFrom:
+    - configMapRef:
+        name: che-user-settings
+    - secretRef:
+        name: workshop-model-client
+    image: registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+    imagePullPolicy: Always
+    name: che-code-injector
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 30m
+        memory: 32Mi
+    securityContext:
+      allowPrivilegeEscalation: true
+      capabilities:
+        add:
+        - SETGID
+        - SETUID
+        drop:
+        - ALL
+        - KILL
+        - MKNOD
+      readOnlyRootFilesystem: false
+      runAsNonRoot: true
+      runAsUser: 1000790000
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      subPath: tls-ca-bundle.pem
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      subPath: ssh-askpass.sh
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+  nodeName: master-02-demo
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Always
+  schedulerName: default-scheduler
+  securityContext:
+    fsGroup: 1000790000
+    seLinuxOptions:
+      level: s0:c28,c17
+  serviceAccount: workspace004ec12c51114ead-sa
+  serviceAccountName: workspace004ec12c51114ead-sa
+  terminationGracePeriodSeconds: 10
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoSchedule
+    key: node.kubernetes.io/memory-pressure
+    operator: Exists
+  volumes:
+  - configMap:
+      defaultMode: 493
+      name: devworkspace-ssh-askpass
+    name: ssh-askpass
+  - configMap:
+      defaultMode: 292
+      name: ca-certs-merged
+    name: ca-certs-merged
+  - name: che-server-cert
+    secret:
+      defaultMode: 416
+      secretName: che-server-cert
+  - name: user-profile
+    secret:
+      defaultMode: 416
+      secretName: user-profile
+  - emptyDir: {}
+    name: checode
+  - emptyDir: {}
+    name: projects
+  - configMap:
+      defaultMode: 420
+      name: workspace004ec12c51114ead-metadata
+      optional: true
+    name: workspace-metadata
+  - configMap:
+      defaultMode: 420
+      name: workspace004ec12c51114ead-route
+    name: che-gateway
+  - name: kube-api-access-zvbkh
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+      - configMap:
+          items:
+          - key: service-ca.crt
+            path: service-ca.crt
+          name: openshift-service-ca.crt
+status:
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-02T07:23:32Z'
+    observedGeneration: 1
+    status: 'True'
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-02T07:24:04Z'
+    observedGeneration: 1
+    status: 'True'
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-02T07:24:06Z'
+    observedGeneration: 1
+    status: 'True'
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-02T07:24:06Z'
+    observedGeneration: 1
+    status: 'True'
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: '2026-12-02T07:23:30Z'
+    observedGeneration: 1
+    status: 'True'
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 50m
+      memory: 64Mi
+    containerID: cri-o://c496ea06e7c8b3fcf3fa4a827adacb5bf839185abb697039e3cac7a342bd7a70
+    image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    imageID: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+    lastState: {}
+    name: che-gateway
+    ready: true
+    resources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: '2026-12-02T07:24:05Z'
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000790000
+        uid: 1000790000
+    volumeMounts:
+    - mountPath: /etc/traefik
+      name: che-gateway
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - allocatedResources:
+      memory: 384Mi
+    containerID: cri-o://9ac6b58f6d58e7fb54be814d0f8cba1309f7f628399a6ad5117ab9172eb8729b
+    image: quay.io/devfile/universal-developer-image:ubi9-latest
+    imageID: quay.io/devfile/universal-developer-image@sha256:959369621dc362f8800bad639ee77beef27b09851fd529f71c2d32d33ccc922a
+    lastState: {}
+    name: tools
+    ready: true
+    resources:
+      limits:
+        memory: 3Gi
+      requests:
+        memory: 384Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: '2026-12-02T07:24:05Z'
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000790000
+        uid: 1000790000
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.0.2.10
+  hostIPs:
+  - ip: 192.0.2.10
+  initContainerStatuses:
+  - allocatedResources:
+      cpu: 100m
+      memory: 128Mi
+    containerID: cri-o://7e7147ade13c1015c81a78e98d510511aa10e672b8db9b5cce9856a20dea17e1
+    image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    imageID: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+    lastState: {}
+    name: project-clone
+    ready: true
+    resources:
+      limits:
+        cpu: '1'
+        memory: 1Gi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://7e7147ade13c1015c81a78e98d510511aa10e672b8db9b5cce9856a20dea17e1
+        exitCode: 0
+        finishedAt: '2026-12-02T07:23:32Z'
+        reason: Completed
+        startedAt: '2026-12-02T07:23:31Z'
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000790000
+        uid: 1000790000
+    volumeMounts:
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+      recursiveReadOnly: Disabled
+  - allocatedResources:
+      cpu: 30m
+      memory: 32Mi
+    containerID: cri-o://a089f25168f147c318faab5991e1c67bf30d8293a9ddd997a21f9ccf1da4816a
+    image: registry.redhat.io/devspaces/code-rhel9@sha256:87fe6099896977d069b3027b93652f65047ced02ec8bf98c7e6c7b4a403a6225
+    imageID: registry.redhat.io/devspaces/code-rhel9@sha256:565de8098ba591e37d42250aa4353adb94f138112ff5ddb2530f905f697b938f
+    lastState: {}
+    name: che-code-injector
+    ready: true
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 30m
+        memory: 32Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: cri-o://a089f25168f147c318faab5991e1c67bf30d8293a9ddd997a21f9ccf1da4816a
+        exitCode: 0
+        finishedAt: '2026-12-02T07:24:03Z'
+        reason: Completed
+        startedAt: '2026-12-02T07:23:33Z'
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1000790000
+        uid: 1000790000
+    volumeMounts:
+    - mountPath: /checode
+      name: checode
+    - mountPath: /projects
+      name: projects
+    - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+      name: ca-certs-merged
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /tmp/che/secret/
+      name: che-server-cert
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /config/user/profile
+      name: user-profile
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /.ssh-askpass/ssh-askpass.sh
+      name: ssh-askpass
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /devworkspace-metadata
+      name: workspace-metadata
+      readOnly: true
+      recursiveReadOnly: Disabled
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-zvbkh
+      readOnly: true
+      recursiveReadOnly: Disabled
+  observedGeneration: 1
+  phase: Running
+  podIP: 192.0.2.10
+  podIPs:
+  - ip: 192.0.2.10
+  qosClass: Burstable
+  startTime: '2026-12-02T07:23:30Z'

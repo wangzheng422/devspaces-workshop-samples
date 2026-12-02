@@ -1,0 +1,112 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-sample
+        displayName: Workshop Sample
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: quay.io/devfile/universal-developer-image:ubi9-latest
+            mountSources: true
+            memoryLimit: 3Gi
+    che.eclipse.org/devfile-source: |
+      scm:
+        repo: https://github.com/wangzheng422/devspaces-workshop-samples.git
+        revision: 7cfb0dee0601dca914844de0d00195275f419a3a
+        fileName: devfile.yaml
+      factory:
+        params: >-
+          override.devfileFilename=devfile.yaml&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:38:32.905Z'
+    controller.devfile.io/started-at: '1796197150362'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:38:30Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+    kubernetes.io/metadata.name: workshop-sample-e2jn
+  name: workshop-sample-e2jn
+  namespace: workshop-archive-b-devspaces
+  resourceVersion: '369531'
+  uid: 29eca915-1ae1-4d59-9b55-60ac832701e6
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-sample-e2jn
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: quay.io/devfile/universal-developer-image:ubi9-latest
+        memoryLimit: 3Gi
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+    projects:
+    - git:
+        checkoutFrom:
+          remote: origin
+          revision: 7cfb0dee0601dca914844de0d00195275f419a3a
+        remotes:
+          origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      name: devspaces-workshop-samples
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:38:33Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:39:08Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:39:10Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspace29eca9151ae14d59
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-sample-e2jn/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-sample-e2jn/3100/
+  phase: Running

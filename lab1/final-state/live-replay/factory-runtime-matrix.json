@@ -1,0 +1,182 @@
+[
+  {
+    "case": "python",
+    "workspace": "workshop-python",
+    "uid": "0daacda6-2829-4e41-a005-4fdbf79103a6",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "2Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspace0daacda628294e41-7f86fd8957-cvtpf",
+    "source": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+  },
+  {
+    "case": "python-reuse",
+    "workspace": "workshop-python",
+    "uid": "0daacda6-2829-4e41-a005-4fdbf79103a6",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "2Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspace0daacda628294e41-7f86fd8957-cvtpf",
+    "source": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+  },
+  {
+    "case": "python-new",
+    "workspace": "workshop-python-c6ot",
+    "uid": "b67b0771-8711-48a7-9387-062949bee8ae",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "2Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspaceb67b0771871148a7-858fc68c84-wf682",
+    "source": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+  },
+  {
+    "case": "nodejs",
+    "workspace": "workshop-nodejs",
+    "uid": "004ec12c-5111-4ead-b21e-792215319de9",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "2Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspace004ec12c51114ead-6cd44d479-s6tx9",
+    "source": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+  },
+  {
+    "case": "default",
+    "workspace": "workshop-sample",
+    "uid": "e5c3b957-6e48-4f43-a5d2-2988e4a25229",
+    "storage": "per-user",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "3Gi"
+    },
+    "podLimits": {
+      "memory": "4Gi"
+    },
+    "pod": "workspacee5c3b9576e484f43-5457b89d77-gs9xn",
+    "source": "7cfb0dee0601dca914844de0d00195275f419a3a"
+  },
+  {
+    "case": "temporary",
+    "workspace": "workshop-sample-fahi",
+    "uid": "54cc34a6-65c9-4fb9-8a71-899ef41013f2",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "3Gi"
+    },
+    "podLimits": {
+      "memory": "4Gi"
+    },
+    "pod": "workspace54cc34a665c94fb9-68fd86659-6sdh4",
+    "source": "7cfb0dee0601dca914844de0d00195275f419a3a"
+  },
+  {
+    "case": "resources-base",
+    "workspace": "workshop-sample-peeq",
+    "uid": "35c61719-dde4-4a81-9bf4-53b418e4e019",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "3Gi"
+    },
+    "podLimits": {
+      "memory": "4Gi"
+    },
+    "pod": "workspace35c61719dde44a81-659f95bc6b-2v7px",
+    "source": null
+  },
+  {
+    "case": "resources",
+    "workspace": "workshop-sample-gloo",
+    "uid": "435b6200-b1aa-45a0-a447-d455cb9a08a4",
+    "storage": "ephemeral",
+    "declaredImage": "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a",
+    "runningImage": "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a",
+    "declaredLimits": {
+      "cpuLimit": "2000m",
+      "memoryLimit": "4Gi"
+    },
+    "podLimits": {
+      "cpu": "2500m",
+      "memory": "5Gi"
+    },
+    "pod": "workspace435b6200b1aa45a0-766bcf844f-fsrfj",
+    "source": null
+  },
+  {
+    "case": "remotes",
+    "workspace": "workshop-python-uxgf",
+    "uid": "8bdb795f-1e6e-405c-9e7a-6c39b37329eb",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "2Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspace8bdb795f1e6e405c-75fd8bf759-cmkss",
+    "source": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94"
+  },
+  {
+    "case": "raw-editor",
+    "workspace": "workshop-sample-dkxk",
+    "uid": "138a1476-12a1-49d6-8a2a-7409354951e1",
+    "storage": "ephemeral",
+    "declaredImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "runningImage": "quay.io/devfile/universal-developer-image:ubi9-latest",
+    "declaredLimits": {
+      "memoryLimit": "3Gi"
+    },
+    "podLimits": {
+      "memory": "3Gi"
+    },
+    "pod": "workspace138a147612a149d6-66ccfd66f9-69ft7",
+    "source": null
+  },
+  {
+    "case": "opencode",
+    "workspace": "workshop-sample-fv6p",
+    "uid": "b11c1c22-30e2-4b3e-8b92-7f62ce6bc932",
+    "storage": "ephemeral",
+    "declaredImage": "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a",
+    "runningImage": "registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a",
+    "declaredLimits": {
+      "cpuLimit": "2000m",
+      "memoryLimit": "4Gi"
+    },
+    "podLimits": {
+      "cpu": "2500m",
+      "memory": "5Gi"
+    },
+    "pod": "workspaceb11c1c2230e24b3e-794c4c68f6-hm86p",
+    "source": null
+  }
+]

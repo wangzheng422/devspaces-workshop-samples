@@ -1,0 +1,21 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  creationTimestamp: '2026-12-02T07:15:37Z'
+  generation: 1
+  name: workshop-udi
+  namespace: ds331-udi-pipeline
+  resourceVersion: '354984'
+  uid: ff51776d-4ed6-4ae2-b39f-882920b3b3d4
+spec:
+  lookupPolicy:
+    local: false
+status:
+  dockerImageRepository: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi
+  tags:
+  - items:
+    - created: '2026-12-02T07:18:57Z'
+      dockerImageReference: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+      generation: 1
+      image: sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+    tag: lesson

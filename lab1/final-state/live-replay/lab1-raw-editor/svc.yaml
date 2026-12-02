@@ -1,0 +1,40 @@
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-12-02T07:36:03Z'
+    labels:
+      app.kubernetes.io/component: exposure
+      app.kubernetes.io/name: devspaces
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspace138a147612a149d6
+    name: workspace138a147612a149d6-service
+    namespace: workshop-archive-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspace138a147612a149d6
+      uid: 65161ce4-bd47-4457-a760-f79b2125af0e
+    resourceVersion: '367344'
+    uid: 8d10279b-295f-45c9-8a30-42c545c51b94
+  spec:
+    clusterIP: 192.0.2.10
+    clusterIPs:
+    - 192.0.2.10
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: ws-route
+      port: 3030
+      protocol: TCP
+      targetPort: 3030
+    selector:
+      controller.devfile.io/devworkspace_id: workspace138a147612a149d6
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}

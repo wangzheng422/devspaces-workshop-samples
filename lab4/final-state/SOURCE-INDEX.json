@@ -298,7 +298,212 @@
     "observed/replay-2026-12-01/commands/public-readme-launched-head.command.txt": {
       "kind": "command for the adjacent readback",
       "source": "Demo 01/replay-2026-12-01/commands/public-readme-launched-head.command.txt"
+    },
+    "live-replay/lab4-dashboard.yaml": {
+      "kind": "live API readback",
+      "source": "before/lab4-dashboard.yaml"
+    },
+    "live-replay/before-query-index.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/before-query-index.json"
+    },
+    "live-replay/ci-failed-job.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-failed-job.yaml"
+    },
+    "live-replay/ci-failed-output.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-failed-output.txt"
+    },
+    "live-replay/ci-failed-pods.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-failed-pods.yaml"
+    },
+    "live-replay/ci-repaired-job.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-repaired-job.yaml"
+    },
+    "live-replay/ci-repaired-output.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-repaired-output.txt"
+    },
+    "live-replay/ci-repaired-pods.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/ci-repaired-pods.yaml"
+    },
+    "live-replay/dashboard-card-data.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/dashboard-card-data.json"
+    },
+    "live-replay/dashboard-effective.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/dashboard-effective.yaml"
+    },
+    "live-replay/model-client-secret-metadata.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-client-secret-metadata.json"
+    },
+    "live-replay/model-completion.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-completion.json"
+    },
+    "live-replay/model-deployment.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-deployment.yaml"
+    },
+    "live-replay/model-from-workspace.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-from-workspace.txt"
+    },
+    "live-replay/model-health.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-health.json"
+    },
+    "live-replay/model-list.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-list.json"
+    },
+    "live-replay/model-pods.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-pods.yaml"
+    },
+    "live-replay/model-service.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-service.yaml"
+    },
+    "live-replay/model-sha256.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-sha256.txt"
+    },
+    "live-replay/model-unauthorized-status.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-unauthorized-status.txt"
+    },
+    "live-replay/model-unauthorized.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-unauthorized.json"
+    },
+    "live-replay/model-workspace-secret-metadata.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab4-live/model-workspace-secret-metadata.json"
+    },
+    "live-replay/generated/repaired-job.yaml": {
+      "kind": "locally rendered input for this run",
+      "source": "lab4-live/inputs/repaired-job.yaml"
+    },
+    "live-replay/generated/git-ci-job.yaml": {
+      "kind": "locally rendered input for this run",
+      "source": "lab4-live/inputs/git-ci-job.yaml"
+    },
+    "live-replay/generated/factory-urls.tsv": {
+      "kind": "locally rendered input for this run",
+      "source": "lab4-live/inputs/factory-urls.tsv"
+    },
+    "live-replay/lab4-ci/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/svc.json"
+    },
+    "live-replay/lab4-ci/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/workspace.json"
+    },
+    "live-replay/lab4-ci/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/deploy.json"
+    },
+    "live-replay/lab4-ci/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/route.json"
+    },
+    "live-replay/lab4-ci/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/pvc.json"
+    },
+    "live-replay/lab4-ci/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/pod.json"
+    },
+    "live-replay/lab4-ci/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/workspace-name.txt"
+    },
+    "live-replay/lab4-ci/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-ci/git-revision.txt"
+    },
+    "live-replay/lab4-pr-review/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/svc.json"
+    },
+    "live-replay/lab4-pr-review/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/workspace.json"
+    },
+    "live-replay/lab4-pr-review/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/deploy.json"
+    },
+    "live-replay/lab4-pr-review/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/route.json"
+    },
+    "live-replay/lab4-pr-review/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/pvc.json"
+    },
+    "live-replay/lab4-pr-review/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/pod.json"
+    },
+    "live-replay/lab4-pr-review/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/workspace-name.txt"
+    },
+    "live-replay/lab4-pr-review/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-pr-review/git-revision.txt"
+    },
+    "live-replay/lab4-readme/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/svc.json"
+    },
+    "live-replay/lab4-readme/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/workspace.json"
+    },
+    "live-replay/lab4-readme/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/deploy.json"
+    },
+    "live-replay/lab4-readme/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/route.json"
+    },
+    "live-replay/lab4-readme/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/pvc.json"
+    },
+    "live-replay/lab4-readme/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/pod.json"
+    },
+    "live-replay/lab4-readme/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab4-readme/workspace-name.txt"
+    },
+    "live-replay/README.md": {
+      "kind": "supplement index",
+      "source": "live capture and current recording chapter index"
     }
   },
-  "excluded_by_credential_scan": []
+  "excluded_by_credential_scan": [],
+  "liveReplay": {
+    "capturedScenarios": [
+      "lab4-ci",
+      "lab4-pr-review",
+      "lab4-readme"
+    ],
+    "videoChapters": "00:07 Dashboard；00:50 README；01:17 PR；01:31 CI；02:58 模型配置；03:08 鉴权调用。",
+    "format": "Current source and API readbacks from verified running cases"
+  }
 }

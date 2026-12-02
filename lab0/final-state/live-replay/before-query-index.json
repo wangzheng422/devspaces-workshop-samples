@@ -1,0 +1,37 @@
+{
+  "scope": "before any replays",
+  "checks": [
+    {
+      "name": "lab0-checluster",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-devspaces",
+        "get",
+        "checluster",
+        "devspaces",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": true
+    },
+    {
+      "name": "lab0-dwoc",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-operators",
+        "get",
+        "devworkspaceoperatorconfig",
+        "devworkspace-operator-config",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": true
+    }
+  ]
+}

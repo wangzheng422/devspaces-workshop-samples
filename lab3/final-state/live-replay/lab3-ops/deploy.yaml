@@ -1,0 +1,372 @@
+items:
+- apiVersion: apps/v1
+  kind: Deployment
+  metadata:
+    annotations:
+      deployment.kubernetes.io/revision: '1'
+    creationTimestamp: '2026-12-02T07:33:01Z'
+    generation: 1
+    labels:
+      controller.devfile.io/creator: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+      controller.devfile.io/devworkspace_id: workspace88d8051652f244ea
+      controller.devfile.io/devworkspace_name: workshop-sample
+    name: workspace88d8051652f244ea
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: workspace.devfile.io/v1alpha2
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspace
+      name: workshop-sample
+      uid: 88d80516-52f2-44ea-898a-164e0717e0b6
+    resourceVersion: '365250'
+    uid: 7d7a9a57-e2cc-42dd-82fc-6da4a1ba59b0
+  spec:
+    progressDeadlineSeconds: 300
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        controller.devfile.io/devworkspace_id: workspace88d8051652f244ea
+    strategy:
+      type: Recreate
+    template:
+      metadata:
+        labels:
+          controller.devfile.io/creator: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+          controller.devfile.io/devworkspace_id: workspace88d8051652f244ea
+          controller.devfile.io/devworkspace_name: workshop-sample
+        name: workspace88d8051652f244ea
+        namespace: workshop-archive-b-devspaces
+      spec:
+        containers:
+        - args:
+          - |
+            cockpit_dir=$(mktemp -d)
+            printf '%s\n' \
+              '<!doctype html><html lang="en"><meta charset="utf-8">' \
+              '<meta name="viewport" content="width=device-width,initial-scale=1">' \
+              '<title>Workshop Ops Cockpit | Lab 3</title>' \
+              '<body style="font:18px system-ui;margin:3rem auto;padding:0 1rem;max-width:48rem">' \
+              '<main><h1>Workshop Ops Cockpit</h1><p>Dev Spaces Workshop · Lab 3 · Non-IDE application</p>' \
+              '<p><strong>DS331-LAB3-OPS-COCKPIT</strong></p>' \
+              '<p>Synthetic demo. No production data or operational controls.</p></main></body></html>' \
+              > "$cockpit_dir/index.html"
+            exec python3 -m http.server 8080 --bind 0.0.0.0 --directory "$cockpit_dir"
+          command:
+          - /bin/bash
+          - -ec
+          env:
+          - name: DEVWORKSPACE_COMPONENT_NAME
+            value: ops-cockpit
+          - name: CHE_DASHBOARD_URL
+            value: https://devspaces.apps.example.invalid
+          - name: CHE_PLUGIN_REGISTRY_URL
+            value: https://devspaces.apps.example.invalid/plugin-registry/v3
+          - name: CHE_PLUGIN_REGISTRY_INTERNAL_URL
+            value: http://plugin-registry.openshift-devspaces.svc.example.invalid:8080/v3
+          - name: CLUSTER_CONSOLE_URL
+            value: https://console-openshift-console.apps.example.invalid
+          - name: CLUSTER_CONSOLE_TITLE
+            value: OpenShift console
+          - name: OPENVSX_REGISTRY_URL
+          - name: DEVWORKSPACE_NAMESPACE
+            value: workshop-archive-b-devspaces
+          - name: DEVWORKSPACE_NAME
+            value: workshop-sample
+          - name: DEVWORKSPACE_ID
+            value: workspace88d8051652f244ea
+          - name: DEVWORKSPACE_CREATOR
+            value: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+          - name: DEVWORKSPACE_IDLE_TIMEOUT
+            value: 15m
+          - name: SSH_ASKPASS
+            value: /.ssh-askpass/ssh-askpass.sh
+          - name: DISPLAY
+            value: :0
+          - name: DEVWORKSPACE_METADATA
+            value: /devworkspace-metadata
+          - name: DEVWORKSPACE_FLATTENED_DEVFILE
+            value: /devworkspace-metadata/flattened.devworkspace.yaml
+          - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+            value: /devworkspace-metadata/original.devworkspace.yaml
+          envFrom:
+          - configMapRef:
+              name: che-user-settings
+          image: registry.access.redhat.com/ubi9/python-311:latest
+          imagePullPolicy: Always
+          name: ops-cockpit
+          ports:
+          - containerPort: 8080
+            name: ops-cockpit
+            protocol: TCP
+          resources:
+            limits:
+              memory: 256Mi
+            requests:
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              add:
+              - SETGID
+              - SETUID
+              drop:
+              - ALL
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+            name: ca-certs-merged
+            readOnly: true
+            subPath: tls-ca-bundle.pem
+          - mountPath: /opt/workshop-config/containers/storage.conf
+            name: podman-fuse-storage-conf
+            readOnly: true
+            subPath: storage.conf
+          - mountPath: /tmp/che/secret/
+            name: che-server-cert
+            readOnly: true
+          - mountPath: /config/user/profile
+            name: user-profile
+            readOnly: true
+          - mountPath: /.ssh-askpass/ssh-askpass.sh
+            name: ssh-askpass
+            readOnly: true
+            subPath: ssh-askpass.sh
+          - mountPath: /devworkspace-metadata
+            name: workspace-metadata
+            readOnly: true
+        - env:
+          - name: PROJECTS_ROOT
+            value: /projects
+          - name: PROJECT_SOURCE
+            value: /projects/devspaces-workshop-samples
+          - name: DEVWORKSPACE_COMPONENT_NAME
+            value: tools
+          - name: HOST_USERS
+            value: 'true'
+          - name: DEVWORKSPACE_NAMESPACE
+            value: workshop-archive-b-devspaces
+          - name: DEVWORKSPACE_NAME
+            value: workshop-sample
+          - name: DEVWORKSPACE_ID
+            value: workspace88d8051652f244ea
+          - name: DEVWORKSPACE_CREATOR
+            value: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+          - name: DEVWORKSPACE_IDLE_TIMEOUT
+            value: 15m
+          - name: SSH_ASKPASS
+            value: /.ssh-askpass/ssh-askpass.sh
+          - name: DISPLAY
+            value: :0
+          - name: DEVWORKSPACE_METADATA
+            value: /devworkspace-metadata
+          - name: DEVWORKSPACE_FLATTENED_DEVFILE
+            value: /devworkspace-metadata/flattened.devworkspace.yaml
+          - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+            value: /devworkspace-metadata/original.devworkspace.yaml
+          envFrom:
+          - configMapRef:
+              name: che-user-settings
+          image: quay.io/devfile/universal-developer-image:ubi9-latest
+          imagePullPolicy: Always
+          name: tools
+          resources:
+            limits:
+              memory: 3Gi
+            requests:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              add:
+              - SETGID
+              - SETUID
+              drop:
+              - ALL
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /projects
+            name: projects
+          - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+            name: ca-certs-merged
+            readOnly: true
+            subPath: tls-ca-bundle.pem
+          - mountPath: /opt/workshop-config/containers/storage.conf
+            name: podman-fuse-storage-conf
+            readOnly: true
+            subPath: storage.conf
+          - mountPath: /tmp/che/secret/
+            name: che-server-cert
+            readOnly: true
+          - mountPath: /config/user/profile
+            name: user-profile
+            readOnly: true
+          - mountPath: /.ssh-askpass/ssh-askpass.sh
+            name: ssh-askpass
+            readOnly: true
+            subPath: ssh-askpass.sh
+          - mountPath: /devworkspace-metadata
+            name: workspace-metadata
+            readOnly: true
+        - image: registry.redhat.io/devspaces/traefik-rhel9@sha256:54df5cd37cad42e58ac2bd64266cfb30d097ad8eeddcf6fb331d3cc4c308a065
+          imagePullPolicy: IfNotPresent
+          name: che-gateway
+          resources:
+            limits:
+              memory: 256Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: true
+            capabilities:
+              add:
+              - SETGID
+              - SETUID
+              drop:
+              - ALL
+            readOnlyRootFilesystem: false
+            runAsNonRoot: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/traefik
+            name: che-gateway
+          - mountPath: /.ssh-askpass/ssh-askpass.sh
+            name: ssh-askpass
+            readOnly: true
+            subPath: ssh-askpass.sh
+          - mountPath: /devworkspace-metadata
+            name: workspace-metadata
+            readOnly: true
+        dnsPolicy: ClusterFirst
+        imagePullSecrets:
+        - name: workspace88d8051652f244ea-sa-dockercfg-5g5t4
+        initContainers:
+        - env:
+          - name: DEVWORKSPACE_NAMESPACE
+            value: workshop-archive-b-devspaces
+          - name: DEVWORKSPACE_NAME
+            value: workshop-sample
+          - name: DEVWORKSPACE_ID
+            value: workspace88d8051652f244ea
+          - name: DEVWORKSPACE_CREATOR
+            value: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+          - name: DEVWORKSPACE_IDLE_TIMEOUT
+            value: 15m
+          - name: SSH_ASKPASS
+            value: /.ssh-askpass/ssh-askpass.sh
+          - name: DISPLAY
+            value: :0
+          - name: PROJECTS_ROOT
+            value: /projects
+          - name: DEVWORKSPACE_METADATA
+            value: /devworkspace-metadata
+          - name: DEVWORKSPACE_FLATTENED_DEVFILE
+            value: /devworkspace-metadata/flattened.devworkspace.yaml
+          - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+            value: /devworkspace-metadata/original.devworkspace.yaml
+          envFrom:
+          - configMapRef:
+              name: che-user-settings
+          image: registry.redhat.io/devworkspace/devworkspace-project-clone-rhel9@sha256:57375c8a27a4a0fbc3febae271c3c184a797983160148abebf6a847008d40f72
+          imagePullPolicy: Always
+          name: project-clone
+          resources:
+            limits:
+              cpu: '1'
+              memory: 1Gi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /projects
+            name: projects
+          - mountPath: /etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem
+            name: ca-certs-merged
+            readOnly: true
+            subPath: tls-ca-bundle.pem
+          - mountPath: /opt/workshop-config/containers/storage.conf
+            name: podman-fuse-storage-conf
+            readOnly: true
+            subPath: storage.conf
+          - mountPath: /tmp/che/secret/
+            name: che-server-cert
+            readOnly: true
+          - mountPath: /config/user/profile
+            name: user-profile
+            readOnly: true
+          - mountPath: /.ssh-askpass/ssh-askpass.sh
+            name: ssh-askpass
+            readOnly: true
+            subPath: ssh-askpass.sh
+          - mountPath: /devworkspace-metadata
+            name: workspace-metadata
+            readOnly: true
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: workspace88d8051652f244ea-sa
+        serviceAccountName: workspace88d8051652f244ea-sa
+        terminationGracePeriodSeconds: 10
+        volumes:
+        - configMap:
+            defaultMode: 493
+            name: devworkspace-ssh-askpass
+          name: ssh-askpass
+        - configMap:
+            defaultMode: 292
+            name: ca-certs-merged
+          name: ca-certs-merged
+        - configMap:
+            defaultMode: 416
+            name: podman-fuse-storage-conf
+          name: podman-fuse-storage-conf
+        - name: che-server-cert
+          secret:
+            defaultMode: 416
+            secretName: che-server-cert
+        - name: user-profile
+          secret:
+            defaultMode: 416
+            secretName: user-profile
+        - emptyDir: {}
+          name: projects
+        - configMap:
+            defaultMode: 420
+            name: workspace88d8051652f244ea-metadata
+            optional: true
+          name: workspace-metadata
+        - configMap:
+            defaultMode: 420
+            name: workspace88d8051652f244ea-route
+          name: che-gateway
+  status:
+    availableReplicas: 1
+    conditions:
+    - lastTransitionTime: '2026-12-02T07:33:07Z'
+      lastUpdateTime: '2026-12-02T07:33:07Z'
+      message: Deployment has minimum availability.
+      reason: MinimumReplicasAvailable
+      status: 'True'
+      type: Available
+    - lastTransitionTime: '2026-12-02T07:33:01Z'
+      lastUpdateTime: '2026-12-02T07:33:07Z'
+      message: ReplicaSet "workspace88d8051652f244ea-5499cd568c" has successfully progressed.
+      reason: NewReplicaSetAvailable
+      status: 'True'
+      type: Progressing
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    terminatingReplicas: 0
+    updatedReplicas: 1

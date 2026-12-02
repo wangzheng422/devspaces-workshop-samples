@@ -1,0 +1,85 @@
+{
+  "scope": "before any replays",
+  "checks": [
+    {
+      "name": "lab2-source-cm",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-source",
+        "get",
+        "configmap",
+        "workshop-devfiles",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab2-source-deployment",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-source",
+        "get",
+        "deployment",
+        "workshop-devfiles",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab2-source-service",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-source",
+        "get",
+        "service",
+        "workshop-devfiles",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab2-pipeline",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-udi-pipeline",
+        "get",
+        "pipeline",
+        "lab2-build-udi",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab2-pipelinerun",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-udi-pipeline",
+        "get",
+        "pipelinerun",
+        "lab2-build-udi-live",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    }
+  ]
+}

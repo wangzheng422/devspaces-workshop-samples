@@ -1,0 +1,29 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+USER 0
+
+RUN mkdir -p /opt/workshop/bin
+COPY --from=docker.io/mikefarah/yq:4.54.3 /usr/bin/yq /opt/workshop/bin/yq
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /opt/workshop/bin/
+
+COPY scripts/preflight-init.sh scripts/poststart-check.sh /opt/workshop/bin/
+RUN chmod 0755 /opt/workshop/bin/preflight-init.sh /opt/workshop/bin/poststart-check.sh
+
+# Example custom helper CLI pre-baked for developers
+RUN cat <<'EOF' > /opt/workshop/bin/ws-doctor
+#!/usr/bin/env bash
+set -euo pipefail
+echo "=== Workshop Environment Doctor ==="
+echo "User: $(id)"
+echo "PWD: $(pwd)"
+echo "Projects Root: ${PROJECTS_ROOT:-/projects}"
+echo "oc whoami: $(oc whoami 2>/dev/null || echo 'not logged in')"
+echo "podman: $(podman --version 2>/dev/null || echo 'missing')"
+echo "uv: $(uv --version 2>/dev/null || echo 'missing')"
+echo "yq: $(yq --version 2>/dev/null || echo 'missing')"
+EOF
+RUN chmod +x /opt/workshop/bin/ws-doctor && ln -sf /opt/workshop/bin/ws-doctor /usr/local/bin/ws-doctor
+
+USER 1001
+ENV PATH="/opt/workshop/bin:${PATH}"

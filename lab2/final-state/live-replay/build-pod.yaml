@@ -1,0 +1,603 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      artifacthub.io/category: integration-delivery
+      artifacthub.io/maintainers: |
+        - name: OpenShift Pipeline task maintainers
+          email: pipelines-extcomm@redhat.com
+      artifacthub.io/provider: Red Hat
+      artifacthub.io/recommendations: |
+        - url: https://tekton.dev/
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["192.0.2.10/23"],"mac_address":"0a:58:0a:85:00:25","gateway_ips":["192.0.2.10"],"routes":[{"dest":"192.0.2.10/14","nextHop":"192.0.2.10"},{"dest":"192.0.2.10/16","nextHop":"192.0.2.10"},{"dest":"169.254.0.5/32","nextHop":"192.0.2.10"},{"dest":"100.64.0.0/16","nextHop":"192.0.2.10"}],"ip_address":"192.0.2.10/23","gateway_ip":"192.0.2.10","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "192.0.2.10"
+            ],
+            "mac": "0a:58:0a:85:00:25",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/scc: pipelines-scc
+      operator.tekton.dev/last-applied-hash: e9a17d17df2998c9093c441c1552abf0b747e45293ba3f58da4f58de31c4f8ce
+      pipeline.tekton.dev/release: 6ee6608d356da7a457f013f33157b460fc58dbc9
+      security.openshift.io/validated-scc-subject-type: serviceaccount
+      tekton.dev/categories: containers
+      tekton.dev/pipelines.minVersion: 0.41.0
+      tekton.dev/ready: READY
+      tekton.dev/source: https://github.com/openshift-pipelines/task-containers
+      tekton.dev/tags: containers
+    creationTimestamp: '2026-12-02T07:15:39Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: tekton-pipelines
+      app.kubernetes.io/version: 0.8.0
+      operator.tekton.dev/operand-name: openshift-pipelines-addons
+      operator.tekton.dev/provider-type: redhat
+      tekton.dev/memberOf: tasks
+      tekton.dev/pipeline: lab2-build-udi
+      tekton.dev/pipelineRun: lab2-build-udi-live
+      tekton.dev/pipelineRunUID: 238a6681-d3ba-46e8-b113-639ced246a8a
+      tekton.dev/pipelineTask: build-image
+      tekton.dev/task: buildah
+      tekton.dev/taskRun: lab2-build-udi-live-build-image
+      tekton.dev/taskRunUID: 315b36e6-7974-4f9f-be9e-36b02873cc0f
+    name: lab2-build-udi-live-build-image-pod
+    namespace: ds331-udi-pipeline
+    ownerReferences:
+    - apiVersion: tekton.dev/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: TaskRun
+      name: lab2-build-udi-live-build-image
+      uid: 315b36e6-7974-4f9f-be9e-36b02873cc0f
+    resourceVersion: '355006'
+    uid: 07713ffb-b870-4efa-b69c-831cc900260a
+  spec:
+    activeDeadlineSeconds: 5400
+    containers:
+    - args:
+      - -wait_file
+      - /tekton/downward/ready
+      - -wait_file_content
+      - -post_file
+      - /tekton/run/0/out
+      - -termination_path
+      - /tekton/termination
+      - -step_metadata_dir
+      - /tekton/run/0/status
+      - -docker-cfg=pipeline-dockercfg-4q6jw
+      - -results
+      - IMAGE_URL,IMAGE_DIGEST
+      - -entrypoint
+      - /tekton/scripts/script-0-rpcnh
+      - --
+      - ''
+      command:
+      - /tekton/bin/entrypoint
+      env:
+      - name: PARAMS_IMAGE
+        value: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+      - name: PARAMS_CONTEXT
+        value: .
+      - name: PARAMS_DOCKERFILE
+        value: ./Containerfile
+      - name: PARAMS_FORMAT
+        value: oci
+      - name: PARAMS_STORAGE_DRIVER
+        value: vfs
+      - name: PARAMS_BUILD_EXTRA_ARGS
+        value: --build-arg BASE_IMAGE=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+      - name: PARAMS_PUSH_EXTRA_ARGS
+      - name: PARAMS_SKIP_PUSH
+        value: 'false'
+      - name: PARAMS_TLS_VERIFY
+        value: 'true'
+      - name: PARAMS_VERBOSE
+        value: 'false'
+      - name: WORKSPACES_SOURCE_BOUND
+        value: 'true'
+      - name: WORKSPACES_SOURCE_PATH
+        value: /workspace/source
+      - name: WORKSPACES_DOCKERCONFIG_BOUND
+        value: 'true'
+      - name: WORKSPACES_DOCKERCONFIG_PATH
+        value: /workspace/dockerconfig
+      - name: WORKSPACES_RHEL_ENTITLEMENT_BOUND
+        value: 'false'
+      - name: WORKSPACES_RHEL_ENTITLEMENT_PATH
+      - name: RESULTS_IMAGE_URL_PATH
+        value: /tekton/results/IMAGE_URL
+      - name: RESULTS_IMAGE_DIGEST_PATH
+        value: /tekton/results/IMAGE_DIGEST
+      - name: SSL_CERT_DIR
+        value: /tekton-custom-certs:/etc/ssl/certs:/etc/pki/tls/certs
+      image: registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8
+      imagePullPolicy: IfNotPresent
+      name: step-build
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - SETFCAP
+          drop:
+          - MKNOD
+      terminationMessagePath: /tekton/termination
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /scripts
+        name: scripts-dir
+      - mountPath: /workspace/source
+        name: ws-1bcf2
+      - mountPath: /workspace/dockerconfig
+        name: ws-32d79
+      - mountPath: /tekton/scripts
+        name: tekton-internal-scripts
+        readOnly: true
+      - mountPath: /tekton/downward
+        name: tekton-internal-downward
+        readOnly: true
+      - mountPath: /tekton/creds
+        name: tekton-creds-init-home-0
+      - mountPath: /tekton/run/0
+        name: tekton-internal-run-0
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+        readOnly: true
+      - mountPath: /workspace
+        name: tekton-internal-workspace
+      - mountPath: /tekton/home
+        name: tekton-internal-home
+      - mountPath: /tekton/results
+        name: tekton-internal-results
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+        readOnly: true
+      - mountPath: /tekton/artifacts
+        name: tekton-internal-artifacts
+      - mountPath: /tekton/creds-secrets/pipeline-dockercfg-4q6jw
+        name: tekton-creds-5ef13a61
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+      - mountPath: /tekton-custom-certs/ca-bundle.crt
+        name: config-trusted-cabundle-volume
+        readOnly: true
+        subPath: ca-bundle.crt
+      - mountPath: /tekton-custom-certs/service-ca.crt
+        name: config-service-cabundle-volume
+        readOnly: true
+        subPath: service-ca.crt
+      workingDir: /workspace/source
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: pipeline-dockercfg-4q6jw
+    initContainers:
+    - command:
+      - /ko-app/entrypoint
+      - init
+      - /ko-app/entrypoint
+      - /tekton/bin/entrypoint
+      - step-build
+      image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:6d5e7253d3e3f3f2a029cb955402fc842f7580a92fbd07f7be456b90e808260b
+      imagePullPolicy: IfNotPresent
+      name: prepare
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - MKNOD
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+      workingDir: /
+    - args:
+      - -c
+      - |
+        scriptfile="/tekton/scripts/script-0-rpcnh"
+        touch ${scriptfile} && chmod +x ${scriptfile}
+        cat > ${scriptfile} << '_EOF_'
+        IyEvYmluL3NoCnNldCAtZQpzZXQgLWUKcHJpbnRmICclcycgIkl5RXZkWE55TDJKcGJpOWxibllnWW1GemFBb2pDaU1nVjNKaGNIQmxjaUJoY205MWJtUWdJbUoxYVd4a1lXZ2dZblZrSWlCMGJ5QmlkV2xzWkNCaGJtUWdjSFZ6YUNCaElHTnZiblJoYVc1bGNpQnBiV0ZuWlNCaVlYTmxaQ0J2YmlCaElFUnZZMnRsY21acGJHVXVDaU1LQ25Ob2IzQjBJQzF6SUdsdWFHVnlhWFJmWlhKeVpYaHBkQXB6WlhRZ0xXVjFJQzF2SUhCcGNHVm1ZV2xzQ2dwemIzVnlZMlVnSWlRb1pHbHlibUZ0WlNBa2UwSkJVMGhmVTA5VlVrTkZXekJkZlNrdlkyOXRiVzl1TG5Ob0lncHpiM1Z5WTJVZ0lpUW9aR2x5Ym1GdFpTQWtlMEpCVTBoZlUwOVZVa05GV3pCZGZTa3ZZblZwYkdSaGFDMWpiMjF0YjI0dWMyZ2lDZ3BtZFc1amRHbHZiaUJmWW5WcGJHUmhhQ2dwSUhzS0lDQWdJR0oxYVd4a1lXZ2dYQW9nSUNBZ0lDQWdJQzB0YzNSdmNtRm5aUzFrY21sMlpYSTlJaVI3VUVGU1FVMVRYMU5VVDFKQlIwVmZSRkpKVmtWU2ZTSWdYQW9nSUNBZ0lDQWdJQzB0ZEd4ekxYWmxjbWxtZVQwaUpIdFFRVkpCVFZOZlZFeFRYMVpGVWtsR1dYMGlJRndLSUNBZ0lDQWdJQ0FpSkVBaUNuMEtDaU1LSXlCUWNtVndZWEpsQ2lNS0NpTWdiV0ZyYVc1bklITjFjbVVnZEdobElISmxjWFZwY21Wa0lIZHZjbXR6Y0dGalpTQWljMjkxY21ObElpQnBjeUJpYjNWdVpHVmtMQ0IzYUdsamFDQnRaV0Z1Y3lCcGRITWdkbTlzZFcxbElHbHpJR04xY25KbGJuUnNlU0J0YjNWdWRHVmtDaU1nWVc1a0lISmxZV1I1SUhSdklIVnpaUXB3YUdGelpTQWlTVzV6Y0dWamRHbHVaeUJ6YjNWeVkyVWdkMjl5YTNOd1lXTmxJQ2NrZTFkUFVrdFRVRUZEUlZOZlUwOVZVa05GWDFCQlZFaDlKeUFvVUZkRVBTY2tlMUJYUkgwbktTSUtXMXNnSWlSN1YwOVNTMU5RUVVORlUxOVRUMVZTUTBWZlFrOVZUa1I5SWlBaFBTQWlkSEoxWlNJZ1hWMGdKaVlLSUNBZ0lHWmhhV3dnSWxkdmNtdHpjR0ZqWlNBbmMyOTFjbU5sSnlCcGN5QnViM1FnWW05MWJtUmxaQ0lLQ25Cb1lYTmxJQ0pCYzNObGNuUnBibWNnZEdobElHUnZZMnRsY21acGJHVXZZMjl1ZEdGcGJtVnlabWxzWlNBbkpIdEVUME5MUlZKR1NVeEZYMFpWVEV4OUp5QmxlR2x6ZEhNaUNsdGJJQ0VnTFdZZ0lpUjdSRTlEUzBWU1JrbE1SVjlHVlV4TWZTSWdYVjBnSmlZS0lDQWdJR1poYVd3Z0lrUnZZMnRsY21acGJHVWdibTkwSUdadmRXNWtJR0YwT2lBbkpIdEVUME5MUlZKR1NVeEZYMFpWVEV4OUp5SUtDbkJvWVhObElDSkpibk53WldOMGFXNW5JR052Ym5SbGVIUWdKeVI3VUVGU1FVMVRYME5QVGxSRldGUjlKeUlLVzFzZ0lTQXRaQ0FpSkh0UVFWSkJUVk5mUTA5T1ZFVllWSDBpSUYxZElDWW1DaUFnSUNCbVlXbHNJQ0pEVDA1VVJWaFVJSEJoY21GdElHbHpJRzV2ZENCbWIzVnVaQ0JoZENBbkpIdFFRVkpCVFZOZlEwOU9WRVZZVkgwbkxDQnZiaUJ6YjNWeVkyVWdkMjl5YTNOd1lXTmxJZ29LY0doaGMyVWdJa0oxYVd4a2FXNW5JR0oxYVd4a0lHRnlaM01pQ2tKVlNVeEVYMEZTUjFNOUtDa0tabTl5SUdKMWFXeGtZWEpuSUdsdUlDSWtRQ0k3SUdSdkNpQWdJQ0JDVlVsTVJGOUJVa2RUS3owb0lpMHRZblZwYkdRdFlYSm5QU1JpZFdsc1pHRnlaeUlwQ21SdmJtVUtDaU1nU0dGdVpHeGxJRzl3ZEdsdmJtRnNJR1J2WTJ0bGNtTnZibVpwWnlCelpXTnlaWFFLYVdZZ1cxc2dJaVI3VjA5U1MxTlFRVU5GVTE5RVQwTkxSVkpEVDA1R1NVZGZRazlWVGtSOUlpQTlQU0FpZEhKMVpTSWdYVjA3SUhSb1pXNEtDaUFnSUNBaklHbG1JR052Ym1acFp5NXFjMjl1SUdWNGFYTjBjeUJoZENCM2IzSnJjM0JoWTJVZ2NtOXZkQ3dnZDJVZ2RYTmxJSFJvWVhRS0lDQWdJR2xtSUhSbGMzUWdMV1lnSWlSN1YwOVNTMU5RUVVORlUxOUVUME5MUlZKRFQwNUdTVWRmVUVGVVNIMHZZMjl1Wm1sbkxtcHpiMjRpT3lCMGFHVnVDaUFnSUNBZ0lDQWdaWGh3YjNKMElFUlBRMHRGVWw5RFQwNUdTVWM5SWlSN1YwOVNTMU5RUVVORlUxOUVUME5MUlZKRFQwNUdTVWRmVUVGVVNIMGlDZ29nSUNBZ0lDQWdJQ01nWld4elpTQjNaU0JzYjI5cklHWnZjaUF1Wkc5amEyVnlZMjl1Wm1sbmFuTnZiaUJoZENCMGFHVWdjbTl2ZEFvZ0lDQWdaV3hwWmlCMFpYTjBJQzFtSUNJa2UxZFBVa3RUVUVGRFJWTmZSRTlEUzBWU1EwOU9Sa2xIWDFCQlZFaDlMeTVrYjJOclpYSmpiMjVtYVdkcWMyOXVJanNnZEdobGJnb2dJQ0FnSUNBZ0lDTWdaVzV6ZFhKbElDNWtiMk5yWlhJZ1pYaHBjM1FnWW1WbWIzSmxJSFJvWlNCamIzQjVhVzVuSUhSb1pTQmpiMjUwWlc1MENpQWdJQ0FnSUNBZ2FXWWdXeUFoSUMxa0lDSWtTRTlOUlM4dVpHOWphMlZ5SWlCZE95QjBhR1Z1Q2lBZ0lDQWdJQ0FnSUNBZ2JXdGthWElnTFhBZ0lpUklUMDFGTHk1a2IyTnJaWElpQ2lBZ0lDQWdJQ0FnWm1rS0lDQWdJQ0FnSUNCamNDQWlKSHRYVDFKTFUxQkJRMFZUWDBSUFEwdEZVa05QVGtaSlIxOVFRVlJJZlM4dVpHOWphMlZ5WTI5dVptbG5hbk52YmlJZ0lpUklUMDFGTHk1a2IyTnJaWEl2WTI5dVptbG5MbXB6YjI0aUNpQWdJQ0FnSUNBZ1pYaHdiM0owSUVSUFEwdEZVbDlEVDA1R1NVYzlJaVJJVDAxRkx5NWtiMk5yWlhJaUNnb2dJQ0FnSUNBZ0lDTWdibVZsWkNCMGJ5Qmxjbkp2Y2lCdmRYUWdhV1lnYm1WcGRHaGxjaUJtYVd4bGN5QmhjbVVnY0hKbGMyVnVkQW9nSUNBZ1pXeHpaUW9nSUNBZ0lDQWdJR1ZqYUc4Z0ltNWxhWFJvWlhJZ0oyTnZibVpwWnk1cWMyOXVKeUJ1YjNJZ0p5NWtiMk5yWlhKamIyNW1hV2RxYzI5dUp5Qm1iM1Z1WkNCaGRDQjNiM0pyYzNCaFkyVWdjbTl2ZENJS0lDQWdJQ0FnSUNCbGVHbDBJREVLSUNBZ0lHWnBDbVpwQ2dwRlRsUkpWRXhGVFVWT1ZGOVdUMHhWVFVVOUlpSUthV1lnVzFzZ0lpUjdWMDlTUzFOUVFVTkZVMTlTU0VWTVgwVk9WRWxVVEVWTlJVNVVYMEpQVlU1RWZTSWdQVDBnSW5SeWRXVWlJRjFkT3lCMGFHVnVDaUFnSUNCRlRsUkpWRXhGVFVWT1ZGOVdUMHhWVFVVOUlpMHRkbTlzZFcxbElDUjdWMDlTUzFOUVFVTkZVMTlTU0VWTVgwVk9WRWxVVEVWTlJVNVVYMUJCVkVoOU9pOWxkR012Y0d0cEwyVnVkR2wwYkdWdFpXNTBPbkp2SWdwbWFRb0tJd29qSUVKMWFXeGtDaU1LQ25Cb1lYTmxJQ0pDZFdsc1pHbHVaeUFuSkh0UVFWSkJUVk5mU1UxQlIwVjlKeUJpWVhObFpDQnZiaUFuSkh0RVQwTkxSVkpHU1V4RlgwWlZURXg5SnlJS0NsdGJJQzF1SUNJa2UxQkJVa0ZOVTE5Q1ZVbE1SRjlGV0ZSU1FWOUJVa2RUZlNJZ1hWMGdKaVlLSUNBZ0lIQm9ZWE5sSUNKRmVIUnlZU0FuWW5WcGJHUmhhQ0JpZFdRbklHRnlaM1Z0Wlc1MGN5QnBibVp2Y20xbFpEb2dKeVI3VUVGU1FVMVRYMEpWU1V4RVgwVllWRkpCWDBGU1IxTjlKeUlLQ2lNZ1VISnZZMlZ6Y3lCQ1ZVbE1SRjlGV0ZSU1FWOUJVa2RUQ21KMWFXeGtYMlY0ZEhKaFgyRnlaM05mZEcxd1BTUW9aV05vYnlBaUpIdFFRVkpCVFZOZlFsVkpURVJmUlZoVVVrRmZRVkpIVXpvdGZTSWdmQ0I0WVhKbmN5QXRiakVwQ21sbUlGdGJJQzF1SUNJa1luVnBiR1JmWlhoMGNtRmZZWEpuYzE5MGJYQWlJRjFkT3lCMGFHVnVDaUFnSUNCeVpXRmtZWEp5WVhrZ0xYUWdZblZwYkdSZlpYaDBjbUZmWVhKbmN5QThQRHdnSWlSaWRXbHNaRjlsZUhSeVlWOWhjbWR6WDNSdGNDSUtaV3h6WlFvZ0lDQWdZblZwYkdSZlpYaDBjbUZmWVhKbmN6MG9LU0FqSUVWdGNIUjVJR0Z5Y21GNUlHbG1JRzV2SUdWNGRISmhJR0Z5WjNNS1pta0tDbDlpZFdsc1pHRm9JR0oxWkNBaUpIdGlkV2xzWkY5bGVIUnlZVjloY21kelcwQmRmU0lnWEFvZ0lDQWdKRVZPVkVsVVRFVk5SVTVVWDFaUFRGVk5SU0JjQ2lBZ0lDQWlKSHRDVlVsTVJGOUJVa2RUVzBCZGZTSWdYQW9nSUNBZ0xTMW1hV3hsUFNJa2UwUlBRMHRGVWtaSlRFVmZSbFZNVEgwaUlGd0tJQ0FnSUMwdGRHRm5QU0lrZTFCQlVrRk5VMTlKVFVGSFJYMGlJRndLSUNBZ0lDSWtlMUJCVWtGTlUxOURUMDVVUlZoVWZTSUtDbWxtSUZ0YklDSWtlMUJCVWtGTlUxOVRTMGxRWDFCVlUwaDlJaUE5UFNBaWRISjFaU0lnWFYwN0lIUm9aVzRLSUNBZ0lIQm9ZWE5sSUNKVGEybHdjR2x1WnlCd2RYTm9hVzVuSUNja2UxQkJVa0ZOVTE5SlRVRkhSWDBuSUhSdklIUm9aU0JqYjI1MFlXbHVaWElnY21WbmFYTjBjbmtoSWdvZ0lDQWdaWGhwZENBd0NtWnBDZ29qQ2lNZ1VIVnphQW9qQ2dwd2FHRnpaU0FpVUhWemFHbHVaeUFuSkh0UVFWSkJUVk5mU1UxQlIwVjlKeUIwYnlCMGFHVWdZMjl1ZEdGcGJtVnlJSEpsWjJsemRISjVJZ29LVzFzZ0xXNGdJaVI3VUVGU1FVMVRYMUJWVTBoZlJWaFVVa0ZmUVZKSFUzMGlJRjFkSUNZbUNpQWdJQ0J3YUdGelpTQWlSWGgwY21FZ0oySjFhV3hrWVdnZ2NIVnphQ2NnWVhKbmRXMWxiblJ6SUdsdVptOXliV1ZrT2lBbkpIdFFRVkpCVFZOZlVGVlRTRjlGV0ZSU1FWOUJVa2RUZlNjaUNnb2pJSFJsYlhCdmNtRnllU0JtYVd4bElIUnZJSE4wYjNKbElIUm9aU0JwYldGblpTQmthV2RsYzNRc0lHbHVabTl5YldGMGFXOXVJRzl1YkhrZ2IySjBZV2x1WldRZ1lXWjBaWElnY0hWemFHbHVaeUIwYUdVZ2FXMWhaMlVnZEc4Z2RHaGxDaU1nWTI5dWRHRnBibVZ5SUhKbFoybHpkSEo1Q21SbFkyeGhjbVVnTFhJZ1pHbG5aWE4wWDJacGJHVTlJaTkwYlhBdlluVnBiR1JoYUMxa2FXZGxjM1F1ZEhoMElnb0tJeUJRY205alpYTnpJRkJWVTBoZlJWaFVVa0ZmUVZKSFV3cHdkWE5vWDJWNGRISmhYMkZ5WjNOZmRHMXdQU1FvWldOb2J5QWlKSHRRUVZKQlRWTmZVRlZUU0Y5RldGUlNRVjlCVWtkVE9pMTlJaUI4SUhoaGNtZHpJQzF1TVNrS2FXWWdXMXNnTFc0Z0lpUndkWE5vWDJWNGRISmhYMkZ5WjNOZmRHMXdJaUJkWFRzZ2RHaGxiZ29nSUNBZ2NtVmhaR0Z5Y21GNUlDMTBJSEIxYzJoZlpYaDBjbUZmWVhKbmN5QThQRHdnSWlSd2RYTm9YMlY0ZEhKaFgyRnlaM05mZEcxd0lncGxiSE5sQ2lBZ0lDQndkWE5vWDJWNGRISmhYMkZ5WjNNOUtDa2dJeUJGYlhCMGVTQmhjbkpoZVNCcFppQnVieUJsZUhSeVlTQmhjbWR6Q21acENncGZZblZwYkdSaGFDQndkWE5vSUNJa2UzQjFjMmhmWlhoMGNtRmZZWEpuYzF0QVhYMGlJRndLSUNBZ0lDMHRaR2xuWlhOMFptbHNaVDBpSkh0a2FXZGxjM1JmWm1sc1pYMGlJRndLSUNBZ0lDSWtlMUJCVWtGTlUxOUpUVUZIUlgwaUlGd0tJQ0FnSUNKa2IyTnJaWEk2THk4a2UxQkJVa0ZOVTE5SlRVRkhSWDBpQ2dvakNpTWdVbVZ6ZFd4MGN3b2pDZ3B3YUdGelpTQWlTVzV6Y0dWamRHbHVaeUJrYVdkbGMzUWdjbVZ3YjNKMElDZ25KSHRrYVdkbGMzUmZabWxzWlgwbktTSUtDbHRiSUNFZ0xYSWdJaVI3WkdsblpYTjBYMlpwYkdWOUlpQmRYU0FtSmdvZ0lDQWdabUZwYkNBaVZXNWhZbXhsSUhSdklHWnBibVFnWkdsblpYTjBMV1pwYkdVZ1lYUWdKeVI3WkdsblpYTjBYMlpwYkdWOUp5SUtDbVJsWTJ4aGNtVWdMWElnWkdsblpYTjBYM04xYlQwaUpDaGpZWFFnSkh0a2FXZGxjM1JmWm1sc1pYMHBJZ29LVzFzZ0xYb2dJaVI3WkdsblpYTjBYM04xYlgwaUlGMWRJQ1ltQ2lBZ0lDQm1ZV2xzSUNKRWFXZGxjM1FnWm1sc1pTQW5KSHRrYVdkbGMzUmZabWxzWlgwbklHbHpJR1Z0Y0hSNUlTSUtDbkJvWVhObElDSlRkV05qWlhOelpuVnNlU0JpZFdsc2RDQmpiMjUwWVdsdVpYSWdhVzFoWjJVZ0p5UjdVRUZTUVUxVFgwbE5RVWRGZlNjZ0tDY2tlMlJwWjJWemRGOXpkVzE5SnlraUNtVmphRzhnTFc0Z0lpUjdVRUZTUVUxVFgwbE5RVWRGZlNJZ2ZDQjBaV1VnSkh0U1JWTlZURlJUWDBsTlFVZEZYMVZTVEY5UVFWUklmUXBsWTJodklDMXVJQ0lrZTJScFoyVnpkRjl6ZFcxOUlpQjhJSFJsWlNBa2UxSkZVMVZNVkZOZlNVMUJSMFZmUkVsSFJWTlVYMUJCVkVoOUNnPT0iIHxiYXNlNjQgLWQgPiIvc2NyaXB0cy9idWlsZGFoLWJ1ZC5zaCIKcHJpbnRmICclcycgIkl5RXZkWE55TDJKcGJpOWxibllnWW1GemFBb0taR1ZqYkdGeVpTQXRjbmdnVUVGU1FVMVRYMGxOUVVkRlBTSWtlMUJCVWtGTlUxOUpUVUZIUlRvdGZTSUtaR1ZqYkdGeVpTQXRjbmdnVUVGU1FVMVRYMFJQUTB0RlVrWkpURVU5SWlSN1VFRlNRVTFUWDBSUFEwdEZVa1pKVEVVNkxYMGlDbVJsWTJ4aGNtVWdMWGdnVUVGU1FVMVRYME5QVGxSRldGUTlJaVI3VUVGU1FVMVRYME5QVGxSRldGUTZMWDBpQ21SbFkyeGhjbVVnTFhKNElGQkJVa0ZOVTE5VFZFOVNRVWRGWDBSU1NWWkZVajBpSkh0UVFWSkJUVk5mVTFSUFVrRkhSVjlFVWtsV1JWSTZMWDBpQ21SbFkyeGhjbVVnTFhKNElGQkJVa0ZOVTE5Q1ZVbE1SRjlGV0ZSU1FWOUJVa2RUUFNJa2UxQkJVa0ZOVTE5Q1ZVbE1SRjlGV0ZSU1FWOUJVa2RUT2kxOUlncGtaV05zWVhKbElDMXllQ0JRUVZKQlRWTmZVRlZUU0Y5RldGUlNRVjlCVWtkVFBTSWtlMUJCVWtGTlUxOVFWVk5JWDBWWVZGSkJYMEZTUjFNNkxYMGlDbVJsWTJ4aGNtVWdMWEo0SUZCQlVrRk5VMTlUUzBsUVgxQlZVMGc5SWlSN1VFRlNRVTFUWDFOTFNWQmZVRlZUU0RvdGZTSUtaR1ZqYkdGeVpTQXRjbmdnVUVGU1FVMVRYMVJNVTE5V1JWSkpSbGs5SWlSN1VFRlNRVTFUWDFSTVUxOVdSVkpKUmxrNkxYMGlDbVJsWTJ4aGNtVWdMWEo0SUZCQlVrRk5VMTlXUlZKQ1QxTkZQU0lrZTFCQlVrRk5VMTlXUlZKQ1QxTkZPaTE5SWdvS1pHVmpiR0Z5WlNBdGNuZ2dWMDlTUzFOUVFVTkZVMTlUVDFWU1EwVmZVRUZVU0QwaUpIdFhUMUpMVTFCQlEwVlRYMU5QVlZKRFJWOVFRVlJJT2kxOUlncGtaV05zWVhKbElDMXllQ0JYVDFKTFUxQkJRMFZUWDFOUFZWSkRSVjlDVDFWT1JEMGlKSHRYVDFKTFUxQkJRMFZUWDFOUFZWSkRSVjlDVDFWT1JEb3RmU0lLWkdWamJHRnlaU0F0Y25nZ1YwOVNTMU5RUVVORlUxOUVUME5MUlZKRFQwNUdTVWRmVUVGVVNEMGlKSHRYVDFKTFUxQkJRMFZUWDBSUFEwdEZVa05QVGtaSlIxOVFRVlJJT2kxOUlncGtaV05zWVhKbElDMXllQ0JYVDFKTFUxQkJRMFZUWDBSUFEwdEZVa05QVGtaSlIxOUNUMVZPUkQwaUpIdFhUMUpMVTFCQlEwVlRYMFJQUTB0RlVrTlBUa1pKUjE5Q1QxVk9SRG90ZlNJS1pHVmpiR0Z5WlNBdGNuZ2dWMDlTUzFOUVFVTkZVMTlTU0VWTVgwVk9WRWxVVEVWTlJVNVVYMUJCVkVnOUlpUjdWMDlTUzFOUVFVTkZVMTlTU0VWTVgwVk9WRWxVVEVWTlJVNVVYMUJCVkVnNkxYMGlDbVJsWTJ4aGNtVWdMWEo0SUZkUFVrdFRVRUZEUlZOZlVraEZURjlGVGxSSlZFeEZUVVZPVkY5Q1QxVk9SRDBpSkh0WFQxSkxVMUJCUTBWVFgxSklSVXhmUlU1VVNWUk1SVTFGVGxSZlFrOVZUa1E2TFgwaUNncGtaV05zWVhKbElDMXllQ0JTUlZOVlRGUlRYMGxOUVVkRlgwUkpSMFZUVkY5UVFWUklQU0lrZTFKRlUxVk1WRk5mU1UxQlIwVmZSRWxIUlZOVVgxQkJWRWc2TFgwaUNtUmxZMnhoY21VZ0xYSjRJRkpGVTFWTVZGTmZTVTFCUjBWZlZWSk1YMUJCVkVnOUlpUjdVa1ZUVlV4VVUxOUpUVUZIUlY5VlVreGZVRUZVU0RvdGZTSUtDaU1LSXlCRWIyTnJaWEptYVd4bENpTUtDaU1nUlhod2IzTnBibWNnZEdobElHWjFiR3dnY0dGMGFDQjBieUIwYUdVZ1kyOXVkR0ZwYm1WeUlHWnBiR1VzSUhkb2FXTm9JR0o1SUdSbFptRjFiSFFnYzJodmRXeGtJR0psSUhKbGJHRjBhWFpsSUhSdklIUm9aU0J3Y21sdFlYSjVDaU1nZDI5eWEzTndZV05sTENCM2FYUm9JR0VnWm1Gc2JHSmhZMnNnZEc4Z1ltVWdjbVZzWVhScGRtVWdkRzhnZEdobElHTnZiblJsZUhRZ1pHbHlaV04wYjNKNUxncHBaaUJiV3lBdGVpQWlKSHRFVDBOTFJWSkdTVXhGWDBaVlRFdzZMWDBpSUYxZE95QjBhR1Z1Q2lBZ0lDQnBaaUJiV3lBdGNpQWlKSHRYVDFKTFUxQkJRMFZUWDFOUFZWSkRSVjlRUVZSSWZTOGtlMUJCVWtGTlUxOUVUME5MUlZKR1NVeEZmU0lnWFYwN0lIUm9aVzRLSUNBZ0lDQWdJQ0JrWldOc1lYSmxJQzE0SUVSUFEwdEZVa1pKVEVWZlJsVk1URDBpSkh0WFQxSkxVMUJCUTBWVFgxTlBWVkpEUlY5UVFWUklmUzhrZTFCQlVrRk5VMTlFVDBOTFJWSkdTVXhGZlNJS0lDQWdJR1ZzYzJVS0lDQWdJQ0FnSUNCa1pXTnNZWEpsSUMxNElFUlBRMHRGVWtaSlRFVmZSbFZNVEQwaUpIdFhUMUpMVTFCQlEwVlRYMU5QVlZKRFJWOVFRVlJJZlM4a2UxQkJVa0ZOVTE5RFQwNVVSVmhVZlM4a2UxQkJVa0ZOVTE5RVQwTkxSVkpHU1V4RmZTSUtJQ0FnSUdacENtWnBDZ29qQ2lNZ1FYTnpaWEowYVc1bklFVnVkbWx5YjI1dFpXNTBDaU1LQ2x0YklDRWdMWElnSWlSN1JFOURTMFZTUmtsTVJWOUdWVXhNZlNJZ1hWMGdKaVlLSUNBZ0lHWmhhV3dnSW5WdVlXSnNaU0IwYnlCbWFXNWtJSFJvWlNCRWIyTnJaWEptYVd4bExDQkVUME5MUlZKR1NVeEZJRzFoZVNCb1lYWmxJR0Z1SUdsdVkyOXljbVZqZENCc2IyTmhkR2x2YmlJS0NtVjRjRzl5ZEdWa1gyOXlYMlpoYVd3Z1hBb2dJQ0FnVjA5U1MxTlFRVU5GVTE5VFQxVlNRMFZmVUVGVVNDQmNDaUFnSUNCUVFWSkJUVk5mU1UxQlIwVUtDaU1LSXlCV1pYSmliM05sSUU5MWRIQjFkQW9qQ2dwcFppQmJXeUFpSkh0UVFWSkJUVk5mVmtWU1FrOVRSWDBpSUQwOUlDSjBjblZsSWlCZFhUc2dkR2hsYmdvZ0lDQWdjMlYwSUMxNENtWnBDZz09IiB8YmFzZTY0IC1kID4iL3NjcmlwdHMvYnVpbGRhaC1jb21tb24uc2giCnByaW50ZiAnJXMnICJJeUV2ZFhOeUwySnBiaTlsYm5ZZ1ltRnphQW9LSXlCMFpXdDBiMjRuY3lCb2IyMWxJR1JwY21WamRHOXllUXBrWldOc1lYSmxJQzF5ZUNCVVJVdFVUMDVmU0U5TlJUMGlKSHRVUlV0VVQwNWZTRTlOUlRvdEwzUmxhM1J2Ymk5b2IyMWxmU0lLQ2lNS0l5QkdkVzVqZEdsdmJuTUtJd29LWm5WdVkzUnBiMjRnWm1GcGJDZ3BJSHNLSUNBZ0lHVmphRzhnSWtWU1VrOVNPaUFrZXlwOUlpQXlQaVl4Q2lBZ0lDQmxlR2wwSURFS2ZRb0tablZ1WTNScGIyNGdjR2hoYzJVb0tTQjdDaUFnSUNCbFkyaHZJQ0l0TFMwK0lGQm9ZWE5sT2lBa2V5cDlMaTR1SWdwOUNnb2pJR0Z6YzJWeWRDQnNiMk5oYkNCMllYSnBZV0pzWlhNZ1lYSmxJR1Y0Y0c5eWRHVmtJRzl1SUhSb1pTQmxiblpwY205dWJXVnVkQXBtZFc1amRHbHZiaUJsZUhCdmNuUmxaRjl2Y2w5bVlXbHNLQ2tnZXdvZ0lDQWdaR1ZqYkdGeVpTQXRZU0JmY21WeGRXbHlaV1JmZG1GeWN6MGlKSHRBZlNJS0NpQWdJQ0JtYjNJZ2RpQnBiaUFrZTE5eVpYRjFhWEpsWkY5MllYSnpXMEJkZlRzZ1pHOEtJQ0FnSUNBZ0lDQmJXeUF0ZWlBaUpIc2hkbjBpSUYxZElDWW1DaUFnSUNBZ0lDQWdJQ0FnSUdaaGFXd2dJaWNrZTNaOUp5QmxiblpwY205dWJXVnVkQ0IyWVhKcFlXSnNaU0JwY3lCdWIzUWdjMlYwSVNJS0lDQWdJR1J2Ym1VS0NpQWdJQ0J5WlhSMWNtNGdNQXA5Q2c9PSIgfGJhc2U2NCAtZCA+Ii9zY3JpcHRzL2NvbW1vbi5zaCIKbHMgL3NjcmlwdHMvYnVpbGRhaC0qLnNoOwpjaG1vZCAreCAvc2NyaXB0cy9idWlsZGFoLSouc2g7ZWNobyAiUnVubmluZyBTY3JpcHQgL3NjcmlwdHMvYnVpbGRhaC1idWQuc2giOwogIC9zY3JpcHRzL2J1aWxkYWgtYnVkLnNoICIkQCI7Cg==
+        _EOF_
+        /tekton/bin/entrypoint decode-script "${scriptfile}"
+      command:
+      - sh
+      image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:6d5e7253d3e3f3f2a029cb955402fc842f7580a92fbd07f7be456b90e808260b
+      imagePullPolicy: IfNotPresent
+      name: place-scripts
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - MKNOD
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /tekton/scripts
+        name: tekton-internal-scripts
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+    - args:
+      - /workspace/source
+      command:
+      - /ko-app/workingdirinit
+      image: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:749c3c71e85aefd06d611043a326a772edebb2ed199b3eae459f8975d2cb9b3e
+      imagePullPolicy: IfNotPresent
+      name: working-dir-initializer
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - MKNOD
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /workspace
+        name: tekton-internal-workspace
+      - mountPath: /tekton/home
+        name: tekton-internal-home
+      - mountPath: /tekton/results
+        name: tekton-internal-results
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+        readOnly: true
+      - mountPath: /tekton/artifacts
+        name: tekton-internal-artifacts
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+      workingDir: /workspace
+    nodeName: master-02-demo
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000780000
+      seLinuxOptions:
+        level: s0:c28,c12
+    serviceAccount: pipeline
+    serviceAccountName: pipeline
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir: {}
+      name: tekton-internal-workspace
+    - emptyDir: {}
+      name: tekton-internal-home
+    - emptyDir: {}
+      name: tekton-internal-results
+    - emptyDir: {}
+      name: tekton-internal-steps
+    - emptyDir: {}
+      name: tekton-internal-artifacts
+    - name: tekton-creds-5ef13a61
+      secret:
+        defaultMode: 420
+        secretName: pipeline-dockercfg-4q6jw
+    - emptyDir: {}
+      name: tekton-internal-scripts
+    - emptyDir: {}
+      name: tekton-internal-bin
+    - downwardAPI:
+        defaultMode: 420
+        items:
+        - fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.annotations['tekton.dev/ready']
+          path: ready
+      name: tekton-internal-downward
+    - emptyDir:
+        medium: Memory
+      name: tekton-creds-init-home-0
+    - emptyDir: {}
+      name: tekton-internal-run-0
+    - emptyDir: {}
+      name: scripts-dir
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: Containerfile
+          path: Containerfile
+        - key: preflight-init.sh
+          path: scripts/preflight-init.sh
+        - key: poststart-check.sh
+          path: scripts/poststart-check.sh
+        name: lab2-udi-source
+      name: ws-1bcf2
+    - name: ws-32d79
+      secret:
+        defaultMode: 420
+        items:
+        - key: .dockerconfigjson
+          path: config.json
+        secretName: lab2-registry-dockerconfig
+    - name: kube-api-access-8ctms
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: ca-bundle.crt
+          path: ca-bundle.crt
+        name: config-trusted-cabundle
+        optional: true
+      name: config-trusted-cabundle-volume
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: service-ca.crt
+          path: service-ca.crt
+        name: config-service-cabundle
+        optional: true
+      name: config-service-cabundle-volume
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:18:58Z'
+      observedGeneration: 1
+      status: 'False'
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:15:42Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'True'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:18:57Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'False'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:18:57Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'False'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:15:39Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://39bc67b375ef6af7ddd9e078910225928e9b165fa6a225a2e543cdf5b080ab63
+      image: registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8
+      imageID: registry.redhat.io/rhel9/buildah@sha256:1e24daf13254953da8bb2ccf7c9ea0cbed9ea44fed333e38476d81a100284ab8
+      lastState: {}
+      name: step-build
+      ready: false
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://39bc67b375ef6af7ddd9e078910225928e9b165fa6a225a2e543cdf5b080ab63
+          exitCode: 0
+          finishedAt: '2026-12-02T07:18:57Z'
+          message: '[{"key":"IMAGE_URL","value":"image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson","type":1},{"key":"IMAGE_DIGEST","value":"sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d","type":1},{"key":"StartedAt","value":"2026-12-02T07:15:45.641Z","type":3}]'
+          reason: Completed
+          startedAt: '2026-12-02T07:15:42Z'
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000780000
+          uid: 0
+      volumeMounts:
+      - mountPath: /scripts
+        name: scripts-dir
+      - mountPath: /workspace/source
+        name: ws-1bcf2
+      - mountPath: /workspace/dockerconfig
+        name: ws-32d79
+      - mountPath: /tekton/scripts
+        name: tekton-internal-scripts
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton/downward
+        name: tekton-internal-downward
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton/creds
+        name: tekton-creds-init-home-0
+      - mountPath: /tekton/run/0
+        name: tekton-internal-run-0
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /workspace
+        name: tekton-internal-workspace
+      - mountPath: /tekton/home
+        name: tekton-internal-home
+      - mountPath: /tekton/results
+        name: tekton-internal-results
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton/artifacts
+        name: tekton-internal-artifacts
+      - mountPath: /tekton/creds-secrets/pipeline-dockercfg-4q6jw
+        name: tekton-creds-5ef13a61
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton-custom-certs/ca-bundle.crt
+        name: config-trusted-cabundle-volume
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton-custom-certs/service-ca.crt
+        name: config-service-cabundle-volume
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.0.2.10
+    hostIPs:
+    - ip: 192.0.2.10
+    initContainerStatuses:
+    - containerID: cri-o://5f6af3d82ac8d84357d4ac59cd19e23bc539a6739ac3e7e4ce6467180790f678
+      image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:6d5e7253d3e3f3f2a029cb955402fc842f7580a92fbd07f7be456b90e808260b
+      imageID: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:3bde60ca79e5d3f6cf0d62d581b8967ef5272e06fbae2b352128bbc79c88f2c4
+      lastState: {}
+      name: prepare
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://5f6af3d82ac8d84357d4ac59cd19e23bc539a6739ac3e7e4ce6467180790f678
+          exitCode: 0
+          finishedAt: '2026-12-02T07:15:40Z'
+          reason: Completed
+          startedAt: '2026-12-02T07:15:40Z'
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          - 1000780000
+          uid: 65532
+      volumeMounts:
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://db62075007a95d66988f3f80f1811ff11c8d0072e23c3730d084efaa5e938280
+      image: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:6d5e7253d3e3f3f2a029cb955402fc842f7580a92fbd07f7be456b90e808260b
+      imageID: registry.redhat.io/openshift-pipelines/pipelines-entrypoint-rhel9@sha256:3bde60ca79e5d3f6cf0d62d581b8967ef5272e06fbae2b352128bbc79c88f2c4
+      lastState: {}
+      name: place-scripts
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://db62075007a95d66988f3f80f1811ff11c8d0072e23c3730d084efaa5e938280
+          exitCode: 0
+          finishedAt: '2026-12-02T07:15:40Z'
+          reason: Completed
+          startedAt: '2026-12-02T07:15:40Z'
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          - 1000780000
+          uid: 65532
+      volumeMounts:
+      - mountPath: /tekton/scripts
+        name: tekton-internal-scripts
+      - mountPath: /tekton/bin
+        name: tekton-internal-bin
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+        recursiveReadOnly: Disabled
+    - containerID: cri-o://f98d701a0796b9ca7f3e24cbf658a8501b310cf4132b41ecb74a25b78f9b614e
+      image: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:749c3c71e85aefd06d611043a326a772edebb2ed199b3eae459f8975d2cb9b3e
+      imageID: registry.redhat.io/openshift-pipelines/pipelines-workingdirinit-rhel9@sha256:26f5ddc353aa8792cb43abc4e05b9b290194a33289778e48ece77a0f84ecc75c
+      lastState: {}
+      name: working-dir-initializer
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://f98d701a0796b9ca7f3e24cbf658a8501b310cf4132b41ecb74a25b78f9b614e
+          exitCode: 0
+          finishedAt: '2026-12-02T07:15:41Z'
+          reason: Completed
+          startedAt: '2026-12-02T07:15:41Z'
+      user:
+        linux:
+          gid: 65532
+          supplementalGroups:
+          - 65532
+          - 1000780000
+          uid: 65532
+      volumeMounts:
+      - mountPath: /workspace
+        name: tekton-internal-workspace
+      - mountPath: /tekton/home
+        name: tekton-internal-home
+      - mountPath: /tekton/results
+        name: tekton-internal-results
+      - mountPath: /tekton/steps
+        name: tekton-internal-steps
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /tekton/artifacts
+        name: tekton-internal-artifacts
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8ctms
+        readOnly: true
+        recursiveReadOnly: Disabled
+    observedGeneration: 1
+    phase: Succeeded
+    podIP: 192.0.2.10
+    podIPs:
+    - ip: 192.0.2.10
+    qosClass: BestEffort
+    startTime: '2026-12-02T07:15:39Z'
+kind: List
+metadata:
+  resourceVersion: ''

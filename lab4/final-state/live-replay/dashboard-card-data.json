@@ -1,0 +1,21 @@
+[
+  {
+    "displayName": "Workshop Python Sample",
+    "description": "Open the pinned workshop sample with the Dashboard storage selection",
+    "tags": [
+      "Python",
+      "Workshop"
+    ],
+    "url": "https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a"
+  },
+  {
+    "displayName": "Workshop Non-IDE Portal (Ops Cockpit)",
+    "description": "Use Editor Selector, then Use an Editor Definition with workshop/ops-cockpit/1.0.0",
+    "tags": [
+      "Non-IDE",
+      "Portal",
+      "Workshop"
+    ],
+    "url": "https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a"
+  }
+]

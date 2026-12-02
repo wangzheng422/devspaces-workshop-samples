@@ -1,0 +1,176 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["192.0.2.10/23"],"mac_address":"0a:58:0a:84:00:26","gateway_ips":["192.0.2.10"],"routes":[{"dest":"192.0.2.10/14","nextHop":"192.0.2.10"},{"dest":"192.0.2.10/16","nextHop":"192.0.2.10"},{"dest":"169.254.0.5/32","nextHop":"192.0.2.10"},{"dest":"100.64.0.0/16","nextHop":"192.0.2.10"}],"ip_address":"192.0.2.10/23","gateway_ip":"192.0.2.10","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "192.0.2.10"
+            ],
+            "mac": "0a:58:0a:84:00:26",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+      workshop.devspaces/devfile-sha256: ee23220f2012e4c134ad82b8b8091b16c59a52c26f6e8b7ae0184cad50b5a3f8
+    creationTimestamp: '2026-12-02T07:20:33Z'
+    generateName: workshop-devfiles-556fbb4766-
+    generation: 1
+    labels:
+      app: workshop-devfiles
+      pod-template-hash: 556fbb4766
+    name: workshop-devfiles-556fbb4766-jfbw7
+    namespace: ds331-v3-source
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: workshop-devfiles-556fbb4766
+      uid: 466c73c8-4f77-43f7-9041-dfa6aa8265ed
+    resourceVersion: '356502'
+    uid: dd52dc2e-22a8-4c26-b6ae-58b9e2675985
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - python3
+      - -m
+      - http.server
+      - '8080'
+      - --directory
+      - /source
+      image: registry.access.redhat.com/ubi9/python-312:latest
+      imagePullPolicy: Always
+      name: http
+      ports:
+      - containerPort: 8080
+        name: http
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /devfile.yaml
+          port: 8080
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        runAsUser: 1000820000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /source
+        name: source
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: default-dockercfg-l9rc9
+    nodeName: master-03-demo
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000820000
+      runAsNonRoot: true
+      seLinuxOptions:
+        level: s0:c29,c4
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: workshop-devfiles
+      name: source
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:51Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:33Z'
+      observedGeneration: 1
+      status: 'True'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:51Z'
+      observedGeneration: 1
+      status: 'True'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:51Z'
+      observedGeneration: 1
+      status: 'True'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:33Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://074f48aa6b485e9e218feb518c0749b15be738f120e78741b3be1a32bc359097
+      image: registry.access.redhat.com/ubi9/python-312:latest
+      imageID: registry.access.redhat.com/ubi9/python-312@sha256:877cbe60233198f5ba06602e3451d5e19b5e277902f1eb12d18cf4760e4f2a31
+      lastState: {}
+      name: http
+      ready: true
+      resources: {}
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: '2026-12-02T07:20:51Z'
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000820000
+          uid: 1000820000
+      volumeMounts:
+      - mountPath: /source
+        name: source
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.0.2.10
+    hostIPs:
+    - ip: 192.0.2.10
+    observedGeneration: 1
+    phase: Running
+    podIP: 192.0.2.10
+    podIPs:
+    - ip: 192.0.2.10
+    qosClass: BestEffort
+    startTime: '2026-12-02T07:20:33Z'
+kind: List
+metadata:
+  resourceVersion: ''

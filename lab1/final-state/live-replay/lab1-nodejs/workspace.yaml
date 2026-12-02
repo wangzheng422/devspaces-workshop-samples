@@ -1,0 +1,135 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-nodejs
+        displayName: Workshop Node.js
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: quay.io/devfile/universal-developer-image:ubi9-latest
+            mountSources: true
+            memoryLimit: 2Gi
+            env:
+              - name: WORKSHOP_STACK
+                value: nodejs
+      commands:
+        - id: workshop-nodejs
+          exec:
+            component: tools
+            commandLine: node hello.js
+            workingDir: ${PROJECT_SOURCE}
+            group:
+              kind: run
+              isDefault: true
+    che.eclipse.org/devfile-source: |
+      scm:
+        repo: https://github.com/wangzheng422/devspaces-workshop-samples.git
+        revision: b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94
+        fileName: devfiles/nodejs.yaml
+      factory:
+        params: >-
+          override.devfileFilename=devfiles/nodejs.yaml&storageType=ephemeral&url=https://github.com/wangzheng422/devspaces-workshop-samples/tree/b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:23:30.231Z'
+    controller.devfile.io/started-at: '1796196248769'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:23:27Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: 7f7d5dd9-097c-49df-b015-63763607bb87
+    kubernetes.io/metadata.name: workshop-nodejs
+  name: workshop-nodejs
+  namespace: workshop-archive-devspaces
+  resourceVersion: '358789'
+  uid: 004ec12c-5111-4ead-b21e-792215319de9
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-nodejs
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    commands:
+    - exec:
+        commandLine: node hello.js
+        component: tools
+        group:
+          isDefault: true
+          kind: run
+        workingDir: ${PROJECT_SOURCE}
+      id: workshop-nodejs
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        env:
+        - name: WORKSHOP_STACK
+          value: nodejs
+        - name: HOST_USERS
+          value: 'true'
+        image: quay.io/devfile/universal-developer-image:ubi9-latest
+        memoryLimit: 2Gi
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+    projects:
+    - git:
+        checkoutFrom:
+          remote: origin
+          revision: b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94
+        remotes:
+          origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      name: devspaces-workshop-samples
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:23:30Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:24:06Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:24:08Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspace004ec12c51114ead
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive/workshop-nodejs/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive/workshop-nodejs/3100/
+  phase: Running

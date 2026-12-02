@@ -1,0 +1,166 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["192.0.2.10/23"],"mac_address":"0a:58:0a:86:00:07","gateway_ips":["192.0.2.10"],"routes":[{"dest":"192.0.2.10/14","nextHop":"192.0.2.10"},{"dest":"192.0.2.10/16","nextHop":"192.0.2.10"},{"dest":"169.254.0.5/32","nextHop":"192.0.2.10"},{"dest":"100.64.0.0/16","nextHop":"192.0.2.10"}],"ip_address":"192.0.2.10/23","gateway_ip":"192.0.2.10","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "192.0.2.10"
+            ],
+            "mac": "0a:58:0a:86:00:07",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: '2026-12-02T07:17:21Z'
+    generateName: workshop-reproduce-ci-
+    generation: 1
+    labels:
+      batch.kubernetes.io/controller-uid: 45821be9-65d1-456b-b93c-195eb485b7f1
+      batch.kubernetes.io/job-name: workshop-reproduce-ci
+      controller-uid: 45821be9-65d1-456b-b93c-195eb485b7f1
+      job-name: workshop-reproduce-ci
+    name: workshop-reproduce-ci-f9prr
+    namespace: ds331-v3-runtime
+    ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: workshop-reproduce-ci
+      uid: 45821be9-65d1-456b-b93c-195eb485b7f1
+    resourceVersion: '353816'
+    uid: a747d811-5ef5-40cc-951a-772f52cbeef9
+  spec:
+    automountServiceAccountToken: false
+    containers:
+    - command:
+      - /bin/bash
+      - -ec
+      - |
+        git init /tmp/workshop
+        git -C /tmp/workshop fetch --depth=1 "$GIT_ORIGIN" "$CI_REVISION"
+        git -C /tmp/workshop checkout --detach FETCH_HEAD
+        printf 'CI verified SHA: %s\n' "$(git -C /tmp/workshop rev-parse HEAD)"
+        printf 'Open the failing revision: %s\n' "$CI_FACTORY_URL"
+        python3 /tmp/workshop/ci/check.py
+      env:
+      - name: GIT_ORIGIN
+        value: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      - name: CI_REVISION
+        value: cafaa0fdcf433d99e3d0ef2c1219e3d2d91a02be
+      - name: CI_FACTORY_URL
+        value: https://devspaces.apps.example.invalid/#https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml?storageType=ephemeral&new
+      image: quay.io/devfile/universal-developer-image:ubi9-latest
+      imagePullPolicy: IfNotPresent
+      name: ci-check
+      resources: {}
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        runAsUser: 1000800000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: default-dockercfg-wrq9k
+    nodeName: master-01-demo
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000800000
+      runAsNonRoot: true
+      seLinuxOptions:
+        level: s0:c28,c22
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:17:24Z'
+      observedGeneration: 1
+      status: 'False'
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:17:21Z'
+      observedGeneration: 1
+      status: 'True'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:17:22Z'
+      observedGeneration: 1
+      reason: PodFailed
+      status: 'False'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:17:22Z'
+      observedGeneration: 1
+      reason: PodFailed
+      status: 'False'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:17:21Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://ac47221dbf28fcacaabd09835f7322fc5ce038eabf7b53a0a1a6878f4d9918e8
+      image: quay.io/devfile/universal-developer-image:ubi9-latest
+      imageID: quay.io/devfile/universal-developer-image@sha256:959369621dc362f8800bad639ee77beef27b09851fd529f71c2d32d33ccc922a
+      lastState: {}
+      name: ci-check
+      ready: false
+      resources: {}
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: cri-o://ac47221dbf28fcacaabd09835f7322fc5ce038eabf7b53a0a1a6878f4d9918e8
+          exitCode: 1
+          finishedAt: '2026-12-02T07:17:22Z'
+          reason: Error
+          startedAt: '2026-12-02T07:17:21Z'
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000800000
+          uid: 1000800000
+    hostIP: 192.0.2.10
+    hostIPs:
+    - ip: 192.0.2.10
+    observedGeneration: 1
+    phase: Failed
+    podIP: 192.0.2.10
+    podIPs:
+    - ip: 192.0.2.10
+    qosClass: BestEffort
+    startTime: '2026-12-02T07:17:21Z'
+kind: List
+metadata:
+  resourceVersion: ''

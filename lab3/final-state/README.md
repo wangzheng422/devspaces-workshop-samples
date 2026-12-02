@@ -1,5 +1,15 @@
 # Lab 3 · 最终配置
 
+## 本轮补采
+
+00:07 JupyterLab 独立主机名；00:22 Notebook；00:35 Ops 同域入口；00:53 匿名对照。
+
+[配置与实机回读清单](live-replay/README.md)
+
+关键配置和原生输出按场景列在补采清单中。以下是早先保存的配置及证据。
+
+<!-- replay-index-end -->
+
 依据 Demo 01 的 Workshop 实测留档整理。各文件的来源和类别见 [来源索引](SOURCE-INDEX.json)。
 
 收录 Ops 编辑器 ConfigMap、JupyterLab 和 Ops 相关 DevWorkspace 的 API 快照。应用 Pod、Service 与 Route 主要有部分字段和 HTTP 回读。

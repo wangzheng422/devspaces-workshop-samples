@@ -1,0 +1,121 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  annotations:
+    chains.tekton.dev/signed: 'true'
+    results.tekton.dev/record: ds331-udi-pipeline/results/238a6681-d3ba-46e8-b113-639ced246a8a/records/238a6681-d3ba-46e8-b113-639ced246a8a
+    results.tekton.dev/result: ds331-udi-pipeline/results/238a6681-d3ba-46e8-b113-639ced246a8a
+    results.tekton.dev/stored: 'true'
+  creationTimestamp: '2026-12-02T07:15:39Z'
+  finalizers:
+  - results.tekton.dev/pipelinerun
+  - chains.tekton.dev/pipelinerun
+  generation: 1
+  labels:
+    tekton.dev/pipeline: lab2-build-udi
+  name: lab2-build-udi-live
+  namespace: ds331-udi-pipeline
+  resourceVersion: '354999'
+  uid: 238a6681-d3ba-46e8-b113-639ced246a8a
+spec:
+  params:
+  - name: BASE_IMAGE
+    value: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+  - name: IMAGE
+    value: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+  pipelineRef:
+    name: lab2-build-udi
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  timeouts:
+    pipeline: 1h0m0s
+  workspaces:
+  - configMap:
+      items:
+      - key: Containerfile
+        path: Containerfile
+      - key: preflight-init.sh
+        path: scripts/preflight-init.sh
+      - key: poststart-check.sh
+        path: scripts/poststart-check.sh
+      name: lab2-udi-source
+    name: source
+  - name: dockerconfig
+    secret:
+      items:
+      - key: .dockerconfigjson
+        path: config.json
+      secretName: lab2-registry-dockerconfig
+status:
+  childReferences:
+  - apiVersion: tekton.dev/v1
+    kind: TaskRun
+    name: lab2-build-udi-live-build-image
+    pipelineTaskName: build-image
+  completionTime: '2026-12-02T07:18:57Z'
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:18:57Z'
+    message: 'Tasks Completed: 1 (Failed: 0, Cancelled 0), Skipped: 0'
+    reason: Succeeded
+    status: 'True'
+    type: Succeeded
+  pipelineSpec:
+    description: Build the Lab 2 tools image and push it to the integrated registry.
+    params:
+    - default: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+      description: Base UDI reference pinned by SHA-256.
+      name: BASE_IMAGE
+      type: string
+    - default: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+      description: Destination repository and tag writable by the build service account.
+      name: IMAGE
+      type: string
+    results:
+    - description: SHA-256 of the pushed image manifest.
+      name: IMAGE_DIGEST
+      value: $(tasks.build-image.results.IMAGE_DIGEST)
+    tasks:
+    - name: build-image
+      params:
+      - name: IMAGE
+        value: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+      - name: DOCKERFILE
+        value: ./Containerfile
+      - name: BUILD_EXTRA_ARGS
+        value: --build-arg BASE_IMAGE=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+      taskRef:
+        params:
+        - name: kind
+          value: task
+        - name: namespace
+          value: openshift-pipelines
+        - name: name
+          value: buildah
+        resolver: cluster
+      workspaces:
+      - name: source
+        workspace: source
+      - name: dockerconfig
+        workspace: dockerconfig
+    workspaces:
+    - description: The Lab 2 Containerfile and scripts directory.
+      name: source
+    - description: Registry credentials for Buildah if supplied separately.
+      name: dockerconfig
+      optional: true
+  provenance:
+    featureFlags:
+      awaitSidecarReadiness: true
+      coschedule: workspaces
+      enableAPIFields: beta
+      enableProvenanceInStatus: true
+      enforceNonfalsifiability: none
+      maxResultSize: 4096
+      resultExtractionMethod: termination-message
+      runningInEnvWithInjectedSidecars: true
+      sendCloudEventsForRuns: true
+      verificationNoMatchPolicy: ignore
+  results:
+  - name: IMAGE_DIGEST
+    value: sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+  startTime: '2026-12-02T07:15:39Z'

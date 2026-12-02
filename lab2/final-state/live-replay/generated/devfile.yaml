@@ -1,0 +1,110 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-custom-ide
+  displayName: Full Custom IDE Workshop
+attributes:
+  pod-overrides:
+    metadata:
+      annotations:
+        io.kubernetes.cri-o.Devices: /dev/fuse
+variables:
+  workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+projects:
+- name: app-backend
+  clonePath: app-backend
+  git:
+    remotes:
+      origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+    checkoutFrom:
+      remote: origin
+      revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+- name: shared-contracts
+  clonePath: shared-contracts
+  git:
+    remotes:
+      origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+    checkoutFrom:
+      remote: origin
+      revision: 68bad2fb3aca39cecb4f64127252667c0c4f3c63
+components:
+- name: preflight
+  container:
+    image: '{{workshop-udi}}'
+    command:
+    - /bin/bash
+    - /opt/workshop/bin/preflight-init.sh
+    mountSources: true
+    sourceMapping: /projects
+    memoryLimit: 256Mi
+- name: tools
+  attributes:
+    controller.devfile.io/merge-contribution: true
+  container:
+    image: '{{workshop-udi}}'
+    memoryRequest: 1Gi
+    memoryLimit: 4Gi
+    cpuRequest: 500m
+    cpuLimit: 2000m
+    env:
+    - name: WORKSPACE_TARGET_DIR
+      value: /projects/app-backend
+    - name: KUBEDOCK_ENABLED
+      value: 'false'
+    - name: CONTAINERS_STORAGE_CONF
+      value: /opt/workshop-config/containers/storage.conf
+    - name: DB_HOST
+      value: 127.0.0.1
+    - name: DB_PORT
+      value: '5432'
+    endpoints:
+    - name: app-http
+      targetPort: 8080
+      exposure: public
+      protocol: http
+      secure: true
+    mountSources: true
+    sourceMapping: /projects
+    volumeMounts:
+    - name: workshop-cache
+      path: /home/user/.cache/workshop
+- name: postgres
+  container:
+    image: registry.redhat.io/rhel9/postgresql-16:latest
+    memoryRequest: 256Mi
+    memoryLimit: 1Gi
+    env:
+    - name: POSTGRESQL_USER
+      value: workshop
+    - name: POSTGRESQL_PASSWORD
+      value: '[REDACTED: credential value]'
+    - name: POSTGRESQL_DATABASE
+      value: appdb
+    endpoints:
+    - name: postgres-tcp
+      targetPort: 5432
+      exposure: none
+- name: workshop-cache
+  volume:
+    size: 2Gi
+commands:
+- id: preflight-init
+  apply:
+    component: preflight
+- id: poststart-audit
+  exec:
+    component: tools
+    commandLine: bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log 2>&1
+    workingDir: /projects/app-backend
+- id: run-dev-server
+  exec:
+    component: tools
+    commandLine: cd /projects/app-backend && python3 -m http.server 8080
+    workingDir: /projects/app-backend
+    group:
+      kind: run
+      isDefault: true
+events:
+  preStart:
+  - preflight-init
+  postStart:
+  - poststart-audit

@@ -1,0 +1,302 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-custom-ide
+        displayName: Full Custom IDE Workshop
+      attributes:
+        pod-overrides:
+          metadata:
+            annotations:
+              io.kubernetes.cri-o.Devices: /dev/fuse
+      projects:
+        - name: app-backend
+          clonePath: app-backend
+          git:
+            remotes:
+              origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+            checkoutFrom:
+              remote: origin
+              revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+        - name: shared-contracts
+          clonePath: shared-contracts
+          git:
+            remotes:
+              origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+            checkoutFrom:
+              remote: origin
+              revision: 68bad2fb3aca39cecb4f64127252667c0c4f3c63
+      components:
+        - name: preflight
+          container:
+            image: '{{workshop-udi}}'
+            command:
+              - /bin/bash
+              - /opt/workshop/bin/preflight-init.sh
+            mountSources: true
+            sourceMapping: /projects
+            memoryLimit: 256Mi
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: '{{workshop-udi}}'
+            memoryRequest: 1Gi
+            memoryLimit: 4Gi
+            cpuRequest: 500m
+            cpuLimit: 2000m
+            env:
+              - name: WORKSPACE_TARGET_DIR
+                value: /projects/app-backend
+              - name: KUBEDOCK_ENABLED
+                value: 'false'
+              - name: CONTAINERS_STORAGE_CONF
+                value: /opt/workshop-config/containers/storage.conf
+              - name: DB_HOST
+                value: 127.0.0.1
+              - name: DB_PORT
+                value: '5432'
+            endpoints:
+              - name: app-http
+                targetPort: 8080
+                exposure: public
+                protocol: http
+                secure: true
+            mountSources: true
+            sourceMapping: /projects
+            volumeMounts:
+              - name: workshop-cache
+                path: /home/user/.cache/workshop
+        - name: postgres
+          container:
+            image: registry.redhat.io/rhel9/postgresql-16:latest
+            memoryRequest: 256Mi
+            memoryLimit: 1Gi
+            env:
+              - name: POSTGRESQL_USER
+                value: workshop
+              - name: POSTGRESQL_PASSWORD
+                value: workshop-demo-pass
+              - name: POSTGRESQL_DATABASE
+                value: appdb
+            endpoints:
+              - name: postgres-tcp
+                targetPort: 5432
+                exposure: none
+        - name: workshop-cache
+          volume:
+            size: 2Gi
+      commands:
+        - id: preflight-init
+          apply:
+            component: preflight
+        - id: poststart-audit
+          exec:
+            component: tools
+            commandLine: bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log 2>&1
+            workingDir: /projects/app-backend
+        - id: run-dev-server
+          exec:
+            component: tools
+            commandLine: cd /projects/app-backend && python3 -m http.server 8080
+            workingDir: /projects/app-backend
+            group:
+              kind: run
+              isDefault: true
+      variables:
+        workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+      events:
+        preStart:
+          - preflight-init
+        postStart:
+          - poststart-audit
+    che.eclipse.org/devfile-source: |
+      url:
+        location: http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile.yaml
+      factory:
+        params: >-
+          storageType=ephemeral&url=http://workshop-devfiles.ds331-v3-source.svc.example.invalid:8080/devfile.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:31:23.848Z'
+    controller.devfile.io/started-at: '1796196732759'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:31:17Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: ad6fbe47-25e1-48e0-8d80-ed8b85ed6d6b
+    kubernetes.io/metadata.name: workshop-custom-ide
+  name: workshop-custom-ide
+  namespace: workshop-archive-b-devspaces
+  resourceVersion: '364489'
+  uid: feb28950-18e1-42d3-a5a4-7641de4c17da
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-custom-ide
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+      pod-overrides:
+        metadata:
+          annotations:
+            io.kubernetes.cri-o.Devices: /dev/fuse
+    commands:
+    - apply:
+        component: preflight
+      id: preflight-init
+    - exec:
+        commandLine: bash /opt/workshop/bin/poststart-check.sh > /home/user/.workshop-poststart.log 2>&1
+        component: tools
+        workingDir: /projects/app-backend
+      id: poststart-audit
+    - exec:
+        commandLine: cd /projects/app-backend && python3 -m http.server 8080
+        component: tools
+        group:
+          isDefault: true
+          kind: run
+        workingDir: /projects/app-backend
+      id: run-dev-server
+    components:
+    - container:
+        command:
+        - /bin/bash
+        - /opt/workshop/bin/preflight-init.sh
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+        memoryLimit: 256Mi
+        mountSources: true
+        sourceMapping: /projects
+      name: preflight
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        cpuLimit: 2000m
+        cpuRequest: 500m
+        endpoints:
+        - exposure: public
+          name: app-http
+          protocol: http
+          secure: true
+          targetPort: 8080
+        env:
+        - name: WORKSPACE_TARGET_DIR
+          value: /projects/app-backend
+        - name: KUBEDOCK_ENABLED
+          value: 'false'
+        - name: CONTAINERS_STORAGE_CONF
+          value: /opt/workshop-config/containers/storage.conf
+        - name: DB_HOST
+          value: 127.0.0.1
+        - name: DB_PORT
+          value: '5432'
+        - name: HOST_USERS
+          value: 'true'
+        image: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+        memoryLimit: 4Gi
+        memoryRequest: 1Gi
+        mountSources: true
+        sourceMapping: /projects
+        volumeMounts:
+        - name: workshop-cache
+          path: /home/user/.cache/workshop
+      name: tools
+    - container:
+        endpoints:
+        - exposure: none
+          name: postgres-tcp
+          protocol: http
+          targetPort: 5432
+        env:
+        - name: POSTGRESQL_USER
+          value: workshop
+        - name: POSTGRESQL_PASSWORD
+          value: '[REDACTED: credential value]'
+        - name: POSTGRESQL_DATABASE
+          value: appdb
+        - name: HOST_USERS
+          value: 'true'
+        image: registry.redhat.io/rhel9/postgresql-16:latest
+        memoryLimit: 1Gi
+        memoryRequest: 256Mi
+        sourceMapping: /projects
+      name: postgres
+    - name: workshop-cache
+      volume:
+        size: 2Gi
+    events:
+      postStart:
+      - poststart-audit
+      preStart:
+      - preflight-init
+    projects:
+    - clonePath: app-backend
+      git:
+        checkoutFrom:
+          remote: origin
+          revision: dc200ab2e7d57f093daaf9dd8329d5248ee6c940
+        remotes:
+          origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      name: app-backend
+    - clonePath: shared-contracts
+      git:
+        checkoutFrom:
+          remote: origin
+          revision: 68bad2fb3aca39cecb4f64127252667c0c4f3c63
+        remotes:
+          origin: https://github.com/wangzheng422/devspaces-workshop-samples.git
+      name: shared-contracts
+    variables:
+      workshop-udi: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:31:23Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:31:24Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:31:24Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:31:24Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:31:24Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:31:24Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:32:12Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:32:12Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspacefeb2895018e142d3
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-custom-ide/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive-b/workshop-custom-ide/3100/
+  phase: Running

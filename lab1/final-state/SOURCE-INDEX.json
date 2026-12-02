@@ -322,7 +322,448 @@
     "observed/replay-2026-12-01/commands/temporary-workspace.command.txt": {
       "kind": "command for the adjacent readback",
       "source": "Demo 01/replay-2026-12-01/commands/temporary-workspace.command.txt"
+    },
+    "live-replay/factory-urls.tsv": {
+      "kind": "generated effective Factory inputs",
+      "source": "lab1-modern/factory-urls.tsv"
+    },
+    "live-replay/ai-tool-registry.yaml": {
+      "kind": "live API readback",
+      "source": "lab1-modern/ai-tool-registry.yaml"
+    },
+    "live-replay/before-query-index.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/before-query-index.json"
+    },
+    "live-replay/factory-comparison.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/factory-comparison.json"
+    },
+    "live-replay/factory-runtime-matrix.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/factory-runtime-matrix.json"
+    },
+    "live-replay/inputs-factory-urls.tsv": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/inputs-factory-urls.tsv"
+    },
+    "live-replay/pinned-base-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/pinned-base-devfile.yaml"
+    },
+    "live-replay/pinned-nodejs-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/pinned-nodejs-devfile.yaml"
+    },
+    "live-replay/pinned-python-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/pinned-python-devfile.yaml"
+    },
+    "live-replay/pinned-raw-editor.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/pinned-raw-editor.yaml"
+    },
+    "live-replay/public-source-commits.tsv": {
+      "kind": "live API or native runtime readback",
+      "source": "lab1-live/public-source-commits.tsv"
+    },
+    "live-replay/lab1-default/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/svc.json"
+    },
+    "live-replay/lab1-default/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/workspace.json"
+    },
+    "live-replay/lab1-default/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/deploy.json"
+    },
+    "live-replay/lab1-default/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/route.json"
+    },
+    "live-replay/lab1-default/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/pvc.json"
+    },
+    "live-replay/lab1-default/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/pod.json"
+    },
+    "live-replay/lab1-default/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/workspace-name.txt"
+    },
+    "live-replay/lab1-default/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-default/git-revision.txt"
+    },
+    "live-replay/lab1-nodejs/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/svc.json"
+    },
+    "live-replay/lab1-nodejs/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/workspace.json"
+    },
+    "live-replay/lab1-nodejs/result.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/result.txt"
+    },
+    "live-replay/lab1-nodejs/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/deploy.json"
+    },
+    "live-replay/lab1-nodejs/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/route.json"
+    },
+    "live-replay/lab1-nodejs/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/pvc.json"
+    },
+    "live-replay/lab1-nodejs/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/pod.json"
+    },
+    "live-replay/lab1-nodejs/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/workspace-name.txt"
+    },
+    "live-replay/lab1-nodejs/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/git-revision.txt"
+    },
+    "live-replay/lab1-nodejs/stack.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-nodejs/stack.txt"
+    },
+    "live-replay/lab1-opencode/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/svc.json"
+    },
+    "live-replay/lab1-opencode/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/workspace.json"
+    },
+    "live-replay/lab1-opencode/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/deploy.json"
+    },
+    "live-replay/lab1-opencode/opencode-version.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/opencode-version.txt"
+    },
+    "live-replay/lab1-opencode/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/route.json"
+    },
+    "live-replay/lab1-opencode/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/pvc.json"
+    },
+    "live-replay/lab1-opencode/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/pod.json"
+    },
+    "live-replay/lab1-opencode/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-opencode/workspace-name.txt"
+    },
+    "live-replay/lab1-python/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/svc.json"
+    },
+    "live-replay/lab1-python/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/workspace.json"
+    },
+    "live-replay/lab1-python/result.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/result.txt"
+    },
+    "live-replay/lab1-python/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/deploy.json"
+    },
+    "live-replay/lab1-python/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/route.json"
+    },
+    "live-replay/lab1-python/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/pvc.json"
+    },
+    "live-replay/lab1-python/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/pod.json"
+    },
+    "live-replay/lab1-python/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/workspace-name.txt"
+    },
+    "live-replay/lab1-python/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/git-revision.txt"
+    },
+    "live-replay/lab1-python/stack.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python/stack.txt"
+    },
+    "live-replay/lab1-python-new/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/svc.json"
+    },
+    "live-replay/lab1-python-new/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/workspace.json"
+    },
+    "live-replay/lab1-python-new/result.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/result.txt"
+    },
+    "live-replay/lab1-python-new/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/deploy.json"
+    },
+    "live-replay/lab1-python-new/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/route.json"
+    },
+    "live-replay/lab1-python-new/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/pvc.json"
+    },
+    "live-replay/lab1-python-new/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/pod.json"
+    },
+    "live-replay/lab1-python-new/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/workspace-name.txt"
+    },
+    "live-replay/lab1-python-new/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/git-revision.txt"
+    },
+    "live-replay/lab1-python-new/stack.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-new/stack.txt"
+    },
+    "live-replay/lab1-python-reuse/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/svc.json"
+    },
+    "live-replay/lab1-python-reuse/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/workspace.json"
+    },
+    "live-replay/lab1-python-reuse/result.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/result.txt"
+    },
+    "live-replay/lab1-python-reuse/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/deploy.json"
+    },
+    "live-replay/lab1-python-reuse/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/route.json"
+    },
+    "live-replay/lab1-python-reuse/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/pvc.json"
+    },
+    "live-replay/lab1-python-reuse/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/pod.json"
+    },
+    "live-replay/lab1-python-reuse/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/workspace-name.txt"
+    },
+    "live-replay/lab1-python-reuse/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/git-revision.txt"
+    },
+    "live-replay/lab1-python-reuse/stack.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-python-reuse/stack.txt"
+    },
+    "live-replay/lab1-raw-editor/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/svc.json"
+    },
+    "live-replay/lab1-raw-editor/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/workspace.json"
+    },
+    "live-replay/lab1-raw-editor/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/deploy.json"
+    },
+    "live-replay/lab1-raw-editor/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/route.json"
+    },
+    "live-replay/lab1-raw-editor/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/pvc.json"
+    },
+    "live-replay/lab1-raw-editor/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/pod.json"
+    },
+    "live-replay/lab1-raw-editor/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-raw-editor/workspace-name.txt"
+    },
+    "live-replay/lab1-remotes/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/svc.json"
+    },
+    "live-replay/lab1-remotes/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/workspace.json"
+    },
+    "live-replay/lab1-remotes/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/deploy.json"
+    },
+    "live-replay/lab1-remotes/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/route.json"
+    },
+    "live-replay/lab1-remotes/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/pvc.json"
+    },
+    "live-replay/lab1-remotes/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/pod.json"
+    },
+    "live-replay/lab1-remotes/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/workspace-name.txt"
+    },
+    "live-replay/lab1-remotes/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/git-revision.txt"
+    },
+    "live-replay/lab1-remotes/remotes.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-remotes/remotes.txt"
+    },
+    "live-replay/lab1-resources/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/svc.json"
+    },
+    "live-replay/lab1-resources/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/workspace.json"
+    },
+    "live-replay/lab1-resources/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/deploy.json"
+    },
+    "live-replay/lab1-resources/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/route.json"
+    },
+    "live-replay/lab1-resources/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/pvc.json"
+    },
+    "live-replay/lab1-resources/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/pod.json"
+    },
+    "live-replay/lab1-resources/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources/workspace-name.txt"
+    },
+    "live-replay/lab1-resources-base/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/svc.json"
+    },
+    "live-replay/lab1-resources-base/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/workspace.json"
+    },
+    "live-replay/lab1-resources-base/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/deploy.json"
+    },
+    "live-replay/lab1-resources-base/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/route.json"
+    },
+    "live-replay/lab1-resources-base/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/pvc.json"
+    },
+    "live-replay/lab1-resources-base/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/pod.json"
+    },
+    "live-replay/lab1-resources-base/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-resources-base/workspace-name.txt"
+    },
+    "live-replay/lab1-temporary/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/svc.json"
+    },
+    "live-replay/lab1-temporary/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/workspace.json"
+    },
+    "live-replay/lab1-temporary/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/deploy.json"
+    },
+    "live-replay/lab1-temporary/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/route.json"
+    },
+    "live-replay/lab1-temporary/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/pvc.json"
+    },
+    "live-replay/lab1-temporary/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/pod.json"
+    },
+    "live-replay/lab1-temporary/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/workspace-name.txt"
+    },
+    "live-replay/lab1-temporary/git-revision.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab1-temporary/git-revision.txt"
+    },
+    "live-replay/README.md": {
+      "kind": "supplement index",
+      "source": "live capture and current recording chapter index"
     }
   },
-  "excluded_by_credential_scan": []
+  "excluded_by_credential_scan": [],
+  "liveReplay": {
+    "capturedScenarios": [
+      "lab1-default",
+      "lab1-nodejs",
+      "lab1-opencode",
+      "lab1-python",
+      "lab1-python-new",
+      "lab1-python-reuse",
+      "lab1-raw-editor",
+      "lab1-remotes",
+      "lab1-resources",
+      "lab1-resources-base",
+      "lab1-temporary"
+    ],
+    "videoChapters": "00:07 存储；00:28 Devfile 路径；01:10 复用；01:20 资源；01:30 remotes；01:43 Raw 编辑器；01:47 OpenCode。",
+    "format": "Current source and API readbacks from verified running cases"
+  }
 }

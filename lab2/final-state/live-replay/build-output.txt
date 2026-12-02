@@ -1,0 +1,63 @@
+/scripts/buildah-bud.sh
+/scripts/buildah-common.sh
+Running Script /scripts/buildah-bud.sh
+---> Phase: Inspecting source workspace '/workspace/source' (PWD='/workspace/source')...
+---> Phase: Asserting the dockerfile/containerfile '/workspace/source/./Containerfile' exists...
+---> Phase: Inspecting context '.'...
+---> Phase: Building build args...
+---> Phase: Building 'image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson' based on '/workspace/source/./Containerfile'...
+---> Phase: Extra 'buildah bud' arguments informed: '--build-arg BASE_IMAGE=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a'...
+STEP 1/11: FROM registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+Trying to pull registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a...
+Getting image source signatures
+Checking if image destination supports signatures
+Copying blob sha256:42dd82cfea990337e85629f4800f64d42e5fca052db254cd3386d99051476958
+Copying blob sha256:53e8525497c13f1dc23360905efbaf82b5ce689af26574a9d0778d2ac681cced
+Copying config sha256:d4ec795ffe867af2b12617f17bff7fb7e3efa60ae4c70148562ae0bb7465b511
+Writing manifest to image destination
+Storing signatures
+STEP 2/11: USER 0
+STEP 3/11: RUN mkdir -p /opt/workshop/bin
+STEP 4/11: COPY --from=docker.io/mikefarah/yq:4.54.3 /usr/bin/yq /opt/workshop/bin/yq
+Trying to pull docker.io/mikefarah/yq:4.54.3...
+Getting image source signatures
+Copying blob sha256:518936fae57ed1c6bf5330c6dadd81893d8083464b1880c8c833ad885d27beab
+Copying blob sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788
+Copying blob sha256:71e15347268cd1f187bfa3ee4c71b6683511f95e4a1ac1cec49096da72f02cc8
+Copying blob sha256:014ed6f36aa5db69292bbfe1fb3ea9c17c66859bcba27b369b75fbed621ea085
+Copying blob sha256:7dee2ab0bb5d4b7fa6f9d9c8079be4f629788c9405ccc5c919a111a8aaac69c3
+Copying config sha256:07511b0a3c9142cc6be00163e882ff3726051163be01059a3f2b5030b96848ac
+Writing manifest to image destination
+STEP 5/11: COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /opt/workshop/bin/
+Trying to pull ghcr.io/astral-sh/uv:0.13.10...
+Getting image source signatures
+Copying blob sha256:f7381e89659e889c8a96ff3d4b2a2cb9f7bf087d7e4720e6914f614f296dc54a
+Copying blob sha256:d3cf3ce9490778fee2974a388fda4a300d3efadc1a0d70a21c4108b99ddc53bd
+Copying config sha256:dac3b321b249d289ee8d1e7fc6eb0cb6dff3c9368d5d3edf99a40ce38064b59f
+Writing manifest to image destination
+STEP 6/11: COPY scripts/preflight-init.sh scripts/poststart-check.sh /opt/workshop/bin/
+STEP 7/11: RUN chmod 0755 /opt/workshop/bin/preflight-init.sh /opt/workshop/bin/poststart-check.sh
+STEP 8/11: RUN cat <<'EOF' > /opt/workshop/bin/ws-doctor (#!/usr/bin/env bash...)
+STEP 9/11: RUN chmod +x /opt/workshop/bin/ws-doctor && ln -sf /opt/workshop/bin/ws-doctor /usr/local/bin/ws-doctor
+STEP 10/11: USER 1001
+STEP 11/11: ENV PATH="/opt/workshop/bin:${PATH}"
+COMMIT image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+Getting image source signatures
+Copying blob sha256:72ad11390884d98ea058a6d1667768566cecd33e1a5533e2188b32f2fec9b38e
+Copying blob sha256:0643717884f4350dede31f3f9057fb95e2b35b94d85846c37ad491b8c1ca615b
+Copying blob sha256:d3a4d7d4b2671b8ca7cf53755938d23f6d56fb1bbd00d85d17a10521e96d139b
+Copying config sha256:6419833a85f95b6dd6292b9d0f2cde30e1220f32622743b7533b5d56ca1c039b
+Writing manifest to image destination
+--> 6419833a85f9
+Successfully tagged image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson
+6419833a85f95b6dd6292b9d0f2cde30e1220f32622743b7533b5d56ca1c039b
+---> Phase: Pushing 'image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson' to the container registry...
+Getting image source signatures
+Copying blob sha256:d3a4d7d4b2671b8ca7cf53755938d23f6d56fb1bbd00d85d17a10521e96d139b
+Copying blob sha256:72ad11390884d98ea058a6d1667768566cecd33e1a5533e2188b32f2fec9b38e
+Copying blob sha256:0643717884f4350dede31f3f9057fb95e2b35b94d85846c37ad491b8c1ca615b
+Copying config sha256:6419833a85f95b6dd6292b9d0f2cde30e1220f32622743b7533b5d56ca1c039b
+Writing manifest to image destination
+---> Phase: Inspecting digest report ('/tmp/buildah-digest.txt')...
+---> Phase: Successfuly built container image 'image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lesson' ('sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d')...
+image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi:lessonsha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d

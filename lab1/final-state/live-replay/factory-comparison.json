@@ -1,0 +1,30 @@
+{
+  "python": {
+    "uid": "0daacda6-2829-4e41-a005-4fdbf79103a6",
+    "name": "workshop-python",
+    "sourceRevision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94",
+    "runStack": "python",
+    "stdout": "Workshop Python: 42"
+  },
+  "python-reuse": {
+    "uid": "0daacda6-2829-4e41-a005-4fdbf79103a6",
+    "name": "workshop-python",
+    "sourceRevision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94",
+    "runStack": "python",
+    "stdout": "Workshop Python: 42"
+  },
+  "python-new": {
+    "uid": "b67b0771-8711-48a7-9387-062949bee8ae",
+    "name": "workshop-python-c6ot",
+    "sourceRevision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94",
+    "runStack": "python",
+    "stdout": "Workshop Python: 42"
+  },
+  "nodejs": {
+    "uid": "004ec12c-5111-4ead-b21e-792215319de9",
+    "name": "workshop-nodejs",
+    "sourceRevision": "b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94",
+    "runStack": "nodejs",
+    "stdout": "Workshop Node.js: 42"
+  }
+}

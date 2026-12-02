@@ -1,0 +1,19 @@
+apiVersion: v1
+data:
+  CORP_ARTIFACT_MIRROR: https://mirror.internal.example.com
+  PIP_INDEX_URL: https://pypi.org/simple
+  WORKSHOP_MODE: replay-updated
+kind: ConfigMap
+metadata:
+  annotations:
+    controller.devfile.io/mount-as: env
+    controller.devfile.io/mount-on-start: 'true'
+    controller.devfile.io/mount-to-devworkspace-include: workshop-*
+  creationTimestamp: '2026-12-02T07:20:32Z'
+  labels:
+    controller.devfile.io/mount-to-devworkspace: 'true'
+    controller.devfile.io/watch-configmap: 'true'
+  name: workshop-team-env
+  namespace: workshop-archive-policy
+  resourceVersion: '356542'
+  uid: a31fb8a2-1769-4c64-acf3-589cb44db353

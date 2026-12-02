@@ -1,0 +1,37 @@
+{
+  "scope": "before any replays",
+  "checks": [
+    {
+      "name": "lab3-jupyter-editor",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-devspaces",
+        "get",
+        "configmap",
+        "workshop-jupyterlab-editor",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": true
+    },
+    {
+      "name": "lab3-ops-editor",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-devspaces",
+        "get",
+        "configmap",
+        "ds331-workshop-ops-cockpit-editor",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": true
+    }
+  ]
+}

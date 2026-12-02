@@ -1,0 +1,133 @@
+items:
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      che.routing.controller.devfile.io/component-name: tools
+      che.routing.controller.devfile.io/endpoint-name: code-redirect-1
+    creationTimestamp: '2026-12-02T07:29:45Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspaceb1c864cffabb41be
+    name: workspaceb1c864cffabb41be-tools-13131-code-redirect-1
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspaceb1c864cffabb41be
+      uid: 7f68462e-08b7-4d0f-8b60-4d508bd4bee7
+    resourceVersion: '362688'
+    uid: cfe8c6e7-0292-44d9-aa43-d8c23be5374e
+  spec:
+    host: workshop-archive-b-workshop-tools-code-redirect-1.apps.example.invalid
+    port:
+      targetPort: 13131
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: edge
+    to:
+      kind: Service
+      name: workspaceb1c864cffabb41be-service
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: '2026-12-02T07:29:45Z'
+        status: 'True'
+        type: Admitted
+      host: workshop-archive-b-workshop-tools-code-redirect-1.apps.example.invalid
+      routerCanonicalHostname: router-default.apps.example.invalid
+      routerName: default
+      wildcardPolicy: None
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      che.routing.controller.devfile.io/component-name: tools
+      che.routing.controller.devfile.io/endpoint-name: code-redirect-2
+    creationTimestamp: '2026-12-02T07:29:45Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspaceb1c864cffabb41be
+    name: workspaceb1c864cffabb41be-tools-13132-code-redirect-2
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspaceb1c864cffabb41be
+      uid: 7f68462e-08b7-4d0f-8b60-4d508bd4bee7
+    resourceVersion: '362690'
+    uid: a48ea5d3-2739-40a2-96d6-94ee88f3e57f
+  spec:
+    host: workshop-archive-b-workshop-tools-code-redirect-2.apps.example.invalid
+    port:
+      targetPort: 13132
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: edge
+    to:
+      kind: Service
+      name: workspaceb1c864cffabb41be-service
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: '2026-12-02T07:29:45Z'
+        status: 'True'
+        type: Admitted
+      host: workshop-archive-b-workshop-tools-code-redirect-2.apps.example.invalid
+      routerCanonicalHostname: router-default.apps.example.invalid
+      routerName: default
+      wildcardPolicy: None
+- apiVersion: route.openshift.io/v1
+  kind: Route
+  metadata:
+    annotations:
+      che.routing.controller.devfile.io/component-name: tools
+      che.routing.controller.devfile.io/endpoint-name: code-redirect-3
+    creationTimestamp: '2026-12-02T07:29:45Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspaceb1c864cffabb41be
+    name: workspaceb1c864cffabb41be-tools-13133-code-redirect-3
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspaceb1c864cffabb41be
+      uid: 7f68462e-08b7-4d0f-8b60-4d508bd4bee7
+    resourceVersion: '362693'
+    uid: 5c70c936-637b-43f8-ae25-cd9dd1157b8a
+  spec:
+    host: workshop-archive-b-workshop-tools-code-redirect-3.apps.example.invalid
+    port:
+      targetPort: 13133
+    tls:
+      insecureEdgeTerminationPolicy: Redirect
+      termination: edge
+    to:
+      kind: Service
+      name: workspaceb1c864cffabb41be-service
+      weight: 100
+    wildcardPolicy: None
+  status:
+    ingress:
+    - conditions:
+      - lastTransitionTime: '2026-12-02T07:29:45Z'
+        status: 'True'
+        type: Admitted
+      host: workshop-archive-b-workshop-tools-code-redirect-3.apps.example.invalid
+      routerCanonicalHostname: router-default.apps.example.invalid
+      routerName: default
+      wildcardPolicy: None

@@ -1,5 +1,15 @@
 # Lab 0 · 最终配置
 
+## 本轮补采
+
+00:07–00:41 CheCluster 默认值；00:48–01:05 Automount；01:05–01:22 清理设置。
+
+[配置与实机回读清单](live-replay/README.md)
+
+关键配置和原生输出按场景列在补采清单中。以下是早先保存的配置及证据。
+
+<!-- replay-index-end -->
+
 依据 Demo 01 的 Workshop 实测留档整理。各文件的来源和类别见 [来源索引](SOURCE-INDEX.json)。
 
 CheCluster 和 DWO 历史记录主要是实际字段投影、配置写入结果与工作区验证。未保存这轮的完整对象快照。 两个自动挂载对照的 DevWorkspace 有保留的 API 快照。

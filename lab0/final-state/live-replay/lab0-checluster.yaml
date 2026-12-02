@@ -1,0 +1,80 @@
+apiVersion: org.eclipse.che/v2
+kind: CheCluster
+metadata:
+  annotations:
+    che.eclipse.org/checluster-defaults-cleanup: '{"containers.resources":"true","spec.components.dashboard.headerMessage":"true","spec.components.pluginRegistry.openVSXURL":"true","spec.devEnvironments.containerRunConfiguration.containerSecurityContext.capabilities.add":"true","spec.devEnvironments.defaultComponents":"true","spec.devEnvironments.defaultEditor":"true","spec.devEnvironments.disableContainerBuildCapabilities":"true"}'
+  creationTimestamp: '2026-11-25T16:32:32Z'
+  finalizers:
+  - cheGateway.clusterpermissions.finalizers.che.eclipse.org
+  - oauthclients.finalizers.che.eclipse.org
+  - dashboard.clusterpermissions.finalizers.che.eclipse.org
+  - container-build.finalizers.che.eclipse.org
+  - consolelink.finalizers.che.eclipse.org
+  generation: 24
+  labels:
+    app.kubernetes.io/part-of: ds331-workshop
+  name: devspaces
+  namespace: openshift-devspaces
+  resourceVersion: '341270'
+  uid: 0a81a386-1090-4b32-b592-90db723b3c8c
+spec:
+  components:
+    cheServer:
+      debug: false
+      logLevel: INFO
+    dashboard:
+      logLevel: ERROR
+    devWorkspace: {}
+    devfileRegistry: {}
+    imagePuller:
+      enable: false
+      spec: {}
+    metrics:
+      enable: true
+    openVSXRegistry:
+      enable: false
+      extensionAutoUpdate:
+        enable: false
+        schedule: 0 0 * * 0
+    pluginRegistry: {}
+  containerRegistry: {}
+  devEnvironments:
+    containerBuildConfiguration:
+      openShiftSecurityContextConstraint: container-build
+    containerResourceCaps:
+      limits:
+        cpu: '4'
+        memory: 8Gi
+      requests:
+        cpu: '2'
+        memory: 4Gi
+    defaultNamespace:
+      autoProvision: true
+      template: <username>-devspaces
+    disableContainerBuildCapabilities: false
+    disableContainerRunCapabilities: true
+    ignoredUnrecoverableEvents:
+    - FailedScheduling
+    maxNumberOfWorkspacesPerUser: -1
+    persistUserHome:
+      enabled: true
+    secondsOfInactivityBeforeIdling: 1800
+    secondsOfRunBeforeIdling: -1
+    security: {}
+    startTimeoutSeconds: 300
+    storage:
+      pvcStrategy: per-user
+  gitServices: {}
+  networking:
+    auth:
+      gateway:
+        configLabels:
+          app: che
+          component: che-gateway-config
+status:
+  chePhase: Active
+  cheURL: https://devspaces.apps.example.invalid
+  cheVersion: 3.31.5
+  devfileRegistryURL: ''
+  pluginRegistryURL: https://devspaces.apps.example.invalid/plugin-registry/v3
+  workspaceBaseDomain: cluster.example.invalid

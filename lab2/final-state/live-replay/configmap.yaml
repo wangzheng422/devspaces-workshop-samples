@@ -1,0 +1,75 @@
+apiVersion: v1
+data:
+  Containerfile: |
+    ARG BASE_IMAGE
+    FROM ${BASE_IMAGE}
+
+    USER 0
+
+    RUN mkdir -p /opt/workshop/bin
+    COPY --from=docker.io/mikefarah/yq:4.54.3 /usr/bin/yq /opt/workshop/bin/yq
+    COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /uvx /opt/workshop/bin/
+
+    COPY scripts/preflight-init.sh scripts/poststart-check.sh /opt/workshop/bin/
+    RUN chmod 0755 /opt/workshop/bin/preflight-init.sh /opt/workshop/bin/poststart-check.sh
+
+    # Example custom helper CLI pre-baked for developers
+    RUN cat <<'EOF' > /opt/workshop/bin/ws-doctor
+    #!/usr/bin/env bash
+    set -euo pipefail
+    echo "=== Workshop Environment Doctor ==="
+    echo "User: $(id)"
+    echo "PWD: $(pwd)"
+    echo "Projects Root: ${PROJECTS_ROOT:-/projects}"
+    echo "oc whoami: $(oc whoami 2>/dev/null || echo 'not logged in')"
+    echo "podman: $(podman --version 2>/dev/null || echo 'missing')"
+    echo "uv: $(uv --version 2>/dev/null || echo 'missing')"
+    echo "yq: $(yq --version 2>/dev/null || echo 'missing')"
+    EOF
+    RUN chmod +x /opt/workshop/bin/ws-doctor && ln -sf /opt/workshop/bin/ws-doctor /usr/local/bin/ws-doctor
+
+    USER 1001
+    ENV PATH="/opt/workshop/bin:${PATH}"
+  poststart-check.sh: |
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    echo "=== Dev Spaces 3.31 postStart Audit ($(date -Iseconds)) ==="
+    echo "Working Dir: $(pwd)"
+    echo "TARGET_DIR: ${WORKSPACE_TARGET_DIR:-/projects}"
+    echo "OAuth User (oc whoami): $(oc whoami 2>/dev/null || echo 'unavailable')"
+    echo "Git remote names:"
+    git -C /projects/app-backend remote 2>/dev/null || echo "no git remote"
+
+    # Check PostgreSQL sidecar readiness on 127.0.0.1:5432
+    if command -v pg_isready >/dev/null 2>&1; then
+      pg_isready -h "${DB_HOST:-127.0.0.1}" -p "${DB_PORT:-5432}" || echo "PostgreSQL still warming up"
+    else
+      (echo >/dev/tcp/"${DB_HOST:-127.0.0.1}"/"${DB_PORT:-5432}") 2>/dev/null && echo "TCP 5432 reachable" || echo "TCP 5432 not ready yet"
+    fi
+
+    # Check fuse-overlayfs availability
+    if [ -e /dev/fuse ]; then
+      echo "/dev/fuse present: rootless podman fuse-overlayfs ready"
+    else
+      echo "WARNING: /dev/fuse missing; check disableContainerBuildCapabilities"
+    fi
+  preflight-init.sh: |
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    echo "[preStart] Checking source volume before the workspace containers start..."
+
+    if [ ! -w /projects ]; then
+      echo "[preStart] ERROR: /projects is not writable. Check PVC mount / RWX permissions." >&2
+      exit 1
+    fi
+
+    echo "[preStart] /projects writable check passed."
+kind: ConfigMap
+metadata:
+  creationTimestamp: '2026-12-02T07:15:37Z'
+  name: lab2-udi-source
+  namespace: ds331-udi-pipeline
+  resourceVersion: '352350'
+  uid: ff3be592-0e76-4e70-8061-f5ee7561038e

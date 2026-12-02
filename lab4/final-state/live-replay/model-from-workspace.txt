@@ -1,0 +1,5 @@
+Without credential: HTTP 401
+Workspace to ClusterIP: HTTP 200
+Model: workshop-qwen
+Output: 4
+Completion tokens: 2

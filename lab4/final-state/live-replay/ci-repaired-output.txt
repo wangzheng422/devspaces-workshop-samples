@@ -1,0 +1,20 @@
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /tmp/workshop/.git/
+From https://github.com/wangzheng422/devspaces-workshop-samples
+ * branch            7cfb0dee0601dca914844de0d00195275f419a3a -> FETCH_HEAD
+HEAD is now at 7cfb0de Fix CI and pin the failing checkout in its Raw Devfile
+CI verified SHA: 7cfb0dee0601dca914844de0d00195275f419a3a
+Open the failing revision: https://devspaces.apps.example.invalid/#https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml?storageType=ephemeral&new
+Workshop check passed: 4

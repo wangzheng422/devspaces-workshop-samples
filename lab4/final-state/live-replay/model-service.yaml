@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: '2026-12-02T07:17:55Z'
+  labels:
+    app: workshop-model
+  name: workshop-model
+  namespace: ds331-v3-runtime
+  resourceVersion: '354254'
+  uid: 6da901d3-172d-4d81-a6ea-95a077cc70ee
+spec:
+  clusterIP: 192.0.2.10
+  clusterIPs:
+  - 192.0.2.10
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http
+    port: 8080
+    protocol: TCP
+    targetPort: http
+  selector:
+    app: workshop-model
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

@@ -1,0 +1,21 @@
+{
+  "scope": "before any replays",
+  "checks": [
+    {
+      "name": "lab1-opencode-registry",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-devspaces",
+        "get",
+        "configmap",
+        "workshop-ai-tool-registry",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    }
+  ]
+}

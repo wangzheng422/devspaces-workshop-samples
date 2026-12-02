@@ -1,0 +1,3 @@
+readme	https://devspaces.apps.example.invalid/#https://github.com/wangzheng422/devspaces-workshop-samples/tree/7cfb0dee0601dca914844de0d00195275f419a3a?devfilePath=devfile.yaml&storageType=ephemeral&new
+pr-review	https://devspaces.apps.example.invalid/#https://github.com/wangzheng422/devspaces-workshop-samples/tree/246f7690f99b3d83e9c0e5a86a4458ce4e5830ab?storageType=ephemeral&new
+ci	https://devspaces.apps.example.invalid/#https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml?storageType=ephemeral&new

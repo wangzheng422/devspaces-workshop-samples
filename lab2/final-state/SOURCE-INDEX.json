@@ -298,7 +298,175 @@
     "observed/replay-2026-12-01/commands/custom-ide-workspace.command.txt": {
       "kind": "command for the adjacent readback",
       "source": "Demo 01/replay-2026-12-01/commands/custom-ide-workspace.command.txt"
+    },
+    "live-replay/actual-Containerfile": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/actual-Containerfile"
+    },
+    "live-replay/actual-poststart-check.sh": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/actual-poststart-check.sh"
+    },
+    "live-replay/actual-preflight-init.sh": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/actual-preflight-init.sh"
+    },
+    "live-replay/before-query-index.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/before-query-index.json"
+    },
+    "live-replay/build-output.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/build-output.txt"
+    },
+    "live-replay/build-pod.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/build-pod.yaml"
+    },
+    "live-replay/build-taskrun.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/build-taskrun.yaml"
+    },
+    "live-replay/buildah.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/buildah.yaml"
+    },
+    "live-replay/configmap.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/configmap.yaml"
+    },
+    "live-replay/image-sha256.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/image-sha256.txt"
+    },
+    "live-replay/imagestream.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/imagestream.yaml"
+    },
+    "live-replay/imagestreamtag.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/imagestreamtag.yaml"
+    },
+    "live-replay/new-tools-runtime.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/new-tools-runtime.txt"
+    },
+    "live-replay/pipeline.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/pipeline.yaml"
+    },
+    "live-replay/pipelinerun.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/pipelinerun.yaml"
+    },
+    "live-replay/served-devfile-tools.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/served-devfile-tools.yaml"
+    },
+    "live-replay/served-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/served-devfile.yaml"
+    },
+    "live-replay/source-configmap.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/source-configmap.yaml"
+    },
+    "live-replay/source-deployment.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/source-deployment.yaml"
+    },
+    "live-replay/source-pods.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/source-pods.yaml"
+    },
+    "live-replay/source-service.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab2-live/source-service.yaml"
+    },
+    "live-replay/generated/source-service.yaml": {
+      "kind": "locally rendered input actually uploaded",
+      "source": "lab2-live/rendered/source-service.yaml"
+    },
+    "live-replay/generated/devfile.yaml": {
+      "kind": "locally rendered input actually uploaded",
+      "source": "lab2-live/rendered/devfile.yaml"
+    },
+    "live-replay/generated/factory-urls.tsv": {
+      "kind": "locally rendered input actually uploaded",
+      "source": "lab2-live/rendered/factory-urls.tsv"
+    },
+    "live-replay/generated/devfile-tools.yaml": {
+      "kind": "locally rendered input actually uploaded",
+      "source": "lab2-live/rendered/devfile-tools.yaml"
+    },
+    "live-replay/lab2-custom-ide/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/svc.json"
+    },
+    "live-replay/lab2-custom-ide/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/workspace.json"
+    },
+    "live-replay/lab2-custom-ide/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/deploy.json"
+    },
+    "live-replay/lab2-custom-ide/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/route.json"
+    },
+    "live-replay/lab2-custom-ide/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/pvc.json"
+    },
+    "live-replay/lab2-custom-ide/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/pod.json"
+    },
+    "live-replay/lab2-custom-ide/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-ide/workspace-name.txt"
+    },
+    "live-replay/lab2-custom-tools/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/svc.json"
+    },
+    "live-replay/lab2-custom-tools/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/workspace.json"
+    },
+    "live-replay/lab2-custom-tools/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/deploy.json"
+    },
+    "live-replay/lab2-custom-tools/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/route.json"
+    },
+    "live-replay/lab2-custom-tools/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/pvc.json"
+    },
+    "live-replay/lab2-custom-tools/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/pod.json"
+    },
+    "live-replay/lab2-custom-tools/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab2-custom-tools/workspace-name.txt"
+    },
+    "live-replay/README.md": {
+      "kind": "supplement index",
+      "source": "live capture and current recording chapter index"
     }
   },
-  "excluded_by_credential_scan": []
+  "excluded_by_credential_scan": [],
+  "liveReplay": {
+    "capturedScenarios": [
+      "lab2-custom-ide",
+      "lab2-custom-tools"
+    ],
+    "videoChapters": "00:52 Pipeline；01:10 PipelineRun；01:51 构建结果；01:57 Devfile；02:45 yq 和 uv；03:16 扩展。",
+    "format": "Current source and API readbacks from verified running cases"
+  }
 }

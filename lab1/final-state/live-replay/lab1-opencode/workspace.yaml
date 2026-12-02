@@ -1,0 +1,151 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-sample
+        displayName: Workshop Sample
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: quay.io/devfile/universal-developer-image:ubi9-latest
+            mountSources: true
+            memoryLimit: 3Gi
+    che.eclipse.org/devfile-source: |
+      url:
+        location: >-
+          https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+      factory:
+        params: >-
+          ai-provider=opencodeai/opencode&cpuLimit=2000m&image=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a&memoryLimit=4Gi&storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:36:49.946Z'
+    controller.devfile.io/started-at: '1796197047757'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:36:48Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: 7f7d5dd9-097c-49df-b015-63763607bb87
+    kubernetes.io/metadata.name: workshop-sample-fv6p
+  name: workshop-sample-fv6p
+  namespace: workshop-archive-devspaces
+  resourceVersion: '368354'
+  uid: b11c1c22-30e2-4b3e-8b92-7f62ce6bc932
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-sample-fv6p
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    commands:
+    - apply:
+        component: opencode-injector
+      id: install-opencode
+    - exec:
+        commandLine: for rc in "$HOME/.bashrc" "$HOME/.profile"; do grep -q injected-tools "$rc" 2>/dev/null ||
+          echo 'export PATH="/injected-tools/bin:$PATH"' >> "$rc" 2>/dev/null; done; true
+        component: tools
+        label: Set up OpenCode
+        workingDir: ${CHE_PROJECTS_ROOT}
+      id: symlink-opencode
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        cpuLimit: 2000m
+        env:
+        - name: PATH
+          value: /injected-tools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+        - name: HOST_USERS
+          value: 'true'
+        image: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+        memoryLimit: 4Gi
+        mountSources: true
+        sourceMapping: /projects
+        volumeMounts:
+        - name: injected-tools
+          path: /injected-tools
+      name: tools
+    - attributes:
+        che.eclipse.org/admin-manageable: true
+      name: injected-tools
+      volume:
+        size: 512Mi
+    - attributes:
+        che.eclipse.org/admin-manageable: true
+      container:
+        args:
+        - -c
+        - rm -f /injected-tools/bin/opencode /injected-tools/bin/opencode-bin 2>/dev/null; mkdir -p /injected-tools/bin
+          && cp /usr/local/bin/opencode /injected-tools/bin/opencode && { test -f /usr/local/bin/opencode-bin &&
+          cp /usr/local/bin/opencode-bin /injected-tools/bin/opencode-bin || true; }
+        command:
+        - /bin/sh
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: quay.io/che-incubator/dashboard-ai/opencode:next
+        memoryLimit: 1024Mi
+        mountSources: false
+        sourceMapping: /projects
+        volumeMounts:
+        - name: injected-tools
+          path: /injected-tools
+      name: opencode-injector
+    events:
+      postStart:
+      - symlink-opencode
+      preStart:
+      - install-opencode
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:36:50Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:37:24Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:37:27Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspaceb11c1c2230e24b3e
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-fv6p/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-fv6p/3100/
+  phase: Running

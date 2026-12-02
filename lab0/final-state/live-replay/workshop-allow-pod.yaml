@@ -1,0 +1,282 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      k8s.ovn.org/pod-networks: '{"default":{"ip_addresses":["192.0.2.10/23"],"mac_address":"0a:58:0a:85:00:3d","gateway_ips":["192.0.2.10"],"routes":[{"dest":"192.0.2.10/14","nextHop":"192.0.2.10"},{"dest":"192.0.2.10/16","nextHop":"192.0.2.10"},{"dest":"169.254.0.5/32","nextHop":"192.0.2.10"},{"dest":"100.64.0.0/16","nextHop":"192.0.2.10"}],"ip_address":"192.0.2.10/23","gateway_ip":"192.0.2.10","role":"primary"}}'
+      k8s.v1.cni.cncf.io/network-status: |-
+        [{
+            "name": "ovn-kubernetes",
+            "interface": "eth0",
+            "ips": [
+                "192.0.2.10"
+            ],
+            "mac": "0a:58:0a:85:00:3d",
+            "default": true,
+            "dns": {}
+        }]
+      openshift.io/scc: restricted-v2
+      seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      security.openshift.io/validated-scc-subject-type: user
+    creationTimestamp: '2026-12-02T07:20:33Z'
+    generateName: workspace20509c54a6864c4d-6d6867f748-
+    generation: 1
+    labels:
+      controller.devfile.io/creator: ''
+      controller.devfile.io/devworkspace_id: workspace20509c54a6864c4d
+      controller.devfile.io/devworkspace_name: workshop-allow
+      pod-template-hash: 6d6867f748
+    name: workspace20509c54a6864c4d-6d6867f748-lvd5r
+    namespace: workshop-archive-policy
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: workspace20509c54a6864c4d-6d6867f748
+      uid: a8f2d8f8-0768-48ba-802e-f9183710bf17
+    resourceVersion: '356350'
+    uid: 7405cb0d-6edb-4287-a077-cdff423c4b50
+  spec:
+    containers:
+    - args:
+      - sleep 3600
+      command:
+      - /bin/sh
+      - -c
+      env:
+      - name: PROJECTS_ROOT
+        value: /projects
+      - name: PROJECT_SOURCE
+        value: /projects
+      - name: DEVWORKSPACE_COMPONENT_NAME
+        value: tools
+      - name: DEVWORKSPACE_NAMESPACE
+        value: workshop-archive-policy
+      - name: DEVWORKSPACE_NAME
+        value: workshop-allow
+      - name: DEVWORKSPACE_ID
+        value: workspace20509c54a6864c4d
+      - name: DEVWORKSPACE_CREATOR
+      - name: DEVWORKSPACE_IDLE_TIMEOUT
+        value: 15m
+      - name: SSH_ASKPASS
+        value: /.ssh-askpass/ssh-askpass.sh
+      - name: DISPLAY
+        value: :0
+      - name: DEVWORKSPACE_METADATA
+        value: /devworkspace-metadata
+      - name: DEVWORKSPACE_FLATTENED_DEVFILE
+        value: /devworkspace-metadata/flattened.devworkspace.yaml
+      - name: DEVWORKSPACE_ORIGINAL_DEVFILE
+        value: /devworkspace-metadata/original.devworkspace.yaml
+      envFrom:
+      - configMapRef:
+          name: workshop-team-env
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+      imagePullPolicy: Always
+      name: tools
+      resources:
+        limits:
+          cpu: 200m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+          - ALL
+        readOnlyRootFilesystem: false
+        runAsNonRoot: true
+        runAsUser: 1000810000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /projects
+        name: projects
+      - mountPath: /opt/workshop-config/containers/storage.conf
+        name: podman-fuse-storage-conf
+        readOnly: true
+        subPath: storage.conf
+      - mountPath: /home/user/.gitconfig
+        name: workshop-gitconfig
+        readOnly: true
+        subPath: .gitconfig
+      - mountPath: /.ssh-askpass/ssh-askpass.sh
+        name: ssh-askpass
+        readOnly: true
+        subPath: ssh-askpass.sh
+      - mountPath: /devworkspace-metadata
+        name: workspace-metadata
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-w868z
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    imagePullSecrets:
+    - name: workspace20509c54a6864c4d-sa-dockercfg-xdm8z
+    nodeName: master-02-demo
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext:
+      fsGroup: 1000810000
+      seLinuxOptions:
+        level: s0:c28,c27
+      seccompProfile:
+        type: RuntimeDefault
+    serviceAccount: workspace20509c54a6864c4d-sa
+    serviceAccountName: workspace20509c54a6864c4d-sa
+    terminationGracePeriodSeconds: 10
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 493
+        name: devworkspace-ssh-askpass
+      name: ssh-askpass
+    - configMap:
+        defaultMode: 416
+        name: podman-fuse-storage-conf
+      name: podman-fuse-storage-conf
+    - configMap:
+        defaultMode: 416
+        name: workshop-gitconfig
+      name: workshop-gitconfig
+    - emptyDir: {}
+      name: projects
+    - configMap:
+        defaultMode: 420
+        name: workspace20509c54a6864c4d-metadata
+        optional: true
+      name: workspace-metadata
+    - name: kube-api-access-w868z
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+        - configMap:
+            items:
+            - key: service-ca.crt
+              path: service-ca.crt
+            name: openshift-service-ca.crt
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:38Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:33Z'
+      observedGeneration: 1
+      status: 'True'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:38Z'
+      observedGeneration: 1
+      status: 'True'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:38Z'
+      observedGeneration: 1
+      status: 'True'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-02T07:20:33Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodScheduled
+    containerStatuses:
+    - allocatedResources:
+        cpu: 10m
+        memory: 32Mi
+      containerID: cri-o://9162cd1bec3e2a9f7cf704570f8149d29dbfd8f395253e94fdf3d57c3d12763b
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+      imageID: registry.access.redhat.com/ubi9/ubi-minimal@sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411
+      lastState: {}
+      name: tools
+      ready: true
+      resources:
+        limits:
+          cpu: 200m
+          memory: 128Mi
+        requests:
+          cpu: 10m
+          memory: 32Mi
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: '2026-12-02T07:20:37Z'
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+          - 0
+          - 1000810000
+          uid: 1000810000
+      volumeMounts:
+      - mountPath: /projects
+        name: projects
+      - mountPath: /opt/workshop-config/containers/storage.conf
+        name: podman-fuse-storage-conf
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /home/user/.gitconfig
+        name: workshop-gitconfig
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /.ssh-askpass/ssh-askpass.sh
+        name: ssh-askpass
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /devworkspace-metadata
+        name: workspace-metadata
+        readOnly: true
+        recursiveReadOnly: Disabled
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-w868z
+        readOnly: true
+        recursiveReadOnly: Disabled
+    hostIP: 192.0.2.10
+    hostIPs:
+    - ip: 192.0.2.10
+    observedGeneration: 1
+    phase: Running
+    podIP: 192.0.2.10
+    podIPs:
+    - ip: 192.0.2.10
+    qosClass: Burstable
+    startTime: '2026-12-02T07:20:33Z'
+kind: List
+metadata:
+  resourceVersion: ''

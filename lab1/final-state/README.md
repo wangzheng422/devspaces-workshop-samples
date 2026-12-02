@@ -1,5 +1,19 @@
 # Lab 1 · 最终配置
 
+## 本轮补采
+
+00:07 存储；00:28 Devfile 路径；01:10 复用；01:20 资源；01:30 remotes；01:43 Raw 编辑器；01:47 OpenCode。
+
+[配置与实机回读清单](live-replay/README.md)
+
+现行入口使用公开 Git 和 Raw Devfile。成片先展示存储；本手册把 Python、Node.js 和复用对照放到前面。
+
+打开 [生成的 Factory URL](live-replay/factory-urls.tsv)。核对工作区 YAML 中的 UID 与 Git HEAD。
+
+关键配置和原生输出按场景列在补采清单中。以下是早先保存的配置及证据。
+
+<!-- replay-index-end -->
+
 依据 Demo 01 的 Workshop 实测留档整理。各文件的来源和类别见 [来源索引](SOURCE-INDEX.json)。
 
 另收录各场景已捕获的 DevWorkspace API 快照，以及实际 PVC 和资源字段。部分场景的 Pod、PVC、Route 没有独立完整对象。

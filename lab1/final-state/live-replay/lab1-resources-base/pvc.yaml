@@ -1,0 +1,33 @@
+items:
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      pv.kubernetes.io/bind-completed: 'yes'
+      pv.kubernetes.io/bound-by-controller: 'yes'
+      volume.beta.kubernetes.io/storage-provisioner: nfs.csi.k8s.io
+      volume.kubernetes.io/storage-provisioner: nfs.csi.k8s.io
+    creationTimestamp: '2026-12-02T07:25:17Z'
+    finalizers:
+    - kubernetes.io/pvc-protection
+    labels:
+      controller.devfile.io/devworkspace_pvc_type: per-user
+    name: claim-devworkspace
+    namespace: workshop-archive-devspaces
+    resourceVersion: '359587'
+    uid: 68f55d00-96f7-4a2c-ae81-3d733d7cb442
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 10Gi
+    storageClassName: nfs-csi
+    volumeMode: Filesystem
+    volumeName: pvc-68f55d00-96f7-4a2c-ae81-3d733d7cb442
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 10Gi
+    phase: Bound

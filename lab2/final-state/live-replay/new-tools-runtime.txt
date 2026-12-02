@@ -1,0 +1,5 @@
+/opt/workshop/bin/yq
+yq (https://github.com/mikefarah/yq/) version v4.54.3
+/opt/workshop/bin/uv
+uv 0.13.10 (x86_64-unknown-linux-musl)
+Workshop app-backend: 42

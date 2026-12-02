@@ -1,5 +1,15 @@
 # Lab 2 · 最终配置
 
+## 本轮补采
+
+00:52 Pipeline；01:10 PipelineRun；01:51 构建结果；01:57 Devfile；02:45 yq 和 uv；03:16 扩展。
+
+[配置与实机回读清单](live-replay/README.md)
+
+关键配置和原生输出按场景列在补采清单中。以下是早先保存的配置及证据。
+
+<!-- replay-index-end -->
+
 依据 Demo 01 的 Workshop 实测留档整理。各文件的来源和类别见 [来源索引](SOURCE-INDEX.json)。
 
 保留 PipelineRun 实机 JSON、安装的 Buildah Task、镜像 SHA-256 等证据。历史记录未保存全部工具与进阶工作区的完整 Pod、Route 或扩展状态快照。流水线教学轮和进阶工作区各用自己的镜像，按各自证据核对。

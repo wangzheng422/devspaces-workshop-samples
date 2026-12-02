@@ -1,0 +1,91 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  creationTimestamp: '2026-12-02T07:17:29Z'
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+    batch.kubernetes.io/job-name: workshop-reproduce-ci
+    controller-uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+    job-name: workshop-reproduce-ci
+  name: workshop-reproduce-ci
+  namespace: ds331-v3-runtime
+  resourceVersion: '353944'
+  uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+spec:
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+  suspend: false
+  template:
+    metadata:
+      labels:
+        batch.kubernetes.io/controller-uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+        batch.kubernetes.io/job-name: workshop-reproduce-ci
+        controller-uid: a5d54ed3-acfc-405f-96a0-613a261d3ab7
+        job-name: workshop-reproduce-ci
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/bash
+        - -ec
+        - |
+          git init /tmp/workshop
+          git -C /tmp/workshop fetch --depth=1 "$GIT_ORIGIN" "$CI_REVISION"
+          git -C /tmp/workshop checkout --detach FETCH_HEAD
+          printf 'CI verified SHA: %s\n' "$(git -C /tmp/workshop rev-parse HEAD)"
+          printf 'Open the failing revision: %s\n' "$CI_FACTORY_URL"
+          python3 /tmp/workshop/ci/check.py
+        env:
+        - name: GIT_ORIGIN
+          value: https://github.com/wangzheng422/devspaces-workshop-samples.git
+        - name: CI_REVISION
+          value: 7cfb0dee0601dca914844de0d00195275f419a3a
+        - name: CI_FACTORY_URL
+          value: https://devspaces.apps.example.invalid/#https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfiles/ci.yaml?storageType=ephemeral&new
+        image: quay.io/devfile/universal-developer-image:ubi9-latest
+        imagePullPolicy: IfNotPresent
+        name: ci-check
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+status:
+  completionTime: '2026-12-02T07:17:33Z'
+  conditions:
+  - lastProbeTime: '2026-12-02T07:17:33Z'
+    lastTransitionTime: '2026-12-02T07:17:33Z'
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: 'True'
+    type: SuccessCriteriaMet
+  - lastProbeTime: '2026-12-02T07:17:33Z'
+    lastTransitionTime: '2026-12-02T07:17:33Z'
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: 'True'
+    type: Complete
+  ready: 0
+  startTime: '2026-12-02T07:17:29Z'
+  succeeded: 1
+  terminating: 0
+  uncountedTerminatedPods: {}

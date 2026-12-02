@@ -1,0 +1,108 @@
+apiVersion: image.openshift.io/v1
+generation: 1
+image:
+  dockerImageLayers:
+  - mediaType: application/vnd.oci.image.layer.v1.tar+gzip
+    name: sha256:cba4b30e94e2cea999764b176dacba9880e66d0bc746e480cf22b4b875c218da
+    size: 40647609
+  - mediaType: application/vnd.oci.image.layer.v1.tar+gzip
+    name: sha256:37275c6fb9838fc9395d0683b425ff450b9e5b2a509627eaf6a5685db1890300
+    size: 1817779853
+  - mediaType: application/vnd.oci.image.layer.v1.tar+gzip
+    name: sha256:85915e41ea79649f053bec586a77245b9a73c2e2b9ed738995c243653c3e90bd
+    size: 26434835
+  dockerImageManifestMediaType: application/vnd.oci.image.manifest.v1+json
+  dockerImageMetadata:
+    Architecture: amd64
+    Config:
+      Cmd:
+      - /bin/sh
+      - -c
+      - tail -f /dev/null
+      Entrypoint:
+      - /usr/libexec/podman/catatonit
+      - --
+      - /entrypoint.sh
+      Env:
+      - container=oci
+      - HOME=/home/user
+      - NODEJS_VERSION=22
+      - MAVEN_VERSION=3.9
+      - PYTHON_VERSION=3.11
+      - PHP_VERSION=8.3
+      - XDEBUG_VERSION=3.5.3
+      - LD_LIBRARY_PATH=/usr/lib64
+      - CPATH=/usr/include
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+      - JAVA_HOME_21=/usr/lib/jvm/java-21-openjdk
+      - JAVA_HOME_17=/usr/lib/jvm/java-17-openjdk
+      - JAVA_HOME_11=/usr/lib/jvm/java-11-openjdk
+      - JAVA_HOME_8=/usr/lib/jvm/java-1.8.0-openjdk
+      - JAVA_HOME=/home/user/.java/current
+      - GOBIN=/home/user/go/bin/
+      - 'MANPATH=/usr/share/man:'
+      - JAVACONFDIRS=/etc/java
+      - XDG_CONFIG_DIRS=/etc/xdg:/etc/xdg
+      - XDG_DATA_DIRS=/usr/share:/usr/local/share:/usr/share
+      - M2_HOME=/usr/share/maven
+      - PKG_CONFIG_PATH=/usr/lib64/pkgconfig
+      - KUBECONFIG=/home/user/.kube/config
+      - PROFILE_EXT=/etc/profile.d/udi_environment.sh
+      - _BUILDAH_STARTED_IN_USERNS=
+      - BUILDAH_ISOLATION=chroot
+      - PATH=/opt/workshop/bin:/home/user/.local/bin:/home/user/.java/current/bin:/home/user/node_modules/.bin/:/home/user/.npm-global/bin/:/opt/app-root/src/.npm-global/bin/:/usr/share/maven/bin:/usr/bin:/home/user/go/bin::/home/tooling/.local/bin:/home/tooling/.java/current/bin:/home/tooling/node_modules/.bin/:/home/tooling/.npm-global/bin/:/home/tooling/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      Labels:
+        architecture: x86_64
+        build-date: '2026-11-24T06:00:59Z'
+        com.redhat.component: devspaces-udi-rhel9-container
+        com.redhat.license_terms: https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI
+        cpe: cpe:/a:redhat:openshift_devspaces:3.31::el9
+        description: Red Hat OpenShift Dev Spaces Universal Developer Image container
+        distribution-scope: public
+        io.buildah.version: 1.43.4
+        io.k8s.description: Red Hat OpenShift Dev Spaces Universal Developer Image container
+        io.k8s.display-name: Red Hat OpenShift Dev Spaces Universal Developer Image container
+        io.openshift.expose-services: ''
+        io.openshift.tags: devspaces,udi-rhel9
+        license: EPLv2
+        maintainer: Anatolii Bazko <abazko@redhat.com>, Samantha Dawley <sdawley@redhat.com>, David Kwon <dakwon@redhat.com>
+        name: devspaces/udi-rhel9
+        org.opencontainers.image.created: '2026-11-24T06:00:59Z'
+        org.opencontainers.image.revision: 2a8284d0209887e787b45a4af246b0d07af24a8e
+        release: '1795198179'
+        summary: Red Hat OpenShift Dev Spaces Universal Developer Image container
+        url: https://catalog.redhat.com/en/search?searchType=containers
+        usage: ''
+        vcs-ref: 2a8284d0209887e787b45a4af246b0d07af24a8e
+        vcs-type: git
+        vendor: Red Hat, Inc.
+        version: '3.31'
+      User: '1001'
+      WorkingDir: /projects
+    ContainerConfig: {}
+    Created: '2026-12-02T07:18:22Z'
+    Id: sha256:6419833a85f95b6dd6292b9d0f2cde30e1220f32622743b7533b5d56ca1c039b
+    Size: 1884891304
+    apiVersion: image.openshift.io/1.0
+    kind: DockerImage
+  dockerImageMetadataVersion: '1.0'
+  dockerImageReference: image-registry.openshift-image-registry.svc.example.invalid:5000/ds331-udi-pipeline/workshop-udi@sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+  metadata:
+    annotations:
+      image.openshift.io/dockerLayersOrder: ascending
+      image.openshift.io/manifestBlobStored: 'true'
+      openshift.io/image.managed: 'true'
+    creationTimestamp: '2026-12-02T07:18:57Z'
+    name: sha256:8dcc5e4d6111ebe4fa0c5ea4f5a48909c96a25776fb9e1764e0a0f4064bb1a6d
+    resourceVersion: '354983'
+    uid: 7faf4f07-4900-4eb8-891f-bb95d2e91d20
+kind: ImageStreamTag
+lookupPolicy:
+  local: false
+metadata:
+  creationTimestamp: '2026-12-02T07:18:57Z'
+  name: workshop-udi:lesson
+  namespace: ds331-udi-pipeline
+  resourceVersion: '354984'
+  uid: ff51776d-4ed6-4ae2-b39f-882920b3b3d4
+tag: null

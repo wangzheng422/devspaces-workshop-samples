@@ -1,0 +1,69 @@
+{
+  "scope": "before any replays",
+  "checks": [
+    {
+      "name": "lab4-dashboard",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "openshift-devspaces",
+        "get",
+        "configmap",
+        "workshop-getting-started-samples",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": true
+    },
+    {
+      "name": "lab4-model-deployment",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-runtime",
+        "get",
+        "deployment",
+        "workshop-model",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab4-model-service",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-runtime",
+        "get",
+        "service",
+        "workshop-model",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    },
+    {
+      "name": "lab4-ci-job",
+      "command": [
+        "oc",
+        "--request-timeout=20s",
+        "-n",
+        "ds331-v3-runtime",
+        "get",
+        "job",
+        "workshop-reproduce-ci",
+        "--ignore-not-found",
+        "-o",
+        "json"
+      ],
+      "found": false
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+apiVersion: workspace.devfile.io/v1alpha2
+kind: DevWorkspace
+metadata:
+  annotations:
+    che.eclipse.org/che-editor: che-incubator/che-code/latest
+    che.eclipse.org/devfile: |
+      schemaVersion: 2.2.2
+      metadata:
+        name: workshop-sample
+        displayName: Workshop Sample
+      components:
+        - attributes:
+            controller.devfile.io/merge-contribution: true
+          name: tools
+          container:
+            image: quay.io/devfile/universal-developer-image:ubi9-latest
+            mountSources: true
+            memoryLimit: 3Gi
+    che.eclipse.org/devfile-source: |
+      url:
+        location: >-
+          https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+      factory:
+        params: >-
+          cpuLimit=2000m&image=registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a&memoryLimit=4Gi&storageType=ephemeral&url=https://raw.githubusercontent.com/wangzheng422/devspaces-workshop-samples/7cfb0dee0601dca914844de0d00195275f419a3a/devfile.yaml
+    che.eclipse.org/last-updated-timestamp: '2026-12-02T07:32:48.961Z'
+    controller.devfile.io/started-at: '1796196805223'
+    controller.devfile.io/validated-kubernetes-resources: '[]'
+    controller.devfile.io/validated-scc: container-build
+  creationTimestamp: '2026-12-02T07:32:45Z'
+  finalizers:
+  - rbac.controller.devfile.io
+  generation: 4
+  labels:
+    controller.devfile.io/creator: 7f7d5dd9-097c-49df-b015-63763607bb87
+    kubernetes.io/metadata.name: workshop-sample-gloo
+  name: workshop-sample-gloo
+  namespace: workshop-archive-devspaces
+  resourceVersion: '365446'
+  uid: 435b6200-b1aa-45a0-a447-d455cb9a08a4
+spec:
+  contributions:
+  - kubernetes:
+      name: che-code-workshop-sample-gloo
+    name: editor
+  routingClass: che
+  started: true
+  template:
+    attributes:
+      controller.devfile.io/devworkspace-config:
+        name: devworkspace-config
+        namespace: openshift-devspaces
+      controller.devfile.io/scc: container-build
+      controller.devfile.io/storage-type: ephemeral
+    components:
+    - attributes:
+        controller.devfile.io/merge-contribution: true
+      container:
+        cpuLimit: 2000m
+        env:
+        - name: HOST_USERS
+          value: 'true'
+        image: registry.redhat.io/devspaces/udi-rhel9@sha256:8e5097ec1feb967b1ef5b3d222b61226c50dc76da3b65f2a00c5321c33598a8a
+        memoryLimit: 4Gi
+        mountSources: true
+        sourceMapping: /projects
+      name: tools
+status:
+  conditions:
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: DevWorkspace is starting
+    status: 'True'
+    type: Started
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: Resolved plugins and parents from DevWorkspace
+    status: 'True'
+    type: DevWorkspaceResolved
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: Storage ready
+    status: 'True'
+    type: StorageReady
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: Networking ready
+    status: 'True'
+    type: RoutingReady
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: DevWorkspace serviceaccount ready
+    status: 'True'
+    type: ServiceAccountReady
+  - lastTransitionTime: '2026-12-02T07:32:49Z'
+    message: DevWorkspace secrets ready
+    status: 'True'
+    type: PullSecretsReady
+  - lastTransitionTime: '2026-12-02T07:33:23Z'
+    message: DevWorkspace deployment ready
+    status: 'True'
+    type: DeploymentReady
+  - lastTransitionTime: '2026-12-02T07:33:25Z'
+    status: 'True'
+    type: Ready
+  devworkspaceId: workspace435b6200b1aa45a0
+  mainUrl: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-gloo/3100/
+  message: https://devspaces.apps.example.invalid/workshop-archive/workshop-sample-gloo/3100/
+  phase: Running

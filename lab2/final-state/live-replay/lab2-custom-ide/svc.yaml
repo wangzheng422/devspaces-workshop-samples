@@ -1,0 +1,56 @@
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-12-02T07:31:24Z'
+    labels:
+      app.kubernetes.io/component: exposure
+      app.kubernetes.io/name: devspaces
+      app.kubernetes.io/part-of: che.eclipse.org
+      controller.devfile.io/devworkspace_id: workspacefeb2895018e142d3
+    name: workspacefeb2895018e142d3-service
+    namespace: workshop-archive-b-devspaces
+    ownerReferences:
+    - apiVersion: controller.devfile.io/v1alpha1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DevWorkspaceRouting
+      name: routing-workspacefeb2895018e142d3
+      uid: 867c24da-d9a5-40b1-ab92-5b4c90231061
+    resourceVersion: '363909'
+    uid: 64e131fc-9b90-4e7d-95cf-2fcd24e5be3d
+  spec:
+    clusterIP: 192.0.2.10
+    clusterIPs:
+    - 192.0.2.10
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: ws-route
+      port: 3030
+      protocol: TCP
+      targetPort: 3030
+    - name: code-redirect-1
+      port: 13131
+      protocol: TCP
+      targetPort: 13131
+    - name: code-redirect-2
+      port: 13132
+      protocol: TCP
+      targetPort: 13132
+    - name: code-redirect-3
+      port: 13133
+      protocol: TCP
+      targetPort: 13133
+    - name: app-http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      controller.devfile.io/devworkspace_id: workspacefeb2895018e142d3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}

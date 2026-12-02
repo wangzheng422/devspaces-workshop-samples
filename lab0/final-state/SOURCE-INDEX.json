@@ -162,7 +162,72 @@
     "observed/replay-2026-12-01/prune-after.stdout.txt": {
       "kind": "native runtime readback",
       "source": "Demo 01/replay-2026-12-01/prune-after.stdout.txt"
+    },
+    "live-replay/lab0-checluster.yaml": {
+      "kind": "live API readback",
+      "source": "before/lab0-checluster.yaml"
+    },
+    "live-replay/lab0-dwoc.yaml": {
+      "kind": "live API readback",
+      "source": "before/lab0-dwoc.yaml"
+    },
+    "live-replay/after-restart-pod.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/after-restart-pod.yaml"
+    },
+    "live-replay/after-restart.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/after-restart.txt"
+    },
+    "live-replay/after-update-cm.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/after-update-cm.yaml"
+    },
+    "live-replay/automount-inputs.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/automount-inputs.yaml"
+    },
+    "live-replay/before-query-index.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/before-query-index.json"
+    },
+    "live-replay/before-restart.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/before-restart.txt"
+    },
+    "live-replay/scope-control-pod.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/scope-control-pod.yaml"
+    },
+    "live-replay/scope-control-runtime.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/scope-control-runtime.txt"
+    },
+    "live-replay/scope-control-workspace.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/scope-control-workspace.yaml"
+    },
+    "live-replay/workshop-allow-pod.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/workshop-allow-pod.yaml"
+    },
+    "live-replay/workshop-allow-runtime.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/workshop-allow-runtime.txt"
+    },
+    "live-replay/workshop-allow-workspace.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab0-live/workshop-allow-workspace.yaml"
+    },
+    "live-replay/README.md": {
+      "kind": "supplement index",
+      "source": "live capture and current recording chapter index"
     }
   },
-  "excluded_by_credential_scan": []
+  "excluded_by_credential_scan": [],
+  "liveReplay": {
+    "capturedScenarios": [],
+    "videoChapters": "00:07–00:41 CheCluster 默认值；00:48–01:05 Automount；01:05–01:22 清理设置。",
+    "format": "Current source and API readbacks from verified running cases"
+  }
 }

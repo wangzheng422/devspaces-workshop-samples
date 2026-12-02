@@ -86,7 +86,115 @@
     "observed/replay-2026-12-01/commands/ops-workspace.command.txt": {
       "kind": "command for the adjacent readback",
       "source": "Demo 01/replay-2026-12-01/commands/ops-workspace.command.txt"
+    },
+    "live-replay/lab3-jupyter-editor.yaml": {
+      "kind": "live API readback",
+      "source": "before/lab3-jupyter-editor.yaml"
+    },
+    "live-replay/lab3-ops-editor.yaml": {
+      "kind": "live API readback",
+      "source": "before/lab3-ops-editor.yaml"
+    },
+    "live-replay/before-query-index.json": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/before-query-index.json"
+    },
+    "live-replay/ds331-workshop-ops-cockpit-editor.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/ds331-workshop-ops-cockpit-editor.yaml"
+    },
+    "live-replay/factory-urls.tsv": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/factory-urls.tsv"
+    },
+    "live-replay/notebook-result.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/notebook-result.txt"
+    },
+    "live-replay/ops-anonymous.txt": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/ops-anonymous.txt"
+    },
+    "live-replay/served-jupyter-editor-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/served-jupyter-editor-devfile.yaml"
+    },
+    "live-replay/served-ops-editor-devfile.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/served-ops-editor-devfile.yaml"
+    },
+    "live-replay/workshop-jupyterlab-editor.yaml": {
+      "kind": "live API or native runtime readback",
+      "source": "lab3-live/workshop-jupyterlab-editor.yaml"
+    },
+    "live-replay/lab3-jupyter/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/svc.json"
+    },
+    "live-replay/lab3-jupyter/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/workspace.json"
+    },
+    "live-replay/lab3-jupyter/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/deploy.json"
+    },
+    "live-replay/lab3-jupyter/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/route.json"
+    },
+    "live-replay/lab3-jupyter/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/pvc.json"
+    },
+    "live-replay/lab3-jupyter/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/pod.json"
+    },
+    "live-replay/lab3-jupyter/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-jupyter/workspace-name.txt"
+    },
+    "live-replay/lab3-ops/svc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/svc.json"
+    },
+    "live-replay/lab3-ops/workspace.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/workspace.json"
+    },
+    "live-replay/lab3-ops/deploy.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/deploy.json"
+    },
+    "live-replay/lab3-ops/route.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/route.json"
+    },
+    "live-replay/lab3-ops/pvc.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/pvc.json"
+    },
+    "live-replay/lab3-ops/pod.yaml": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/pod.json"
+    },
+    "live-replay/lab3-ops/workspace-name.txt": {
+      "kind": "local native readback of a usable running workspace",
+      "source": "workspaces/lab3-ops/workspace-name.txt"
+    },
+    "live-replay/README.md": {
+      "kind": "supplement index",
+      "source": "live capture and current recording chapter index"
     }
   },
-  "excluded_by_credential_scan": []
+  "excluded_by_credential_scan": [],
+  "liveReplay": {
+    "capturedScenarios": [
+      "lab3-jupyter",
+      "lab3-ops"
+    ],
+    "videoChapters": "00:07 JupyterLab 独立主机名；00:22 Notebook；00:35 Ops 同域入口；00:53 匿名对照。",
+    "format": "Current source and API readbacks from verified running cases"
+  }
 }
