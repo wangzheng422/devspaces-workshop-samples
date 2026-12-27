@@ -2,7 +2,7 @@
 
 [English](README.md)
 
-**V9 · 实操课。历史结果按版本标记。** 从一个 Git 地址进入合成订单项目，直到修复通过独立审核。在线演示只需浏览器。课后可在独立环境用自己的身份、存储和获批服务重做。
+**Dev Spaces 3.32.1** 从一个 Git 地址进入合成订单项目，直到修复通过独立审核。在线演示只需浏览器。课后可在独立环境用自己的身份、存储和获批服务重做。
 
 [平台准备](environment/README.zh-CN.md) · [讲师指南](instructor/README.zh-CN.md) · [启动链接](lab-02-factory-url/README.zh-CN.md)
 
@@ -41,19 +41,61 @@
 ## 本地验证与网站
 
 ```bash
-python3 -m venv .workshop/venv
-source .workshop/venv/bin/activate
+python3 -m venv .workshop/venv && source .workshop/venv/bin/activate
+```
+
+**示例输出**
+
+```text
+（正常静默）
+```
+
+在新的 Linux 工作目录创建。
+
+```bash
+python3 -c "import sys; print(sys.prefix.split('/')[-1])"
+```
+
+**示例输出**
+
+```text
+venv
+```
+
+确认进入虚拟环境。
+
+```bash
 python3 -m pip install -r website/requirements.txt
+```
+
+**示例输出**
+
+```text
+Successfully installed markdown-it-py-3.0.0 PyYAML-6.0.2
+```
+
+已安装时可显示 Requirement already satisfied。
+
+```bash
 make test
+```
+
+**示例输出**
+
+```text
+2 failures -> 5 passes, altered tests rejected
+Offline checks complete. Cluster acceptance remains separate.
+```
+
+静态检查不代表平台已安装。
+
+```bash
 make site
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
-Invalid input rejected and class sizes constrained. Live installation pending.
-2 failures -> 5 passes, altered tests rejected
-Offline checks complete. Cluster acceptance remains separate.
 113 pages + 2 builders, local links OK
 ```
 
@@ -62,5 +104,3 @@ Offline checks complete. Cluster acceptance remains separate.
 ## 在线与离线入口
 
 [Workshop](https://wangzheng422.github.io/devspaces-workshop-samples/zh/) · [Factory URL](https://wangzheng422.github.io/devspaces-workshop-samples/classroom/factory-zh.html) · [Release](https://github.com/wangzheng422/devspaces-workshop-samples/releases)
-
-旧的 lab0 至 lab5 路径请在[历史版本](https://github.com/wangzheng422/devspaces-workshop-samples/tree/f2686eb3fd2a7e59c9b6967bfc401cc5f068f971)中查找。请整套使用同一版本的文件。

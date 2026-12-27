@@ -3,9 +3,5 @@
   "expected": [
     "Ten seats plus platform request 12.1 or 7.1 CPU and 25.48 GiB. Add OCP, storage, builds and headroom separately.",
     "Report successes, time range, median, actual overlap, throttling and missing samples separately."
-  ],
-  "observed_v8": {
-    "zh": "已运行环境从浏览器打开到源码可见，中位时间为单人 9.34 秒、十人 25.68 秒。十次编译全部通过且实测有十次重叠。限单节点合成样例。",
-    "en": "Opening running workspaces to visible source took 9.34 s for one and a median 25.68 s for ten. All ten builds passed and overlapped. Single-node synthetic workload only."
-  }
+  ]
 }

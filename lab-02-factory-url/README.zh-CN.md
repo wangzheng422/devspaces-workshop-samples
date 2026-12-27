@@ -10,11 +10,11 @@
 
 ## 按顺序操作
 
-1. [比较启动链接](steps/01-compare-launch-links/README.zh-CN.md) — Python 样例输出 Workshop Python: 42。比较 metadata.uid。继续原工作请点 Open。
+- [2.1 · 比较启动链接](steps/01-compare-launch-links/README.zh-CN.md) — 服务地址后接 /# 和 Git 来源。问号引出参数，& 分隔选项。链接由讲师提供，生成器只在本地处理输入。
 
-2. [切换开发栈](steps/02-change-the-stack/README.zh-CN.md) — 同一 HEAD 选中 nodejs，输出 Workshop Node.js: 42。比较容器 env 与命令 commandLine。
+- [2.2 · 切换开发栈](steps/02-change-the-stack/README.zh-CN.md) — 比较两个工具栈。程序都输出 42，变量和 Devfile 命令不同才证明切换生效。
 
-3. [验证参数覆盖](steps/03-inspect-overrides/README.zh-CN.md) — 核对 storage-type、实际 limits 和 imageID。此前 2000m、4Gi 声明在工具容器变成 2500m、5Gi。
+- [2.3 · 验证参数覆盖](steps/03-inspect-overrides/README.zh-CN.md) — 检查 storage-type 和工具容器的 requests、limits。临时存储停止前先推送修改。
 
 ## 配套文件
 

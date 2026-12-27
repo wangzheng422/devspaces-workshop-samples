@@ -8,15 +8,15 @@
 
 ![本章在系统中的位置](overview-zh.svg)
 
-[Keycloak](../integrations/keycloak/README.zh-CN.md)
-
 ## 按顺序操作
 
-1. [检查平台](steps/01-check-the-platform/README.zh-CN.md) — 版本状态完成，没有降级的组件，目标存储类存在。
+- [0.1 · 检查平台](steps/01-check-the-platform/README.zh-CN.md) — 在专用集群安装。先确认只有一个 Ready 节点，控制器已续约，课堂订阅不存在。
 
-2. [安装开发平台](steps/02-install-the-platform/README.zh-CN.md) — 核对 Red Hat stable 当前 Dev Spaces、安装计划内实际 DWO 版本和 Pipelines 1.25.0。每次批准后重新执行 make install，直到显示 A 和 B 仓库。
+- [0.1a · 登录课堂（可选）](../integrations/keycloak/README.zh-CN.md) — 有企业身份源时复用已有登录。独立课堂保留备用管理员入口。
 
-3. [核对服务入口](steps/03-verify-the-service-route/README.zh-CN.md) — 平台为 Active，Git 提交匹配。分别记录浏览器和 Git 地址。
+- [0.2 · 安装开发平台](steps/02-install-the-platform/README.zh-CN.md) — 展开安装计划，只批准目标版本。已有 CSV 正在启动时，保留下一版升级计划。
+
+- [0.3 · 核对服务入口](steps/03-verify-the-service-route/README.zh-CN.md) — 管理账号和开发账号分开登录。打开 Dashboard 前核对服务的实际入口和版本。
 
 ## 配套文件
 

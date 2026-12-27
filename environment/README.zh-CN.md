@@ -7,12 +7,9 @@
 1. 在仓库根目录执行 `cp -n environment/workshop.env.example workshop.env`，将 API_SERVER 填为 `oc whoami --show-server` 的实际输出。选择现有存储类和路由 CA，环境文件禁止写入密钥。使用 `make doctor` 核对 API、版本和存储，再用 `python3 tests/s0.py` 只读检查空白基线。
 2. 先核对[镜像仓库条件](registry.md)。集成仓库为 Removed 且未设存储时，只能由存储管理员在隔离集群配置 RWX 仓库。外部 TOOLS_IMAGE 需使用完整 SHA-256，指定后跳过堆栈内的镜像构建和 Pipelines 安装。
 3. 查看[订阅版本](bootstrap.yaml)。执行 `make install`，在 Console 审核准确的安装计划，每批准一次重新执行。只允许指定 CSV 集合，任何升级计划都另行审阅。APPROVE_PLANS=true 启用精确匹配审批。
-4. 保存 a.git 第一次导入时的配置后再运行 `make publish-tools`。先核查镜像构建，再从新账号打开 a.git。若首次拉取先于授权，取 Dashboard 显示的命名空间和工作区名，执行 `make grant PROJECT=实际项目 WORKSPACE=实际工作区名`，再点原条目的 Open。外部镜像由管理员另行授权。
+4. 保存 a.git 第一次导入时的配置后再运行 `WITH_EDITOR_TOOLS=true make publish-tools`。先核查镜像构建，再从新账号打开 a.git。若首次拉取先于授权，取 Dashboard 显示的命名空间和工作区名，执行 `make grant PROJECT=实际项目 WORKSPACE=实际工作区名`，再点原条目的 Open。外部镜像由管理员另行授权。
 5. `make verify` 检查运行状态、Git 来源与配置。还需逐章核对真实用户操作。保留 .workshop 中的私有回执，禁止提交。
 6. 备份个人工作，删除本次练习工作区后查看 `make status`。确认目标后执行 `CONFIRM_CLEANUP=实际运行号 make cleanup`。仅删除对应运行登记的应用对象。保留命名空间、Operator、存储、身份、仓库与手工资源。全量恢复应由基础设施负责人恢复 S0 并清点外部服务和数据。
-
-V8 已在专用 SNO 实测基础安装与恢复。教学环境以外的组合单独验证。
-
 
 ## 专用环境预检
 

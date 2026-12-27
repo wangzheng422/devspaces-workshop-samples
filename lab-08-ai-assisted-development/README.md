@@ -8,15 +8,17 @@ In a disposable copy inspect the supplied OpenCode client policy. Use an approve
 
 ![Where this lab runs](overview-en.svg)
 
-[OpenCode](../integrations/opencode/README.md) · [OpenShell](../integrations/openshell/README.md)
-
 ## Follow the steps
 
-1. [Limit a proposed change](steps/01-limit-a-proposed-change/README.md) — Inspect the real diff and verify the account can refuse the write. Model output may vary.
+- [8.1 · Limit a proposed change](steps/01-limit-a-proposed-change/README.md) — Allow reads of the source and test. Ask before editing Order.java. Preserve the original.
 
-2. [Reject and compare](steps/02-reject-and-compare/README.md) — Both checks have no changes. A refused request cannot roll back an earlier accepted change.
+- [8.1a · Propose a change with OpenCode](../integrations/opencode/README.md) — Generate a change in a separate copy. Match model calls, tool results and the diff. Keep provider credentials outside the workspace.
 
-3. [Verify outside the workspace](steps/03-verify-outside-the-workspace/README.md) — Only the exact tutorial rounding fix is accepted. Altering the test file must trigger rejection. Run the independent TaskRun only after review.
+- [8.2 · Reject and compare](steps/02-reject-and-compare/README.md) — In a separate clean copy, choose Reject. Compare the files byte for byte to verify that no write occurred.
+
+- [8.3 · Verify outside the workspace](steps/03-verify-outside-the-workspace/README.md) — Review the one-line rounding change. Compare protected tests, run them and retain the reviewed commit.
+
+- [8.4 · Verify in a separate sandbox (optional)](../integrations/openshell/README.md) — The assistant stays in the workspace. A script transfers selected files. An external supervisor records access. Hosting a full workspace is a future option.
 
 ## Files to inspect
 

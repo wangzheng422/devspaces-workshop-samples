@@ -170,7 +170,14 @@ def tools():
         wait('pipeline account',lambda:get('sa','pipeline',ns))
         apply(lab/'image/pipeline.yaml',ns)
         resource('ImageStream','enterprise-udi',ns,'image.openshift.io/v1',spec={})
-        resource('ConfigMap','lab5-udi-source',ns,data={s:(lab/'image'/s).read_text() for s in ['Containerfile','managed-settings.json']})
+        files={s:(lab/'image'/s).read_text() for s in ['Containerfile','managed-settings.json']}
+        if os.environ.get('WITH_EDITOR_TOOLS')=='true':
+            source=lab/'ecosystem'
+            files['Containerfile']+='\n'+(source/'Containerfile.inc').read_text()
+            for name in ['extensions.lock.json','fetch.py','check.py','order/package.json','order/package-lock.json','order/order.py','order/order.js','order/eslint.config.mjs','order/.prettierrc.json']:
+                files[Path(name).name]=(source/name).read_text()
+            print('Include pinned editor packages and the order exercise',flush=True)
+        resource('ConfigMap','lab5-udi-source',ns,data=files)
         run=yaml.safe_load((lab/'image/pipelinerun.yaml').read_text())
         base=next(x for x in run['spec']['params'] if x['name']=='BASE_IMAGE')
         require(base['value']=='registry.redhat.io/devspaces/udi-rhel9@'+lock['udi']['index'],'Wrong UDI index')

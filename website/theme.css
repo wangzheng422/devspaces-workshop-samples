@@ -7,6 +7,39 @@
 .theme-doc-markdown h2{font-size:1.45rem}
 .menu__link{font-size:.92rem;line-height:1.3}
 .menu__link--active{border-left:3px solid #c91927}
-.theme-doc-markdown .language-text pre{background:#edf7f4;color:#103b38;border-left:4px solid #00806b}
-.theme-doc-markdown .language-text code,.theme-doc-markdown .language-text .token{color:#103b38!important}
-.theme-doc-markdown .language-text button[title*="Copy"]{display:none}
+/* Give the wrapper, Prism line and any nested token the same contrast pair. */
+.theme-doc-markdown { --cmd-bg:#102f46; --cmd-fg:#f6fbff; --out-bg:#e4f5ef; --out-fg:#073a33; }
+[data-theme=dark] .theme-doc-markdown { --out-bg:#092d2a; --out-fg:#cbffee; }
+.theme-doc-markdown :is(pre,pre code,pre span) {
+  background-color:var(--cmd-bg)!important;color:var(--cmd-fg)!important;text-shadow:none!important;
+}
+.theme-doc-markdown :is(.language-text pre,pre.language-text) {border-left:4px solid #008571}
+.theme-doc-markdown :is(.language-text pre,.language-text pre *,pre.language-text,pre.language-text *,pre:has(code.language-text),pre:has(code.language-text) *) {
+  background-color:var(--out-bg)!important;color:var(--out-fg)!important;
+}
+.theme-doc-markdown .language-text button{display:none}
+.theme-doc-markdown :is(.language-bash,.language-shell) button {opacity:1!important;color:#fff!important;background:#154462!important}
+.theme-doc-markdown img{cursor:zoom-in;display:block;max-width:100%;height:auto;border-radius:.35rem}
+.theme-doc-markdown img[src*="visuals"]{border:1px solid #879fab}
+.theme-doc-markdown img[src*="slides"]{max-width:680px;margin:.5rem auto}
+dialog.zoomable{padding:0;border:0;max-width:97vw;max-height:96vh;overflow:auto;background:#fff}
+dialog.zoomable::backdrop{background:#071c2de6}
+dialog.zoomable button{position:sticky;top:0;left:0;z-index:2;color:white;background:#103147;padding:10px 16px;border:0;cursor:pointer}
+dialog.zoomable img{max-width:none;display:block;min-width:90vw;cursor:zoom-out}
+html[data-theme=light],html[data-theme=light] body{background:#fff}
+html[data-theme=dark],html[data-theme=dark] body{background:#1b1b1d}
+article pre{white-space:pre;overflow:auto}
+article p,article li,article td{overflow-wrap:anywhere}
+/* Opaque surfaces make the contrast of nested text independent of the page behind it. */
+html[data-theme=light]{--workshop-panel:#eaf2f6;--workshop-fg:#102f46}
+html[data-theme=dark]{--workshop-panel:#203949;--workshop-fg:#f2f8fc}
+.theme-doc-markdown :not(pre)>code,.theme-doc-markdown td,.theme-doc-markdown th,
+.breadcrumbs__item--active .breadcrumbs__link,.menu__link--active {
+  background-color:var(--workshop-panel);color:var(--workshop-fg)
+}
+.theme-doc-markdown td{background-color:#fff}
+html[data-theme=dark] .theme-doc-markdown td{background:#1b1b1d}
+.theme-doc-sidebar-container .menu .menu__link--active,
+.theme-doc-sidebar-container .menu .menu__link--active > span{
+  background:var(--workshop-panel)!important;color:var(--workshop-fg)!important
+}

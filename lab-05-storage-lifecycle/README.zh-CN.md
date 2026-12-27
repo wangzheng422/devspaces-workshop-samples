@@ -10,11 +10,11 @@
 
 ## 按顺序操作
 
-1. [保存工作](steps/01-preserve-the-work/README.zh-CN.md) — 同时记录工作区名称、DevWorkspace UID、PVC UID 和 Pod UID。
+- [5.1 · 保存工作](steps/01-preserve-the-work/README.zh-CN.md) — 保存标记。另存哈希值，并记录工作区、Pod 和 PVC 的 UID。
 
-2. [停止并恢复](steps/02-stop-and-recover/README.zh-CN.md) — 持久卷核对哈希。临时工作区如实记录文件是否还在。
+- [5.2 · 停止并恢复](steps/02-stop-and-recover/README.zh-CN.md) — 点原条目的操作菜单，选择 Stop Workspace。确认 Stopped 和原 PVC 仍在。
 
-3. [测量实际就绪](steps/03-measure-actual-readiness/README.zh-CN.md) — 记录时间点。停止后即使 CPU 请求释放，10 GiB 的保留卷仍占用存储。
+- [5.3 · 测量实际就绪](steps/03-measure-actual-readiness/README.zh-CN.md) — 原行 Open，核对哈希值。若停在 Init，检查卷权限处理事件。
 
 ## 配套文件
 

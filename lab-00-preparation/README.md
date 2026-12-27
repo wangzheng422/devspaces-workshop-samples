@@ -8,15 +8,15 @@ Run these on an authenticated administration workstation. Match the API URL and 
 
 ![Where this lab runs](overview-en.svg)
 
-[Keycloak](../integrations/keycloak/README.md)
-
 ## Follow the steps
 
-1. [Check the platform](steps/01-check-the-platform/README.md) — The version has completed, no operator is degraded and the chosen class is present.
+- [0.1 · Check the platform](steps/01-check-the-platform/README.md) — Use a dedicated cluster. Check one Ready node, fresh controller leases and no classroom subscriptions.
 
-2. [Install the platform](steps/02-install-the-platform/README.md) — Review the current Red Hat stable Dev Spaces, its resolved DWO dependency and Pipelines 1.25.0. Repeat make install after each approval. The final command prints Git A and B URLs.
+- [0.1a · Classroom sign-in (optional)](../integrations/keycloak/README.md) — Use existing sign-in when available. Retain the fallback administrator for dedicated classes.
 
-3. [Verify the service route](steps/03-verify-the-service-route/README.md) — The service is Active. Git reports matching revisions. Record the approved browser and Git addresses separately.
+- [0.2 · Install the platform](steps/02-install-the-platform/README.md) — Preview the plan. Approve only the selected versions. Leave the next upgrade pending while the installed CSV starts.
+
+- [0.3 · Verify the service route](steps/03-verify-the-service-route/README.md) — Use separate administrator and developer accounts. Check the service URL and version before opening the dashboard.
 
 ## Files to inspect
 

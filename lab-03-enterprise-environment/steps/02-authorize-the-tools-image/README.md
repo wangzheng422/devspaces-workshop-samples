@@ -8,17 +8,17 @@ Before the student clicks, the dedicated cluster admin can run `python3 environm
 
 ![PipelineRun → Registry → Tools image](../../diagram-en.svg)
 
-Import a.git in a fresh account. From Dashboard identify the actual project and workspace. Administrator runs the grant for the integrated image only.
+If the watcher already granted access skip the manual grant. Import a.git in a fresh account. From Dashboard identify the actual project and workspace. Administrator runs the grant for the integrated image only.
 
 ```bash
 oc get dw -A
 ```
 
-**Example output · illustrative excerpt**
+**Example output**
 
 ```text
 NAMESPACE         NAME     DEVWORKSPACE ID             PHASE
-lab05-devspaces   a-iliy   workspacef2cf020b8041426c   Running
+lab05-devspaces   a-9qtu   workspacee6e357663abc40a5   Running
 ```
 
 Set PROJECT and WORKSPACE to the actual NAMESPACE and NAME.
@@ -27,12 +27,13 @@ Set PROJECT and WORKSPACE to the actual NAMESPACE and NAME.
 make grant PROJECT="$PROJECT" WORKSPACE="$WORKSPACE"
 ```
 
-**Example output · V8 excerpt**
+**Example output**
 
 ```text
-Created ds-workshop-lab5/rolebinding/read-workspacef2cf020b8041426c
-Reopen the original entry and inspect its tools imageID.
+Created ds-workshop-lab5/rolebinding/read-workspacee6e357663abc40a5
 ```
+
+Grant only the selected workspace service account.
 
 ```bash
 oc -n "$PROJECT" get pods -l controller.devfile.io/devworkspace_id -o jsonpath='{range .items[*].status.containerStatuses[?(@.name=="tools")]}{.imageID}{"\n"}{end}'
@@ -41,8 +42,16 @@ oc -n "$PROJECT" get pods -l controller.devfile.io/devworkspace_id -o jsonpath='
 **Example output**
 
 ```text
-image-registry.openshift-image-registry.svc:5000/ds-workshop-lab5/enterprise-udi@sha256:7c5ee8733810e808657ed6f008ff8697aa9534e65fc467e1ec986077733e0d58
+image-registry.openshift-image-registry.svc:5000/ds-workshop-lab5/enterprise-udi@sha256:4e5a36057ffb9f0ae553a3cbc81fc043c74b8c6839dd892d933c6612d482dfe9
 ```
+
+![New account → import a.git → Terminal → New Terminal](../../../visuals/screens/tools.png)
+
+System detail · New account → import a.git → Terminal → New Terminal
+
+**Slide 20 · Check a fresh workspace on the same commit**
+
+![Check a fresh workspace on the same commit](../../../visuals/slides/en/20.jpg)
 
 ## Expected result
 
@@ -52,4 +61,4 @@ Open the original entry again if it stopped. Compare the tools image SHA-256 wit
 
 Do not grant all projects pull access. Recheck the account after recreating a workspace.
 
-[Build and publish tools](../01-build-and-publish-tools/README.md) · [Check shared settings](../03-check-shared-settings/README.md) · [Final state](../../final-state/README.md)
+[← 3.1 · Build and publish tools](../01-build-and-publish-tools/README.md) · [→ 3.3 · Check shared settings](../03-check-shared-settings/README.md)

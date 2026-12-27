@@ -10,6 +10,17 @@
 
 ```bash
 date -u > .resume-marker
+```
+
+**示例输出**
+
+```text
+（正常静默）
+```
+
+时间是个人标记。
+
+```bash
 sha256sum .resume-marker
 ```
 
@@ -19,7 +30,17 @@ sha256sum .resume-marker
 3af87dbcbaae7aaf468dd558175e079916981dc003cbbbb9f11b7e52b5d772b3  .resume-marker
 ```
 
+在工作区外保留自己的值。
+
 date 的结果写入文件。每次写入的哈希值会变，请保存自己的值。
+
+![持久工作区 → .resume-marker → sha256sum](../../../visuals/screens/prepare.png)
+
+实机局部 · 持久工作区 → .resume-marker → sha256sum
+
+**课件第 49 页 · 保存一个可核对的标记**
+
+![保存一个可核对的标记](../../../visuals/slides/zh/49.jpg)
 
 ## 成功标志
 
@@ -29,4 +50,4 @@ date 的结果写入文件。每次写入的哈希值会变，请保存自己的
 
 先保留 Git 备份，切勿用唯一副本测试数据丢失。
 
-[停止并恢复](../02-stop-and-recover/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← Lab 05 · 恢复工作](../../README.zh-CN.md) · [→ 5.2 · 停止并恢复](../02-stop-and-recover/README.zh-CN.md)

@@ -10,15 +10,15 @@
 
 ## 按顺序操作
 
-1. [构建与发布工具](steps/01-build-and-publish-tools/README.zh-CN.md) — 将 IMAGE_DIGEST 与镜像标签、CheCluster.spec.devEnvironments.defaultComponents[0].container.image 比对。外部镜像模式跳过构建。
+- [3.1 · 构建与发布工具](steps/01-build-and-publish-tools/README.zh-CN.md) — 从构建项目导入 run.yaml，核对 pipeline、基础镜像和输出目标。基础索引与架构子镜像分别核对。
 
-2. [授权工具镜像](steps/02-authorize-the-tools-image/README.zh-CN.md) — 如果工作区已停止，重新 Open。将 tools 的镜像 SHA-256 与构建输出比对，再检查 copilot --version。
+- [3.2 · 授权工具镜像](steps/02-authorize-the-tools-image/README.zh-CN.md) — 新账号导入相同仓库，对比提交和镜像。这个结果只验证工具安装，不证明 Copilot 登录。
 
-3. [检查共享配置](steps/03-check-shared-settings/README.zh-CN.md) — 比较平台与个人项目的 lab5-client-files、lab5-client-env、lab5-agent-release，再验证实际下载。
+- [3.3 · 检查共享配置](steps/03-check-shared-settings/README.zh-CN.md) — 核对挂载路径和配置变量。三个客户端用独立缓存下载合成依赖。
 
-4. [比较项目例外](steps/04-check-repository-exceptions/README.zh-CN.md) — B 为 team-owned。Raw 为 enterprise-template，生成 .lab5-template-verified。默认组件不会替换整份 Devfile。
+- [3.4 · 比较项目例外](steps/04-check-repository-exceptions/README.zh-CN.md) — 团队镜像与共享文件可以同时生效。Raw 是主动选择入口，不能据此推断管理员可以覆盖整个 Devfile。
 
-5. [让新工作区自动获得两个扩展](steps/05-default-editor-extensions/README.zh-CN.md) — 管理员统一提供两个 VSIX。新用户无需点 Install，输入 dsorder 展开订单，改正无效币种。
+- [3.5 · 个人安装与团队预装](steps/05-default-editor-extensions/README.zh-CN.md) — 仅在一次性账号卸载该成员。重新安装后同一用户应恢复到 6/6。
 
 ## 配套文件
 
@@ -36,3 +36,14 @@
 - [image/reader.yaml](image/reader.yaml)
 
 [核对最终状态](final-state/README.zh-CN.md)
+
+## 团队扩展配套文件
+
+- [Containerfile.inc](ecosystem/Containerfile.inc)
+- [catalog.py](ecosystem/catalog.py)
+- [check.py](ecosystem/check.py)
+- [config.py](ecosystem/config.py)
+- [extensions.lock.json](ecosystem/extensions.lock.json)
+- [fetch.py](ecosystem/fetch.py)
+- [members.py](ecosystem/members.py)
+- [restricted.yaml](ecosystem/restricted.yaml)

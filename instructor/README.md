@@ -16,7 +16,7 @@ For 300+ online viewers share one screen. Send the static lesson link and downlo
 | 90–110 | — | Replay a selected task and review capacity |
 | 110–120 | — | Questions and ownership |
 
-Pre-create two separate browser identities. Keep a clean Git A and a second user with the tools image. Check DNS, WebSockets, Git, terminal input, preview and application results before screen sharing. Open the persistent entry early. Pause capture before sign-in. Keep the sample repository and a verified local copy of the exercise if a dependency is unavailable. Explain every fallback. Students can later fork the release and replace the example host in the builder. Before offering hands-on seats, verify actual peak users, project stack, storage delays and support ownership.
+Pre-create two separate browser identities. Keep a clean Git A and a second user with the tools image. Check DNS, WebSockets, Git, terminal input, preview and application results before screen sharing. Open the persistent entry early. Keep sign-in private. Keep the sample repository and a verified local copy of the exercise if a dependency is unavailable. Explain every fallback. Students can later fork the release and replace the example host in the builder. Before offering hands-on seats, verify actual peak users, project stack, storage delays and support ownership.
 
 ## Private classroom
 
@@ -27,8 +27,12 @@ read -r CLASS_DOMAIN
 python3 website/build.py --classroom-domain "$CLASS_DOMAIN"
 ```
 
-**Example output · V8 excerpt**
+**Example output**
 
 ```text
 113 pages + 2 builders, local links OK
 ```
+
+## Plan for the wait
+
+Show both totals first and choose a tooling path. At Starting, switch to another account for the notebook and permissions. Check the original entry after about five minutes. If it is still starting inspect the mount events and explain any use of reference images.

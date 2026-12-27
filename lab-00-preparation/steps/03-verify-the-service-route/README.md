@@ -14,7 +14,7 @@ As administrator verify each synthetic repository from the machine that will run
 make verify
 ```
 
-**Example output · V9 with example hostnames**
+**Example output · observed excerpt**
 
 ```text
 Succeeded devspacesoperator.v3.32.1
@@ -25,6 +25,8 @@ Verified Git https://order-git.apps.ws.example.invalid/a.git 1f37b4e2e9598003025
 Verified Git https://order-git.apps.ws.example.invalid/b.git 73bcaef057f99df3489f026e60c16c61ba7d5b44
 Verified Git https://order-git.apps.ws.example.invalid/stacks.git 86b7268d46acbeaaa072acfab0fb0a2cbec82400
 ```
+
+Hostnames have been replaced.
 
 Open the first URL in a browser. Each remaining line gives a repository and commit. Use your own hosts and compare the commits with .workshop/resources.json from this install.
 
@@ -60,6 +62,14 @@ lab5-sources   order-git.apps.ws.example.invalid   lab5-sources   edge
 
 HOST matches the Git host in all three repository URLs. Paste the full a.git URL into Create Workspace.
 
+![Installed Operators → Dev Spaces → 3.32.1](../../../visuals/screens/route.png)
+
+System detail · Installed Operators → Dev Spaces → 3.32.1
+
+**Slide 6 · Verify the route with a real user**
+
+![Verify the route with a real user](../../../visuals/slides/en/6.jpg)
+
 ## Expected result
 
 The service is Active. Git reports matching revisions. Record the approved browser and Git addresses separately.
@@ -68,4 +78,4 @@ The service is Active. Git reports matching revisions. Record the approved brows
 
 Check DNS, route TLS and Git CA trust. Never disable verification for the class.
 
-[Install the platform](../02-install-the-platform/README.md) · [Final state](../../final-state/README.md)
+[← 0.2 · Install the platform](../02-install-the-platform/README.md) · [→ Final state · Lab 00 · Prepare an isolated classroom](../../final-state/README.md)

@@ -18,6 +18,8 @@ git rev-parse HEAD
 b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94
 ```
 
+与 Python 示例的提交必须一致。
+
 ```bash
 echo "$WORKSHOP_STACK"
 ```
@@ -27,6 +29,8 @@ echo "$WORKSHOP_STACK"
 ```text
 nodejs
 ```
+
+应为 nodejs。
 
 ```bash
 node hello.js
@@ -38,6 +42,16 @@ node hello.js
 Workshop Node.js: 42
 ```
 
+同为 42，执行命令已变。
+
+![devfilePath → devfiles/nodejs.yaml](../../../visuals/screens/stack.png)
+
+实机局部 · devfilePath → devfiles/nodejs.yaml
+
+**课件第 14 页 · 换一份定义，核对三项结果**
+
+![换一份定义，核对三项结果](../../../visuals/slides/zh/14.jpg)
+
 ## 成功标志
 
 同一 HEAD 选中 nodejs，输出 Workshop Node.js: 42。比较容器 env 与命令 commandLine。
@@ -46,4 +60,4 @@ Workshop Node.js: 42
 
 检查文件大小写和相对路径，再新建工作区。
 
-[比较启动链接](../01-compare-launch-links/README.zh-CN.md) · [验证参数覆盖](../03-inspect-overrides/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← 2.1 · 比较启动链接](../01-compare-launch-links/README.zh-CN.md) · [→ 2.3 · 验证参数覆盖](../03-inspect-overrides/README.zh-CN.md)

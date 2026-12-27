@@ -55,9 +55,31 @@ with sync_playwright() as pw:
     p.goto((root/('lab-05-storage-lifecycle-'+lang+'.html')).as_uri())
     p.click('aside .current summary');assert not p.locator('.steps').is_visible()
     p.click('aside .current summary');p.locator('.steps a').nth(1).click()
-    p.locator('article img').click();assert p.locator('dialog').is_visible()
+    p.locator('article img').first.click();assert p.locator('dialog').is_visible()
     p.keyboard.press('Escape')
     p.fill('#search','settlement');assert p.locator('#hits a').count()>0
     print(lang,'10 URL presets, copy, negative cases, accordion, image zoom and search passed')
  assert not errors,errors
+ b.close()
+# Reopen the extracted customer kit without any network access.
+with sync_playwright() as pw:
+ b=pw.chromium.launch()
+ p=b.new_page(offline=True,viewport={'width':1440,'height':900})
+ for lang in ['en','zh']:
+    for part,n in [('keycloak','00'),('orders','07'),('opencode','08'),('openshell','08')]:
+        f=root/('integrations-'+part+'-'+lang+'.html')
+        p.goto(f.as_uri())
+        assert p.locator('aside .current summary').inner_text().startswith(n)
+        assert p.locator('aside .current a[aria-current=page]').count()==1
+        assert p.locator('.next a').count()==2
+        assert p.locator('header a').last.get_attribute('href')=='integrations-'+part+'-'+('en' if lang=='zh' else 'zh')+'.html'
+    p.goto(next(root.glob('lab-03-*-05-default-editor-extensions-'+lang+'.html')).as_uri())
+    for cat in ['screens','slides']:
+        picture=p.locator('article img[src*="/'+cat+'/"]').first
+        picture.click()
+        p.locator('dialog[open] img').wait_for(timeout=4000)
+        assert p.locator('dialog img').get_attribute('src').endswith(picture.get_attribute('src'))
+        p.keyboard.press('Escape')
+    assert not p.locator('video,a[href$=".mp4"],a[href$=".webm"]').count()
+    print(lang,'integration routes, language switch, slide and screenshot enlargement OK')
  b.close()

@@ -9,15 +9,7 @@
 - 比较平台与个人项目的 lab5-client-files、lab5-client-env、lab5-agent-release，再验证实际下载。
 - B 为 team-owned。Raw 为 enterprise-template，生成 .lab5-template-verified。默认组件不会替换整份 Devfile。
 
-## 历史观察 · 仅 V7
-
-构建结果与工具容器哈希一致，三种软件下载均为 200。
-
-## V8 实测
-
-企业镜像运行哈希与构建结果相同，三个包管理器空缓存下载成功。团队镜像保留。未验证 Copilot 登录。
-
-[让新工作区自动获得两个扩展](../steps/05-default-editor-extensions/README.zh-CN.md) · 管理员统一提供两个 VSIX。新用户无需点 Install，输入 dsorder 展开订单，改正无效币种。
+- 两个全新账号各自收到 12 个指定版本，六个直接成员齐全。核对断点、错误与修复。选修的两个自制扩展另用独立配置。
 
 [JSON](expected.json)
 

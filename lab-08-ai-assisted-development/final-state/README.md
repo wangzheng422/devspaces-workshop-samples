@@ -8,14 +8,6 @@
 - Both checks have no changes. A refused request cannot roll back an earlier accepted change.
 - Only the exact tutorial rounding fix is accepted. Altering the test file must trigger rejection. Run the independent TaskRun only after review.
 
-## Historical observation · V7 only
-
-The live candidate matched a reviewed file. A separate write was refused. CI passed five tests.
-
-## V8 Measured results
-
-A live assistant read files and proposed a patch. Four files stayed unchanged on rejection. The independent TaskRun passed five tests. Only selected files entered a separate sandbox.
-
 [JSON](expected.json)
 
 ## Restore

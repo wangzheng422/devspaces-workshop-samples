@@ -11,27 +11,52 @@ Run with nbclient in the workspace terminal, then open the saved result in the w
 Use the lab directory in your workshop checkout. Run the script first. Then open orders.ipynb with an approved Python 3 kernel and run its cell.
 
 ```bash
-cd lab-06-python-notebook
-python3 reconcile.py
+cd lab-06-python-notebook && python3 reconcile.py
 ```
 
-**Example output · V8 excerpt**
+**Example output**
 
 ```text
 {"DS-07": "130.01", "DS-07-R": "-130.01"}
 ```
 
+Check signs and cents.
+
 ```bash
-python3.11 -m venv /tmp/nb-env
-source /tmp/nb-env/bin/activate
+python3.11 -m venv /tmp/nb-env && source /tmp/nb-env/bin/activate
+```
+
+**Example output**
+
+```text
+(no output on success)
+```
+
+Use a fresh dedicated environment.
+
+```bash
+python -c "import sys; print(sys.prefix)"
+```
+
+**Example output**
+
+```text
+/tmp/nb-env
+```
+
+Install only in that environment.
+
+```bash
 python -m pip install nbclient==0.11.0 ipykernel==7.4.0
 ```
 
-**Example output · illustrative excerpt**
+**Example output**
 
 ```text
 Successfully installed ipykernel-7.4.0 nbclient-0.11.0
 ```
+
+Check both versions.
 
 An existing setup may print Requirement already satisfied.
 
@@ -60,6 +85,14 @@ orders-executed.ipynb
 
 The kernel saves its output in this file. Open it to verify both amounts.
 
+![Tools container → nbclient → orders-executed.ipynb](../../../visuals/screens/notebook.png)
+
+System detail · Tools container → nbclient → orders-executed.ipynb
+
+**Slide 53 · Run the calculation in a workspace kernel**
+
+![Run the calculation in a workspace kernel](../../../visuals/slides/en/53.jpg)
+
 ## Expected result
 
 Both paths report DS-07 130.01 and DS-07-R -130.01. No binary floating point rounding.
@@ -68,4 +101,4 @@ Both paths report DS-07 130.01 and DS-07-R -130.01. No binary floating point rou
 
 Do not approve unknown extension publishers. Keep the terminal path when a kernel is unavailable.
 
-[Compare the two calculations](../02-compare-results/README.md) · [Final state](../../final-state/README.md)
+[← Lab 06 · Reconcile in Python](../../README.md) · [→ 6.2 · Compare the two calculations](../02-compare-results/README.md)

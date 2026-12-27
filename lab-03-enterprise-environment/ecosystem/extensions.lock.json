@@ -1,0 +1,123 @@
+[
+  {
+    "id": "KevinRose.vsc-python-indent",
+    "version": "1.21.0",
+    "engine": "^1.93.0",
+    "sha256": "95e8630b285ec4d6edaffc8d0a9162242bff4c414d80e320881364e458294648",
+    "url": "https://open-vsx.org/api/KevinRose/vsc-python-indent/1.21.0/file/KevinRose.vsc-python-indent-1.21.0.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "batisteo.vscode-django",
+    "version": "1.8.0",
+    "engine": "^1.49.0",
+    "sha256": "535301354656a0c5a5e94d39f2b854285a9999cc0c171b71a087d66d35b938e9",
+    "url": "https://open-vsx.org/api/batisteo/vscode-django/1.8.0/file/batisteo.vscode-django-1.8.0.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "christian-kohler.npm-intellisense",
+    "version": "1.4.5",
+    "engine": "^1.0.0",
+    "sha256": "962b851a7cafbd51f34afeb4a0b91e985caff3947e46218a12b448533d8f60ab",
+    "url": "https://open-vsx.org/api/christian-kohler/npm-intellisense/1.4.5/file/christian-kohler.npm-intellisense-1.4.5.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "dbaeumer.vscode-eslint",
+    "version": "3.0.34",
+    "engine": "^1.90.0",
+    "sha256": "ca5334d46f6a39079e751ef4601bfc9f86bc3a46483e87291ec609239d161308",
+    "url": "https://open-vsx.org/api/dbaeumer/vscode-eslint/3.0.34/file/dbaeumer.vscode-eslint-3.0.34.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "donjayamanne.python-environment-manager",
+    "version": "1.2.7",
+    "engine": "^1.82.0",
+    "sha256": "3d33543b9fb99078a397dd672b974f6fb21e5d36e70c0259d6a2905f69eaff8a",
+    "url": "https://open-vsx.org/api/donjayamanne/python-environment-manager/1.2.7/file/donjayamanne.python-environment-manager-1.2.7.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "donjayamanne.python-extension-pack",
+    "version": "1.7.0",
+    "engine": "^1.62.0",
+    "sha256": "9ed9c576e9da14164a8dc2a9d49a3d112957490ecad02f9e9b968e8b846f6028",
+    "url": "https://open-vsx.org/api/donjayamanne/python-extension-pack/1.7.0/file/donjayamanne.python-extension-pack-1.7.0.vsix",
+    "dependencies": [],
+    "members": [
+      "njpwerner.autodocstring",
+      "ms-python.python",
+      "wholroyd.jinja",
+      "batisteo.vscode-django",
+      "KevinRose.vsc-python-indent",
+      "donjayamanne.python-environment-manager"
+    ]
+  },
+  {
+    "id": "esbenp.prettier-vscode",
+    "version": "12.4.0",
+    "engine": "^1.101.0",
+    "sha256": "fb730ea4306d09cdc0a3aaa9e9baae28058cc97a4fbfce8b056b377a0639a9fe",
+    "url": "https://open-vsx.org/api/esbenp/prettier-vscode/12.4.0/file/esbenp.prettier-vscode-12.4.0.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "ms-python.debugpy",
+    "version": "2026.6.0",
+    "engine": "^1.92.0",
+    "sha256": "a5b8169877cbc836b997d7066e8dac164484c976df1c76cd6c0b0ef66a0163a2",
+    "url": "https://open-vsx.org/api/ms-python/debugpy/2026.6.0/file/ms-python.debugpy-2026.6.0.vsix",
+    "dependencies": [
+      "ms-python.python"
+    ],
+    "members": []
+  },
+  {
+    "id": "ms-python.python",
+    "version": "2026.14.0",
+    "engine": "^1.95.0",
+    "sha256": "ab95ae47f4ad9e0afac45c49195446a48b4239121f7ce44c8809ae1915203a6e",
+    "url": "https://open-vsx.org/api/ms-python/python/2026.14.0/file/ms-python.python-2026.14.0.vsix",
+    "dependencies": [],
+    "members": [
+      "ms-python.vscode-pylance",
+      "ms-python.debugpy",
+      "ms-python.vscode-python-envs"
+    ]
+  },
+  {
+    "id": "ms-python.vscode-python-envs",
+    "version": "1.46.0",
+    "engine": "^1.110.0-20260204",
+    "sha256": "7cae39a506efff88c4e6182ce97cc11f2d8deb510affb78cfdcb304c627cec91",
+    "url": "https://open-vsx.org/api/ms-python/vscode-python-envs/1.46.0/file/ms-python.vscode-python-envs-1.46.0.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "njpwerner.autodocstring",
+    "version": "0.6.1",
+    "engine": "^1.53.0",
+    "sha256": "a1cb8037f193638d5e8204f5698109af4be039fd63621b678984249e59036114",
+    "url": "https://open-vsx.org/api/njpwerner/autodocstring/0.6.1/file/njpwerner.autodocstring-0.6.1.vsix",
+    "dependencies": [],
+    "members": []
+  },
+  {
+    "id": "wholroyd.jinja",
+    "version": "0.0.10",
+    "engine": "^1.75.0",
+    "sha256": "5d1e23dcec6c3c6dba86a1b41d41b4399f24d8d1d360a714d49f0dd844d925d5",
+    "url": "https://open-vsx.org/api/wholroyd/jinja/0.0.10/file/wholroyd.jinja-0.0.10.vsix",
+    "dependencies": [],
+    "members": []
+  }
+]

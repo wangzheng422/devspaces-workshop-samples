@@ -12,7 +12,7 @@
 oc get adminnetworkpolicy
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
 NAME                       AGE
@@ -24,24 +24,18 @@ ds07-block-synthetic-api   2m
 oc get ns -L ds07-team
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
 NAME              STATUS   AGE   DS07-TEAM
-lab07-devspaces   Active   12m   b
+lab07-devspaces   Active   12m   <none>
 ```
 
-**V8 连通性实测 · 按 A、B、A 顺序，使用同一个 Pod**
+在前一步的订单接口检查中核对同一 Pod 的三次结果。
 
-```text
-ok
-ok
-Allowed DS-07 130.01
-ok
-B blocked, curl 28
-ok
-Allowed DS-07 130.01
-```
+**课件第 58 页 · 转组后，用同一个客户端重试**
+
+![转组后，用同一个客户端重试](../../../visuals/slides/zh/58.jpg)
 
 ## 成功标志
 
@@ -51,4 +45,4 @@ Allowed DS-07 130.01
 
 超时本身不能证明隔离。核对客户端、DNS、后端健康和规则状态。
 
-[区分身份和授权](../01-differentiate-identity-and-permissions/README.zh-CN.md) · [检查存储预算](../03-check-the-storage-budget/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← 7.1a · 准备订单服务与对照](../../../integrations/orders/README.zh-CN.md) · [→ 7.3 · 检查存储预算](../03-check-the-storage-budget/README.zh-CN.md)

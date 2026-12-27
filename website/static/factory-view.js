@@ -25,7 +25,7 @@
  function update(){
   section.replaceChildren()
   const preset=$('preset').value
-  const variant=$('version').value
+  const variant='3.32.1'
   const href=$('url').textContent
   if(!preset||!href){
     add('p',tr('自定义地址请在目标环境核对对象，没有实测结论。','Verify the resulting object for a custom link. No recorded result applies.'))
@@ -49,15 +49,15 @@
   }
   const switcher=add('button',tr('改用对照预设','Load comparison preset')+' · '+pair)
   switcher.onclick=()=>{$('preset').value=pair;$('preset').dispatchEvent(new Event('change'));$('url').scrollIntoView({block:'center'})}
-  const record=results[variant]?.[preset]
+  const record=results[preset]
   add('h3',variant+' · '+tr('验证状态','Verification'))
-  add('p',record?record[zh?'zh':'en']:tr('待实测。此版本没有对应的运行记录。','Pending. No matching runtime observation on this version.'),record?'ok':'warn')
+  add('p',record?record[zh?'zh':'en']:tr('参数示例。请核对当前服务是否支持，再检查生成的工作区对象。','Example only. Verify support on your service and inspect the resulting workspace.'),record?'ok':'warn')
   add('h3',tr('核对命令或期望值','Checks or expected values'))
   add('pre',tests[preset].join('\n'))
   const link={'python':'python','python-new':'python',remotes:'python',nodejs:'nodejs',resources:'base','resources-base':'base',opencode:'base',temporary:'base',default:'base'}[preset]
   if(link)add('a',tr('查看固定提交的 Devfile','Inspect the pinned Devfile')).href='factory/pinned-'+link+'-devfile.yaml'
  }
- for(const id of ['version','preset','new','path','source','host','storage','kind','reset']){
+ for(const id of ['preset','new','path','source','host','storage','kind','reset']){
   for(const type of ['change','input','click'])$(id).addEventListener(type,()=>queueMicrotask(update))
  }
  update()

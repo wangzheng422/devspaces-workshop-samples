@@ -12,9 +12,9 @@
 
 ## 按顺序操作
 
-1. [复算销售与退款](steps/01-recompute-both-amounts/README.zh-CN.md) — 两条路径均应得到 130.01 与 -130.01，使用十进制计算。
+- [6.1 · 复算销售与退款](steps/01-recompute-both-amounts/README.zh-CN.md) — 在工具容器运行 nbclient。编辑器展示执行后保存的文件。金额必须与 Java 预览一致。
 
-2. [核对两条计算路径](steps/02-compare-results/README.zh-CN.md) — 核对 Notebook 与 Java 预览的两笔金额。
+- [6.2 · 核对两条计算路径](steps/02-compare-results/README.zh-CN.md) — 对照销售和退款的符号及分位，确认当前 Notebook 已保存结果。
 
 ## 配套文件
 

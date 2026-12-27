@@ -12,7 +12,7 @@ def pairs(path):
         assert '```' not in cmd+out and out.strip() and 'https://devs\n' not in out,path
         assert label==('示例输出' if 'zh-CN' in path.name else 'Example output'),path
         subprocess.run(['bash','-n'],input=cmd,text=True,check=True)
-    return [(c,o) for c,_,o in snippets]
+    return [(c,o.replace('（正常静默）','(no output on success)')) for c,_,o in snippets]
 count=0
 for p in pages:
     en=pairs(p);zh=pairs(p.with_name('README.zh-CN.md'))

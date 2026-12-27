@@ -8,6 +8,14 @@ Developer and instructor
 
 Open the URL builder. Replace the service host. Choose python, then compare python-new. Stop the current entry before requesting another if the account allows one active workspace.
 
+![Factory URL builder → python → python-new](../../../visuals/screens/options-en.png)
+
+System detail · Factory URL builder → python → python-new
+
+**Slide 12 · Choose the right entry point**
+
+![Choose the right entry point](../../../visuals/slides/en/12.jpg)
+
 ```bash
 git rev-parse HEAD
 ```
@@ -17,6 +25,8 @@ git rev-parse HEAD
 ```text
 b8ad12d11b1d49e40c1c3fa04a81ff1fa2615d94
 ```
+
+Keep this revision fixed for comparison.
 
 ```bash
 echo "$WORKSHOP_STACK"
@@ -28,6 +38,8 @@ echo "$WORKSHOP_STACK"
 python
 ```
 
+Expect python.
+
 ```bash
 python3 hello.py
 ```
@@ -38,32 +50,26 @@ python3 hello.py
 Workshop Python: 42
 ```
 
+Also check the stack variable and command.
+
 Use the presets with a pinned GitHub commit for this exercise. Check WORKSHOP_STACK=python and the command list. Seeing 42 alone only confirms the program runs.
 
-## Comparison with self-hosted Git
+For a private Git service, verify devfilePath resolution independently. Inspect the actual DevWorkspace if the stack variable or command is missing.
 
-Use a separate account. The 3.29.1 rehearsal with stacks.git used the root devfile.yaml. Ephemeral storage took effect but the Python variable and command were missing. Generate comparison links from the admin checkout.
+![Pinned revision → New workspace → Compare revision and UID](../../../visuals/screens/new.png)
 
-```bash
-base=$(oc -n openshift-devspaces get checluster devspaces -o jsonpath='{.status.cheURL}')
-gitbase=$(jq -er .origin .workshop/resources.json)
-url="${base%/}/#${gitbase}/stacks.git?devfilePath=python.yaml&storageType=ephemeral"
-printf '%s\n' "$url" "$url&new"
-```
+System detail · Pinned revision → New workspace → Compare revision and UID
 
-**Example output**
+**Slide 13 · Compare two workspace identities**
 
-```text
-https://devspaces.apps.ws.example.invalid/#https://order-git.apps.ws.example.invalid/stacks.git?devfilePath=python.yaml&storageType=ephemeral
-https://devspaces.apps.ws.example.invalid/#https://order-git.apps.ws.example.invalid/stacks.git?devfilePath=python.yaml&storageType=ephemeral&new
-```
+![Compare two workspace identities](../../../visuals/slides/en/13.jpg)
 
 ## Expected result
 
-The historical Python example prints Workshop Python: 42. Compare metadata.uid across launches. Select the original Open to resume it.
+The Python example prints Workshop Python: 42. Compare metadata.uid across launches. Select the original Open to resume it.
 
 ## If it fails
 
 An unflagged link can create a new entry. Check Stopped entries and the running quota.
 
-[Change the stack](../02-change-the-stack/README.md) · [Final state](../../final-state/README.md)
+[← Lab 02 · Build a launch link](../../README.md) · [→ 2.2 · Change the stack](../02-change-the-stack/README.md)

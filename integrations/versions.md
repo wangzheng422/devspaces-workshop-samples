@@ -1,6 +1,6 @@
 # Version evidence / 版本核对
 
-- [Dev Spaces lifecycle](https://access.redhat.com/support/policy/updates/openshift_operators) and [3.32.0 advisory](https://access.redhat.com/errata/RHSA-2026:114385). Use the Red Hat stable channel with the OCP 4.22 catalog. Validate the resolved DevWorkspace Operator separately. 3.29.1 and DWO 1.1.1 are earlier observations. 旧版仅用于历史对照，当前依赖以安装计划、CSV 和平台回读为准。
+- [Dev Spaces lifecycle](https://access.redhat.com/support/policy/updates/openshift_operators) and [3.32.0 advisory](https://access.redhat.com/errata/RHSA-2026:114385). Use the Red Hat stable channel with the OCP 4.22 catalog. Validate the resolved DevWorkspace Operator separately. Check the actual DWO version in the InstallPlan.
 - [OpenCode v2.6.7](https://github.com/anomalyco/opencode/releases/tag/v2.6.7) and the matching Linux x64 package. The fetch script verifies the archive. The setup script compares the executable SHA-256 before launching it. 使用批准的模型服务，核对工具调用回传以及审阅后的源码。
 - [OpenShell v0.1.14](https://github.com/ai-openshell/openshell/releases/tag/v0.1.14) paired with [Agent Sandbox v1.0.15](https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15). The Helm chart is built from the pinned upstream source archive. Verify the pinned gateway and supervisor manifests and compare the platform-selected image IDs. 新版本的上游发行包、Chart 和两个容器均需单独验证。
 - Upstream binaries are fetched from their publishers. Review their terms, organizational entitlements and registry access before assembling an offline mirror. 仓库不附带第三方二进制文件或商业镜像。

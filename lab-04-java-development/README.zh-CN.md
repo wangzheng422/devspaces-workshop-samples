@@ -10,11 +10,11 @@
 
 ## 按顺序操作
 
-1. [复现舍入错误](steps/01-reproduce-the-rounding-defect/README.zh-CN.md) — 预期两项失败。第一项销售和第三项退款都相差一分钱。
+- [4.1 · 复现舍入错误](steps/01-reproduce-the-rounding-defect/README.zh-CN.md) — 在原始提交运行脚本。销售和退款各失败一次，保留这两条断言。
 
-2. [修复并预览](steps/02-fix-and-preview/README.zh-CN.md) — 五项通过，Posted 为 130.01 和 -130.01。保留原始测试，Ctrl+C 结束服务。
+- [4.2 · 修复并预览](steps/02-fix-and-preview/README.zh-CN.md) — 在 Order.java 修改一行并保存。先合计，再舍入到分，正好一半时远离零。
 
-3. [用 Maven 复核](steps/03-repeat-with-maven/README.zh-CN.md) — JUnit 共五项，修复前两项失败，修复后全部通过。
+- [4.3 · 用 Maven 复核](steps/03-repeat-with-maven/README.zh-CN.md) — 进入教材的 Maven 子项目，使用获准的依赖源，比较修改前后的测试统计。
 
 ## 配套文件
 

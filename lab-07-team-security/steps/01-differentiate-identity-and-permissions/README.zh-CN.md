@@ -26,7 +26,7 @@ USER_A=lab07
 oc -n "$TEAM_B" auth can-i get configmap/handbook --as="$USER_A"
 ```
 
-**示例输出 · 预期失败**
+**示例输出**
 
 ```text
 no
@@ -48,7 +48,7 @@ https://api.ws.example.invalid:6443
 oc get ns -L workshop-scope
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
 NAME              STATUS   AGE   WORKSHOP-SCOPE
@@ -56,15 +56,10 @@ lab06-devspaces   Active   10m   <none>
 ```
 
 ```bash
-API_SERVER=https://api.ws.example.invalid:6443
-export API_SERVER TEAM_B USER_A
-test "$(oc whoami --show-server)" = "$API_SERVER" &&
-oc label ns "$TEAM_B" workshop-scope=exercise &&
-bash lab-07-team-security/permissions.sh &&
-oc label ns "$TEAM_B" workshop-scope-
+EXPECTED_API="$(oc whoami --show-server)" bash environment/classroom.sh roles
 ```
 
-**示例输出 · V8 实测节选**
+**示例输出 · 实测节选**
 
 ```text
 namespace/lab06-devspaces labeled
@@ -82,7 +77,13 @@ configmap "handbook" deleted from lab06-devspaces namespace
 namespace/lab06-devspaces unlabeled
 ```
 
+在核准的专用环境预先比对 API。撤销授权后必须重新发起读取。
+
 示例使用 lab06-devspaces 与 lab07。最后的 Forbidden 表示撤权成功。
+
+**课件第 56 页 · 登录与项目授权分开核对**
+
+![登录与项目授权分开核对](../../../visuals/slides/zh/56.jpg)
 
 ## 成功标志
 
@@ -92,4 +93,4 @@ namespace/lab06-devspaces unlabeled
 
 不能据此推断企业账号注销或已有连接立即断开。
 
-[隔离订单接口](../02-isolate-the-order-api/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← Lab 07 · 控制团队访问](../../README.zh-CN.md) · [→ 7.1a · 准备订单服务与对照](../../../integrations/orders/README.zh-CN.md)

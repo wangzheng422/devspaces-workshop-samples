@@ -10,5 +10,7 @@ test check:
 	@python3 tests/images.py
 	@python3 tests/candidate.py
 	@python3 tests/examples.py
+	@python3 tests/learner.py
+	@python3 tests/catalog.py
 	@python3 tests/installer.py
 	@python3 tests/check.py

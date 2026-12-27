@@ -10,11 +10,19 @@ If the old preview is running, click inside the terminal that started Java, pres
 
 In Order.java change only RoundingMode.DOWN to RoundingMode.HALF_UP. Save. In Explorer → Endpoints → Public hover over settlement (8080/https), then Open in a new tab.
 
+![Order.java → RoundingMode.HALF_UP → Ctrl+S](../../../visuals/screens/changed.png)
+
+System detail · Order.java → RoundingMode.HALF_UP → Ctrl+S
+
+**Slide 44 · Change only the rounding mode**
+
+![Change only the rounding mode](../../../visuals/slides/en/44.jpg)
+
 ```bash
 git diff -- Order.java
 ```
 
-**Example output · illustrative excerpt**
+**Example output**
 
 ```text
 @@ -4,6 +4,6 @@
@@ -27,11 +35,13 @@ git diff -- Order.java
  }
 ```
 
+Only one line in Order.java should change.
+
 ```bash
 bash test.sh
 ```
 
-**Example output · local run**
+**Example output**
 
 ```text
 PASS  129.99 + 0.015   expected 130.01   actual 130.01
@@ -40,12 +50,26 @@ PASS  -130 + -0.005   expected -130.01   actual -130.01
 PASS  0.005 + 0.005   expected 0.01   actual 0.01
 PASS  11.000 + 0   expected 11.00   actual 11.00
 ```
+
+Expect five passes.
+
+![Check that the diff only changes rounding.](../../../visuals/screens/diff.png)
+
+Check that the diff only changes rounding.
+
+![git diff → bash test.sh → git commit](../../../visuals/screens/green.png)
+
+System detail · git diff → bash test.sh → git commit
+
+**Slide 45 · Run the original five checks**
+
+![Run the original five checks](../../../visuals/slides/en/45.jpg)
 
 ```bash
 bash test.sh preview
 ```
 
-**Example output · illustrative excerpt**
+**Example output**
 
 ```text
 PASS  129.99 + 0.015   expected 130.01   actual 130.01
@@ -55,7 +79,25 @@ PASS  0.005 + 0.005   expected 0.01   actual 0.01
 PASS  11.000 + 0   expected 11.00   actual 11.00
 ```
 
+Leave the process running to inspect the page.
+
 After the five checks the server stays in the foreground without a startup banner. Keep the terminal open and check the 8080 preview.
+
+![Explorer → Endpoints → Public → settlement](../../../visuals/screens/endpoint.png)
+
+System detail · Explorer → Endpoints → Public → settlement
+
+**Slide 43 · Open the application endpoint**
+
+![Open the application endpoint](../../../visuals/slides/en/43.jpg)
+
+![bash test.sh preview → Endpoints → Posted](../../../visuals/screens/correct.png)
+
+System detail · bash test.sh preview → Endpoints → Posted
+
+**Slide 46 · Verify the running application**
+
+![Verify the running application](../../../visuals/slides/en/46.jpg)
 
 ## Expected result
 
@@ -65,4 +107,4 @@ All five pass. Posted values are 130.01 and -130.01. Leave the tests unchanged. 
 
 If the endpoint is absent check the Devfile endpoint, port, trust prompt and process.
 
-[Reproduce the rounding defect](../01-reproduce-the-rounding-defect/README.md) · [Repeat with Maven](../03-repeat-with-maven/README.md) · [Final state](../../final-state/README.md)
+[← 4.1 · Reproduce the rounding defect](../01-reproduce-the-rounding-defect/README.md) · [→ 4.3 · Repeat with Maven](../03-repeat-with-maven/README.md)

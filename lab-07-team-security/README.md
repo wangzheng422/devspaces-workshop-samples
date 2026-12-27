@@ -8,15 +8,15 @@ Use two synthetic users. Verify each project in Workspaces. An administrator che
 
 ![Where this lab runs](overview-en.svg)
 
-[Synthetic API](../integrations/orders/README.md)
-
 ## Follow the steps
 
-1. [Differentiate identity and permissions](steps/01-differentiate-identity-and-permissions/README.md) — Record no before a temporary binding, yes during and no after removal. Compare an actual read in all three stages.
+- [7.1 · Differentiate identity and permissions](steps/01-differentiate-identity-and-permissions/README.md) — Grant temporary read access to one object. After removing the binding, repeat the read and expect Forbidden.
 
-2. [Isolate the order API](steps/02-isolate-the-order-api/README.md) — Compare new requests A → B → A using the same pod. Orders succeed, time out and recover while packages stay reachable.
+- [7.1a · Prepare the order service and control](../integrations/orders/README.md) — Verify HTTPS using the trusted certificate chain. Then test from the team project.
 
-3. [Check the storage budget](steps/03-check-the-storage-budget/README.md) — Under the 30 GiB quota a 31 GiB request is rejected. No volume should be created.
+- [7.2 · Isolate the order API](steps/02-isolate-the-order-api/README.md) — Keep the same pod. Make new connections. Team B loses access to orders but retains package access.
+
+- [7.3 · Check the storage budget](steps/03-check-the-storage-budget/README.md) — Dry-run the oversized claim in the personal project. Check the reason for rejection. No volume is allocated.
 
 ## Files to inspect
 

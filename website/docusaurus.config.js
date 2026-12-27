@@ -8,6 +8,7 @@ module.exports={
   onBrokenLinks:'throw',
   markdown:{format:'md',hooks:{onBrokenMarkdownLinks:'throw'}},
   staticDirectories:['public'],
+  scripts:[{src:baseUrl+'classroom/zoom.js',defer:true}],
   presets:[['classic',{docs:{path:'lessons',routeBasePath:'/',sidebarPath:'./sidebars.js',showLastUpdateTime:false},blog:false,theme:{customCss:'./theme.css'}}]],
   themeConfig:{
     navbar:{title:'Dev Spaces Workshop',items:[

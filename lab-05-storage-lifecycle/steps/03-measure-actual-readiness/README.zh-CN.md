@@ -18,20 +18,24 @@ oc get pvc,pod -o custom-columns='NAME:.metadata.name,UID:.metadata.uid,PHASE:.s
 
 ```text
 NAME                                         UID                                    PHASE
-claim-devworkspace                           778129b9-a2f5-4621-9d85-a88f29bdd6ac   Bound
-workspacef2cf020b8041426c-7978c66d84-lxs8d   d8d15fcf-248c-42c4-b58e-aeb32591ae46   Running
+claim-devworkspace   3533778d-5da9-46f1-af37-495d2b294270   Bound
+workspacee6e357663abc40a5-66f78545c8-8j8cs   17412fbe-9bd4-4dc1-8800-221f0e537796   Running
 ```
+
+卷的 UID 不变，Pod 的 UID 应变化。
 
 ```bash
 oc get events --sort-by=.lastTimestamp
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
 LAST SEEN   TYPE      REASON                             OBJECT
-10s         Warning   VolumePermissionChangeInProgress   pod/workspacef2cf020b8041426c-7978c66d84-7hl7j
+10s         Warning   VolumePermissionChangeInProgress   pod/workspacee6e357663abc40a5-7978c66d84-7hl7j
 ```
+
+查找挂载和权限事件。
 
 这是另一轮重开时的事件。没有这条告警也可能正常。
 
@@ -45,7 +49,17 @@ oc -n openshift-devspaces get checluster devspaces -o jsonpath='{.spec.devEnviro
 1800
 ```
 
+字段单位为秒，关闭浏览器不等于停止。
+
 单位为秒，即 30 分钟。
+
+![Open → 查看源码 → 核对标记 → 应用预览](../../../visuals/screens/verify.png)
+
+实机局部 · Open → 查看源码 → 核对标记 → 应用预览
+
+**课件第 51 页 · 分开记录恢复的四个时间点**
+
+![分开记录恢复的四个时间点](../../../visuals/slides/zh/51.jpg)
 
 ## 成功标志
 
@@ -55,4 +69,4 @@ oc -n openshift-devspaces get checluster devspaces -o jsonpath='{.spec.devEnviro
 
 核对配额和存储类，验证闲停时关闭其他活跃会话。
 
-[停止并恢复](../02-stop-and-recover/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← 5.2 · 停止并恢复](../02-stop-and-recover/README.zh-CN.md) · [→ 最终状态 · Lab 05 · 恢复工作](../../final-state/README.zh-CN.md)

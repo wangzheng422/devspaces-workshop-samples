@@ -14,31 +14,41 @@ The [Red Hat 3.32 sizing example](https://docs.redhat.com/en/documentation/red_h
 python3 lab-09-capacity-planning/estimate.py --users 1
 ```
 
-**Example output · local run**
+**Example output**
 
 ```text
 Requests only: 2.38 CPU / 4.67 GiB
 ```
 
+Includes the platform and one seat.
+
 ```bash
 python3 lab-09-capacity-planning/estimate.py --users 10
 ```
 
-**Example output · local run**
+**Example output**
 
 ```text
 Requests only: 12.10 CPU / 25.48 GiB
 ```
 
+The ten seats share one platform.
+
 ```bash
 python3 lab-09-capacity-planning/estimate.py --users 10 --tools-m 500
 ```
 
-**Example output · local run**
+**Example output**
 
 ```text
 Requests only: 7.10 CPU / 25.48 GiB
 ```
+
+The lower request is a model. Measure throttling separately.
+
+**Slide 69 · Plan a pilot from observed requests**
+
+![Plan a pilot from observed requests](../../../visuals/slides/en/69.jpg)
 
 ## Expected result
 
@@ -48,4 +58,4 @@ Ten seats plus platform request 12.1 or 7.1 CPU and 25.48 GiB. Add OCP, storage,
 
 Check the actual tools and gateway requests. Never extrapolate from total viewers.
 
-[Measure one and ten](../02-measure-one-and-ten/README.md) · [Final state](../../final-state/README.md)
+[← Lab 09 · Size a pilot](../../README.md) · [→ 9.2 · Measure one and ten](../02-measure-one-and-ten/README.md)

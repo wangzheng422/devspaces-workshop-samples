@@ -55,7 +55,7 @@ function update(){
  if(!force.checked)explain('new ∅',t('允许复用匹配条目，比较 UID。','A matching workspace may be reused. Compare UIDs.'))
  const retired=u=>/(^|\.)(invalid|test|example|example\.(com|net|org))$/i.test(u.hostname)
  $('copy').disabled=false
- if(preset.value==='remotes'){$('problem').textContent=t('历史检出失败，仅供对照。','Historical checkout failure. Comparison only.');return}
+ if(preset.value==='remotes'){$('problem').textContent=t('多仓库示例仅供比较。请先核对远程仓库权限。','Compare only. Verify access to each remote first.');return}
  if(classroomHosts.length&&(h.host!==classroomHosts[0]||(s.hostname.endsWith('.'+classroomHosts[0].split('.').slice(3).join('.'))&&s.host!==classroomHosts[1]))){$('problem').textContent=t('请核对本次课堂的服务主机和 Git 主机。','Check the designated classroom service and Git host.');return}
  if([h,s].some(u=>u.hostname.split('.').includes('ds8-dbaf44f2'))){$('problem').textContent=t('课堂地址已退役，请换用自己的环境。','Retired classroom address. Use your own host.');return}
  if((retired(h)&&h.hostname!==classroomHosts[0])||(retired(s)&&s.hostname!==classroomHosts[1])){$('problem').textContent=t('示例或退役地址，仅供复制。替换为讲师授权的真实地址后才可打开。','Reserved or retired address. Copy only. Replace with instructor-approved URLs to open.');return}

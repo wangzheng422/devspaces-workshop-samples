@@ -11,27 +11,52 @@
 在教材副本的实验目录先运行脚本，再用获批 Python 3 内核运行 orders.ipynb。
 
 ```bash
-cd lab-06-python-notebook
-python3 reconcile.py
+cd lab-06-python-notebook && python3 reconcile.py
 ```
 
-**示例输出 · V8 实测节选**
+**示例输出**
 
 ```text
 {"DS-07": "130.01", "DS-07-R": "-130.01"}
 ```
 
+核对正负号与分位。
+
 ```bash
-python3.11 -m venv /tmp/nb-env
-source /tmp/nb-env/bin/activate
+python3.11 -m venv /tmp/nb-env && source /tmp/nb-env/bin/activate
+```
+
+**示例输出**
+
+```text
+（正常静默）
+```
+
+使用新建的专用虚拟环境。
+
+```bash
+python -c "import sys; print(sys.prefix)"
+```
+
+**示例输出**
+
+```text
+/tmp/nb-env
+```
+
+路径正确后安装依赖。
+
+```bash
 python -m pip install nbclient==0.11.0 ipykernel==7.4.0
 ```
 
-**示例输出 · 教学示例，节选**
+**示例输出**
 
 ```text
 Successfully installed ipykernel-7.4.0 nbclient-0.11.0
 ```
+
+核对两项版本。
 
 已安装时会看到 Requirement already satisfied。
 
@@ -60,6 +85,14 @@ orders-executed.ipynb
 
 内核结果保存在文件里，打开它核对两笔金额。
 
+![工具容器 → nbclient → orders-executed.ipynb](../../../visuals/screens/notebook.png)
+
+实机局部 · 工具容器 → nbclient → orders-executed.ipynb
+
+**课件第 53 页 · 在工作区里执行复算**
+
+![在工作区里执行复算](../../../visuals/slides/zh/53.jpg)
+
 ## 成功标志
 
 两条路径均应得到 130.01 与 -130.01，使用十进制计算。
@@ -68,4 +101,4 @@ orders-executed.ipynb
 
 不要信任未知扩展发布者。缺少内核时保留终端操作。
 
-[核对两条计算路径](../02-compare-results/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← Lab 06 · 用 Python 复算](../../README.zh-CN.md) · [→ 6.2 · 核对两条计算路径](../02-compare-results/README.zh-CN.md)

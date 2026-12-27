@@ -8,14 +8,6 @@
 - 核对 Red Hat stable 当前 Dev Spaces、安装计划内实际 DWO 版本和 Pipelines 1.25.0。每次批准后重新执行 make install，直到显示 A 和 B 仓库。
 - 平台为 Active，Git 提交匹配。分别记录浏览器和 Git 地址。
 
-## 历史观察 · 仅 V7
-
-OpenShift 4.22.22 · Dev Spaces 3.29.1 · DevWorkspace Operator 1.1.1 · Pipelines 1.25.0
-
-## V8 实测
-
-恢复后完成 10 项空白检查。Dev Spaces 3.29.1、DWO 1.1.1 和 Pipelines 1.25.0 均安装成功。先等控制器续约。
-
 [JSON](expected.json)
 
 ## 恢复

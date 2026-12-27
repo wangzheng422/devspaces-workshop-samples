@@ -10,11 +10,11 @@ In the IDE terminal at the root of an unchanged a.git checkout, run the original
 
 ## Follow the steps
 
-1. [Reproduce the rounding defect](steps/01-reproduce-the-rounding-defect/README.md) — Two failures are expected. The first sale and third refund each differ by a cent.
+- [4.1 · Reproduce the rounding defect](steps/01-reproduce-the-rounding-defect/README.md) — Run the original tests. The sale and refund should each fail once. Preserve both assertions.
 
-2. [Fix and preview](steps/02-fix-and-preview/README.md) — All five pass. Posted values are 130.01 and -130.01. Leave the tests unchanged. Stop the server with Ctrl+C.
+- [4.2 · Fix and preview](steps/02-fix-and-preview/README.md) — Save exactly one change in Order.java. Round the total to cents with ties away from zero.
 
-3. [Repeat with Maven](steps/03-repeat-with-maven/README.md) — JUnit reports five cases, two failures before the edit and none after it.
+- [4.3 · Repeat with Maven](steps/03-repeat-with-maven/README.md) — Use the separate Maven exercise and an approved artifact source. Compare the test summaries.
 
 ## Files to inspect
 

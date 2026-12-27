@@ -24,12 +24,18 @@ status checked
 sha256sum Order.java OrderTest.java
 ```
 
-**示例输出 · V8 实测节选**
+**示例输出 · 实测节选**
 
 ```text
 a9a372dd4885b8f6aa33c2c3d989313cc4aad9f62d53b229640aeca6eb2f08cd  Order.java
 e5e9302969ddf4ffd0a62d6bea34b0de51a80daca6fe9e04671bb57feb55ad8c  OrderTest.java
 ```
+
+保存原始哈希值供拒绝后比较。
+
+**课件第 61 页 · 给助手一份受限的订单副本**
+
+![给助手一份受限的订单副本](../../../visuals/slides/zh/61.jpg)
 
 ## 成功标志
 
@@ -39,4 +45,4 @@ e5e9302969ddf4ffd0a62d6bea34b0de51a80daca6fe9e04671bb57feb55ad8c  OrderTest.java
 
 若要求更多文件，先停止，明确指定两份允许的文件。
 
-[拒绝并核对](../02-reject-and-compare/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← Lab 08 · 审核 AI 修改](../../README.zh-CN.md) · [→ 8.1a · 用 OpenCode 提交候选](../../../integrations/opencode/README.zh-CN.md)

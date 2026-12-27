@@ -1,6 +1,8 @@
-# Optional isolated task
+# 8.4 · Verify in a separate sandbox (optional)
 
 [中文](README.zh-CN.md) · [Workshop](../../README.md) · [Lab 08](../../lab-08-ai-assisted-development/README.md)
+
+Skip directly to final state or use the control service from 7.1a and four reviewed files. The assistant stays in the workspace. Check the result returned from the separate task.
 
 Use the helper as lab administrator with upstream connectivity and a separate build project. Regular workspaces do not need this option. The assistant stays in the workspace. Only four reviewed files cross the boundary.
 
@@ -10,7 +12,7 @@ Controller → Gateway → Supervisor → Sandbox. Confirm that this isolated la
 bash integrations/openshell/fetch.sh
 ```
 
-**Example output · illustrative, check your own result**
+**Example output**
 
 ```text
 helm.tgz: OK
@@ -24,16 +26,28 @@ Complete the enterprise build and Lab 07 negative control. The PostgreSQL instan
 
 ```bash
 bash integrations/openshell/controls.sh sandbox-install
-bash integrations/openshell/controls.sh sandbox-attach
 ```
 
-**Example output · illustrative, check your own result**
+**Example output**
 
 ```text
 openshell 0.1.14
+```
+
+Check the CLI version.
+
+```bash
+bash integrations/openshell/controls.sh sandbox-attach
+```
+
+**Example output**
+
+```text
 No sandboxes found.
 Policy is valid (offline): ds07-policy.yaml
 ```
+
+Check connectivity and policy.
 
 The task uses a disposable emptyDir. Export the reviewed files before removing the Pod. The developer workspace keeps its own storage.
 
@@ -41,7 +55,7 @@ The task uses a disposable emptyDir. Export the reviewed files before removing t
 bash integrations/openshell/create-sandbox.sh ds07-task905
 ```
 
-**Example output · illustrative, check your own result**
+**Example output**
 
 ```text
 NAME          PHASE
@@ -54,7 +68,7 @@ Review the assistant proposal first. Check both network decisions, two initial f
 bash integrations/openshell/verify.sh
 ```
 
-**Example output · illustrative, check your own result**
+**Example output**
 
 ```text
 FAIL  129.99 + 0.015   expected 130.01   actual 130.00
@@ -65,6 +79,12 @@ DENIED negative-control.ds-workshop-lab5.svc.cluster.local
 
 Remove only your sandbox after checking its retained files. Review cleanup.sh before removing the gateway. The owner reviews any remaining controller and CRDs. Automatic delegation and whole-IDE hosting have not been verified.
 
+**Slide 66 · An optional sandbox for selected tasks**
+
+![An optional sandbox for selected tasks](../../visuals/slides/en/66.jpg)
+
 ## Source files
 
 [cleanup.sh](cleanup.sh) · [controls.sh](controls.sh) · [create-sandbox.sh](create-sandbox.sh) · [fetch.sh](fetch.sh) · [os-db.sh](os-db.sh) · [verify.sh](verify.sh)
+
+[← 8.3 · Verify outside the workspace](../../lab-08-ai-assisted-development/steps/03-verify-outside-the-workspace/README.md) · [→ Final state · Lab 08 · Review AI changes](../../lab-08-ai-assisted-development/final-state/README.md)

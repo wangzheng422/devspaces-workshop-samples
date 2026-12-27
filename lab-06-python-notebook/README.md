@@ -12,9 +12,9 @@ This lab uses S3-compatible object storage provided by RustFS.
 
 ## Follow the steps
 
-1. [Recompute both amounts](steps/01-recompute-both-amounts/README.md) — Both paths report DS-07 130.01 and DS-07-R -130.01. No binary floating point rounding.
+- [6.1 · Recompute both amounts](steps/01-recompute-both-amounts/README.md) — Execute with nbclient in the tools container. Open the saved result in the editor. Compare both values with the Java preview.
 
-2. [Compare the two calculations](steps/02-compare-results/README.md) — Compare both notebook amounts with the Java preview.
+- [6.2 · Compare the two calculations](steps/02-compare-results/README.md) — Check the sign and cents of each saved notebook result against the application.
 
 ## Files to inspect
 

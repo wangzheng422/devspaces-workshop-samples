@@ -1,0 +1,5 @@
+{
+  "python":{"en":"Check WORKSHOP_STACK=python and run python3 hello.py. Expect Workshop Python: 42. Open the existing entry if you need the same UID.","zh":"核对 WORKSHOP_STACK=python。执行 python3 hello.py，应看到 Workshop Python: 42。要保留原 UID，请用已有条目的 Open。"},
+  "python-new":{"en":"After stopping the original workspace, compare the new UID and the unchanged Git revision. Expect Workshop Python: 42.","zh":"先停止原工作区。新 UID 应不同，Git 提交应相同，输出应为 Workshop Python: 42。"},
+  "nodejs":{"en":"Check WORKSHOP_STACK=nodejs. Run node hello.js and look for Workshop Node.js: 42.","zh":"核对 WORKSHOP_STACK=nodejs。执行 node hello.js，应看到 Workshop Node.js: 42。"}
+}

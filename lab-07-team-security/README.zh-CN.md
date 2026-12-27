@@ -8,15 +8,15 @@
 
 ![本章在系统中的位置](overview-zh.svg)
 
-[合成接口](../integrations/orders/README.zh-CN.md)
-
 ## 按顺序操作
 
-1. [区分身份和授权](steps/01-differentiate-identity-and-permissions/README.zh-CN.md) — 记录临时授权前 no、授权时 yes、移除后 no。逐次对照实际读取。
+- [7.1 · 区分身份和授权](steps/01-differentiate-identity-and-permissions/README.zh-CN.md) — 临时绑定只允许读取指定对象。删除绑定后重新读取，预期 Forbidden。
 
-2. [隔离订单接口](steps/02-isolate-the-order-api/README.zh-CN.md) — 在同一个 Pod 比较 A → B → A 的新请求。订单成功、超时、恢复，包仓始终可用。
+- [7.1a · 准备订单服务与对照](../integrations/orders/README.zh-CN.md) — 用授信证书链检查 HTTPS 结果，再从团队项目发起请求。
 
-3. [检查存储预算](steps/03-check-the-storage-budget/README.zh-CN.md) — 30 GiB 配额下 31 GiB 申请被拒，不实际创建卷。
+- [7.2 · 隔离订单接口](steps/02-isolate-the-order-api/README.zh-CN.md) — 固定 Pod，每次新建连接。B 组不能访问订单服务，但依赖镜像服务仍可达。
+
+- [7.3 · 检查存储预算](steps/03-check-the-storage-budget/README.zh-CN.md) — 在个人项目预演超额卷请求，检查拒绝原因。不会创建新卷。
 
 ## 配套文件
 

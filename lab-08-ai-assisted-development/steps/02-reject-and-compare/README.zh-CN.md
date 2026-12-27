@@ -8,8 +8,27 @@
 
 在独立干净副本出现 Permission required 时选择 Reject，退出后核对真实文件。
 
+![Permission required → Reject → 核对文件](../../../visuals/screens/request.png)
+
+实机局部 · Permission required → Reject → 核对文件
+
+**课件第 63 页 · 拒绝请求，验证文件未变**
+
+![拒绝请求，验证文件未变](../../../visuals/slides/zh/63.jpg)
+
 ```bash
 git diff --exit-code HEAD -- Order.java OrderTest.java Preview.java test.sh
+```
+
+**示例输出**
+
+```text
+（正常静默）
+```
+
+立即读取退出码。
+
+```bash
 printf 'diff exit=%s\n' "$?"
 ```
 
@@ -18,6 +37,8 @@ printf 'diff exit=%s\n' "$?"
 ```text
 diff exit=0
 ```
+
+零表示这四份文件相对 HEAD 无变化。
 
 ```bash
 git status --short && echo 'status checked'
@@ -39,4 +60,4 @@ status checked
 
 客户端提示只约束当前工具，平台权限和网络策略仍要独立实施。
 
-[限定候选修改](../01-limit-a-proposed-change/README.zh-CN.md) · [在工作区外独立验证](../03-verify-outside-the-workspace/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← 8.1a · 用 OpenCode 提交候选](../../../integrations/opencode/README.zh-CN.md) · [→ 8.3 · 在工作区外独立验证](../03-verify-outside-the-workspace/README.zh-CN.md)

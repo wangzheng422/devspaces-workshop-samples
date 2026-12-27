@@ -10,15 +10,15 @@ After recording the plain Git baseline, review the registry prerequisite. The ad
 
 ## Follow the steps
 
-1. [Build and publish tools](steps/01-build-and-publish-tools/README.md) — Compare IMAGE_DIGEST with the tag and CheCluster.spec.devEnvironments.defaultComponents[0].container.image. External image mode skips the build.
+- [3.1 · Build and publish tools](steps/01-build-and-publish-tools/README.md) — Import run.yaml into the build project. Inspect the pipeline, base and output targets. Match the platform-specific manifest to the base index.
 
-2. [Authorize the tools image](steps/02-authorize-the-tools-image/README.md) — Open the original entry again if it stopped. Compare the tools image SHA-256 with the build output, then check copilot --version.
+- [3.2 · Authorize the tools image](steps/02-authorize-the-tools-image/README.md) — Use the same repository with a new account. Compare commit and image. The CLI version verifies installation only.
 
-3. [Check shared settings](steps/03-check-shared-settings/README.md) — Compare lab5-client-files, lab5-client-env and lab5-agent-release in openshift-devspaces and the user project. Then verify actual package downloads.
+- [3.3 · Check shared settings](steps/03-check-shared-settings/README.md) — Inspect mounted files and variables. Use clean caches for all three synthetic package downloads.
 
-4. [Check repository exceptions](steps/04-check-repository-exceptions/README.md) — B shows team-owned. Raw shows enterprise-template and writes .lab5-template-verified. Default components do not replace a complete Devfile.
+- [3.4 · Check repository exceptions](steps/04-check-repository-exceptions/README.md) — A team image can coexist with shared files. Choosing a raw template explicitly does not replace every project’s Devfile.
 
-5. [Give new workspaces two default extensions](steps/05-default-editor-extensions/README.md) — Distribute two VSIX files centrally. New users expand dsorder and correct an invalid currency without clicking Install.
+- [3.5 · Install developer tools and provision a team](steps/05-default-editor-extensions/README.md) — Remove this member only in a disposable account. Reinstall and check that the same profile returns to 6/6.
 
 ## Files to inspect
 
@@ -36,3 +36,14 @@ After recording the plain Git baseline, review the registry prerequisite. The ad
 - [image/reader.yaml](image/reader.yaml)
 
 [Compare the final state](final-state/README.md)
+
+## Editor package inputs
+
+- [Containerfile.inc](ecosystem/Containerfile.inc)
+- [catalog.py](ecosystem/catalog.py)
+- [check.py](ecosystem/check.py)
+- [config.py](ecosystem/config.py)
+- [extensions.lock.json](ecosystem/extensions.lock.json)
+- [fetch.py](ecosystem/fetch.py)
+- [members.py](ecosystem/members.py)
+- [restricted.yaml](ecosystem/restricted.yaml)

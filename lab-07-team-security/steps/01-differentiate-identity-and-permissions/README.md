@@ -26,7 +26,7 @@ USER_A=lab07
 oc -n "$TEAM_B" auth can-i get configmap/handbook --as="$USER_A"
 ```
 
-**Example output · expected failure**
+**Example output**
 
 ```text
 no
@@ -48,7 +48,7 @@ https://api.ws.example.invalid:6443
 oc get ns -L workshop-scope
 ```
 
-**Example output · illustrative excerpt**
+**Example output**
 
 ```text
 NAME              STATUS   AGE   WORKSHOP-SCOPE
@@ -56,15 +56,10 @@ lab06-devspaces   Active   10m   <none>
 ```
 
 ```bash
-API_SERVER=https://api.ws.example.invalid:6443
-export API_SERVER TEAM_B USER_A
-test "$(oc whoami --show-server)" = "$API_SERVER" &&
-oc label ns "$TEAM_B" workshop-scope=exercise &&
-bash lab-07-team-security/permissions.sh &&
-oc label ns "$TEAM_B" workshop-scope-
+EXPECTED_API="$(oc whoami --show-server)" bash environment/classroom.sh roles
 ```
 
-**Example output · V8 excerpt**
+**Example output · observed excerpt**
 
 ```text
 namespace/lab06-devspaces labeled
@@ -82,7 +77,13 @@ configmap "handbook" deleted from lab06-devspaces namespace
 namespace/lab06-devspaces unlabeled
 ```
 
-This run used lab06-devspaces and lab07. The final Forbidden confirms revocation.
+Compare the API with the assigned lab first. Read again after revocation.
+
+Use the assigned example accounts lab06-devspaces and lab07. The final Forbidden confirms revocation.
+
+**Slide 56 · Check project permissions separately**
+
+![Check project permissions separately](../../../visuals/slides/en/56.jpg)
 
 ## Expected result
 
@@ -92,4 +93,4 @@ Record no before a temporary binding, yes during and no after removal. Compare a
 
 This does not prove enterprise account revocation or existing session termination.
 
-[Isolate the order API](../02-isolate-the-order-api/README.md) · [Final state](../../final-state/README.md)
+[← Lab 07 · Control team access](../../README.md) · [→ 7.1a · Prepare the order service and control](../../../integrations/orders/README.md)

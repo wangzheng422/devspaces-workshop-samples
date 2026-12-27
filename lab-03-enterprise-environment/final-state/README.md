@@ -9,15 +9,7 @@
 - Compare lab5-client-files, lab5-client-env and lab5-agent-release in openshift-devspaces and the user project. Then verify actual package downloads.
 - B shows team-owned. Raw shows enterprise-template and writes .lab5-template-verified. Default components do not replace a complete Devfile.
 
-## Historical observation · V7 only
-
-The build output and tools imageID matched. Three package downloads returned 200.
-
-## V8 Measured results
-
-The running image matched the build. All three package clients fetched from clean caches. The team image was retained. Copilot sign-in remains untested.
-
-[Give new workspaces two default extensions](../steps/05-default-editor-extensions/README.md) · Distribute two VSIX files centrally. New users expand dsorder and correct an invalid currency without clicking Install.
+- Two new accounts each received 12 pinned extensions. Verify six direct members, breakpoint, diagnostic and fix. Use a separate configuration for the two optional custom extensions.
 
 [JSON](expected.json)
 

@@ -26,6 +26,10 @@ PYTHON
 PASS 130.01 -130.01
 ```
 
+**课件第 54 页 · 把复算结果与浏览器预览逐笔比较**
+
+![把复算结果与浏览器预览逐笔比较](../../../visuals/slides/zh/54.jpg)
+
 ## 成功标志
 
 核对 Notebook 与 Java 预览的两笔金额。
@@ -34,4 +38,4 @@ PASS 130.01 -130.01
 
 确认运行的是当前目录的订单文件，重新执行上一步。
 
-[复算销售与退款](../01-recompute-both-amounts/README.zh-CN.md) · [最终状态](../../final-state/README.zh-CN.md)
+[← 6.1 · 复算销售与退款](../01-recompute-both-amounts/README.zh-CN.md) · [→ 最终状态 · Lab 06 · 用 Python 复算](../../final-state/README.zh-CN.md)

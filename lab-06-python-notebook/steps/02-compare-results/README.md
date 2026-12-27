@@ -26,6 +26,10 @@ PYTHON
 PASS 130.01 -130.01
 ```
 
+**Slide 54 · Compare the notebook with the application**
+
+![Compare the notebook with the application](../../../visuals/slides/en/54.jpg)
+
 ## Expected result
 
 Compare both notebook amounts with the Java preview.
@@ -34,4 +38,4 @@ Compare both notebook amounts with the Java preview.
 
 Check the current directory and repeat the notebook execution.
 
-[Recompute both amounts](../01-recompute-both-amounts/README.md) · [Final state](../../final-state/README.md)
+[← 6.1 · Recompute both amounts](../01-recompute-both-amounts/README.md) · [→ Final state · Lab 06 · Reconcile in Python](../../final-state/README.md)

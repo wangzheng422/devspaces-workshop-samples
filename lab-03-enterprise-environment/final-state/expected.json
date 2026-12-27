@@ -5,10 +5,6 @@
     "Open the original entry again if it stopped. Compare the tools image SHA-256 with the build output, then check copilot --version.",
     "Compare lab5-client-files, lab5-client-env and lab5-agent-release in openshift-devspaces and the user project. Then verify actual package downloads.",
     "B shows team-owned. Raw shows enterprise-template and writes .lab5-template-verified. Default components do not replace a complete Devfile.",
-    "Two fresh identities receive workshop-lab.order-snippets and workshop-lab.order-schema 1.0.0. Verify dsorder and the XYZ to HKD correction."
-  ],
-  "observed_v8": {
-    "zh": "企业镜像运行哈希与构建结果相同，三个包管理器空缓存下载成功。团队镜像保留。未验证 Copilot 登录。",
-    "en": "The running image matched the build. All three package clients fetched from clean caches. The team image was retained. Copilot sign-in remains untested."
-  }
+    "Two new accounts each received 12 pinned extensions. Verify six direct members, breakpoint, diagnostic and fix. Use a separate configuration for the two optional custom extensions."
+  ]
 }

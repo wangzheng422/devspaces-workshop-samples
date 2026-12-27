@@ -10,9 +10,9 @@ Sign in with your assigned account. Select Create Workspace → Git repo URL. Pa
 
 ## Follow the steps
 
-1. [Import a repository](steps/01-import-a-repository/README.md) — In Explorer open Order.java. Read RoundingMode.DOWN and compare HEAD with the instructor’s recorded commit.
+- [1.1 · Import a repository](steps/01-import-a-repository/README.md) — Paste the HTTPS address of a.git on first import. Check the source, click Create & Open, then Continue.
 
-2. [Resume the original entry](steps/02-resume-the-original-entry/README.md) — Record installed tools. The baseline may lack Copilot. Reopening does not apply a new default image.
+- [1.2 · Resume the original entry](steps/02-resume-the-original-entry/README.md) — Match the user and name. Open the original entry to keep its UID.
 
 ## Files to inspect
 

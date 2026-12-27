@@ -10,9 +10,9 @@
 
 ## 按顺序操作
 
-1. [导入仓库](steps/01-import-a-repository/README.zh-CN.md) — 在 Explorer 打开 Order.java，确认 RoundingMode.DOWN 和讲师记录的提交。
+- [1.1 · 导入仓库](steps/01-import-a-repository/README.zh-CN.md) — 首次导入填 a.git 的 HTTPS 地址。确认来源，点击 Create & Open，再点 Continue。
 
-2. [继续原工作区](steps/02-resume-the-original-entry/README.zh-CN.md) — 记录工具，基线可能没有 Copilot。重新打开已有工作区不能证明新默认镜像生效。
+- [1.2 · 继续原工作区](steps/02-resume-the-original-entry/README.zh-CN.md) — 先核对名称和用户。原条目保留自己的 UID。
 
 ## 配套文件
 

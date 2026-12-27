@@ -10,11 +10,11 @@ Use a personal persistent workspace. Write a unique marker in the project and sa
 
 ## Follow the steps
 
-1. [Preserve the work](steps/01-preserve-the-work/README.md) — Record workspace name, DevWorkspace UID, PVC UID and pod UID from the project.
+- [5.1 · Preserve the work](steps/01-preserve-the-work/README.md) — Save a marker. Store its hash outside the workspace. Record the workspace, pod and claim UIDs.
 
-2. [Stop and recover](steps/02-stop-and-recover/README.md) — Compare the hash for persistence. On ephemeral storage record actual presence or absence instead of assuming the result.
+- [5.2 · Stop and recover](steps/02-stop-and-recover/README.md) — In the original row select Stop Workspace. Confirm Stopped and check that the claim still exists.
 
-3. [Measure actual readiness](steps/03-measure-actual-readiness/README.md) — Record the timestamps. A retained 10 GiB claim still uses storage after CPU requests disappear.
+- [5.3 · Measure actual readiness](steps/03-measure-actual-readiness/README.md) — Open the original entry and compare the checksum. If the pod remains in Init, inspect volume ownership events.
 
 ## Files to inspect
 

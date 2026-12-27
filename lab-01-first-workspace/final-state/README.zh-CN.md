@@ -7,14 +7,6 @@
 - 在 Explorer 打开 Order.java，确认 RoundingMode.DOWN 和讲师记录的提交。
 - 记录工具，基线可能没有 Copilot。重新打开已有工作区不能证明新默认镜像生效。
 
-## 历史观察 · 仅 V7
-
-普通 Git 仓库已在 IDE 打开。
-
-## V8 实测
-
-普通仓库使用默认 UDI。一个额外录制账号在卷权限处理期间达到 600 秒超时，课堂前要逐席预热。
-
 [JSON](expected.json)
 
 ## 恢复

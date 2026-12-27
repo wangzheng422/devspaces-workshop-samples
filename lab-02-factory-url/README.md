@@ -10,11 +10,11 @@ Open the URL builder. Replace the service host. Choose python, then compare pyth
 
 ## Follow the steps
 
-1. [Compare launch links](steps/01-compare-launch-links/README.md) — The historical Python example prints Workshop Python: 42. Compare metadata.uid across launches. Select the original Open to resume it.
+- [2.1 · Compare launch links](steps/01-compare-launch-links/README.md) — The service origin is followed by /# and the Git source. A question mark starts options. An ampersand separates them. Use the instructor’s approved hosts.
 
-2. [Change the stack](steps/02-change-the-stack/README.md) — The same HEAD now selects nodejs and prints Workshop Node.js: 42. Compare components[].container.env and commands[].exec.commandLine.
+- [2.2 · Change the stack](steps/02-change-the-stack/README.md) — Both programs print 42. Check the stack variable and command to prove which Devfile was selected.
 
-3. [Inspect overrides](steps/03-inspect-overrides/README.md) — Check storage-type, actual limits and imageID. In earlier tests a 2000m and 4Gi definition became 2500m and 5Gi in tools.
+- [2.3 · Inspect overrides](steps/03-inspect-overrides/README.md) — Read storage-type and the tools container’s requests and limits. Push work before stopping ephemeral storage.
 
 ## Files to inspect
 

@@ -2,6 +2,7 @@
 from pathlib import Path
 import json,re,os,shutil,html,hashlib,tempfile,zipfile
 from markdown_it import MarkdownIt
+from course import steps
 from html.parser import HTMLParser
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -22,21 +23,23 @@ def put(file,text):
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(text)
 def allowed(f):
-    return f.is_file() and not f.is_symlink() and not {'target','__pycache__','.git','.workshop','node_modules','dist'}.intersection(f.parts) and f.suffix in {'.md','.xml','.csv','.js','.json','.ipynb','.sh','.py','.svg','.yaml','.in','.java','.tsv','.txt'} or (f.name=='Containerfile' and f.is_file() and not f.is_symlink())
+    return f.is_file() and not f.is_symlink() and not {'target','__pycache__','.git','.workshop','node_modules','dist'}.intersection(f.parts) and f.suffix in {'.md','.mjs','.inc','.xml','.csv','.js','.json','.ipynb','.sh','.py','.svg','.yaml','.in','.java','.tsv','.txt'} or (f.name=='Containerfile' and f.is_file() and not f.is_symlink())
 files=[f for d in labs+[root/'environment',root/'shared',root/'instructor',root/'integrations'] for f in d.rglob('*') if allowed(f)]
 files.extend([root/'README.md',root/'README.zh-CN.md',root/'Makefile',root/'environment/workshop.env.example'])
 for f in files:
     dest=out/f.relative_to(root)
     dest.parent.mkdir(exist_ok=True,parents=True)
     shutil.copyfile(f,dest)
-for name in ['site.js','site.css','factory.js','factory-view.js']:shutil.copy('website/static/'+name,out/name)
+for name in ['zoom.js','site.js','site.css','factory.js','factory-view.js']:shutil.copy('website/static/'+name,out/name)
 for p in Path('website/static/factory').iterdir():
     if p.name.startswith('pinned-') and p.suffix=='.yaml':put('factory/'+p.name,p.read_text())
-for p in labs:
-    with zipfile.ZipFile(out/(p.name+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
-        for f in files:
-            z.write(f,f.relative_to(root))
-        z.writestr('START-HERE.txt',p.name+'/README.md\n'+p.name+'/README.zh-CN.md\nIncludes companion labs for relative links. Use the full source archive for tests and site builds.\n')
+if (root/'visuals').exists():shutil.copytree(root/'visuals',out/'visuals')
+with zipfile.ZipFile(out/'exercise-files.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for f in files:
+        z.write(f,f.relative_to(root))
+    for f in (root/'visuals').rglob('*'):
+        if f.is_file() and f.suffix in ('.jpg','.png'):z.write(f,f.relative_to(root))
+    z.writestr('START-HERE.txt','README.md / README.zh-CN.md\nAll lab guides and images. Download the source release for test and build scripts.\n')
 def a(href,name,style=''):return f'<a href="{esc(href)}" class="{style}">{esc(name)}</a>'
 def route(p,l):
     n=p.relative_to(root)
@@ -70,14 +73,14 @@ def shell(fn,lang,subject,body,active=None,other=None):
         label=meta[j]['id']+'　'+meta[j]['title'][lang]
         if active!=j:nav+=a(route(p/'README.md',lang),label)
         else:
-            links=[a(route(p/'README.md',lang),t('本章概览','Overview'))]+[a(route(q,lang),title(q)) for q in sorted(p.glob('steps/*/'+t('README.zh-CN.md','README.md')))]+[a(route(p/'final-state/README.md',lang),t('最终状态','Final state'))]
+            links=[a(route(p/'README.md',lang),t('本章概览','Overview'))]+[a(route(q,lang),title(q)) for q in steps(p,t('README.zh-CN.md','README.md'))]+[a(route(p/'final-state/README.md',lang),t('最终状态','Final state'))]
             nav+='<details open class="current"><summary>'+esc(label)+'</summary><div class="steps">'+''.join(links)+'</div></details>'
     if other:language=a(other,t('English','中文'))
     else:language=a(home,t('首页','Home'))
     prev=a(home,t('实操首页','Workshop'))
     text=f'''<!doctype html><html lang="{t('zh','en')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>{esc(subject)} · Dev Spaces</title><link rel="stylesheet" href="site.css"></head>
 <body><header><strong>{prev} / Dev Spaces</strong><div>{a(factory,t('启动链接生成器','Factory URL builder'))}{a(t('instructor-zh.html','instructor-en.html'),t('讲师指南','Instructor guide'))}{language}</div></header>
-<div class="layout"><aside><label>{t('搜索课程','Search lessons')}<input type="search" id="search" autocomplete="off"></label><div id="hits"></div><span>WORKSHOP　/　V9</span>{nav}</aside><main><small>{t('私网单节点演示 · 参见各章实测结果','Private SNO · see measured results for each lab')}</small>{body}</main><nav id="toc"></nav></div>
+<div class="layout"><aside><label>{t('搜索课程','Search lessons')}<input type="search" id="search" autocomplete="off"></label><div id="hits"></div><span>WORKSHOP　/　3.32.1</span>{nav}</aside><main><small>{t('私网单节点 · 按步骤核对结果','Private single node · Check each result')}</small>{body}</main><nav id="toc"></nav></div>
 <dialog><button>{t('关闭','Close')}</button><img alt=""></dialog><script src="search-{t('zh','en')}.js"></script><script src="site.js"></script></body></html>'''
     put(fn,text)
 for l in [0,1]:
@@ -87,13 +90,13 @@ for l in [0,1]:
     search=[]
     for p,href in pages.items():
         if p.name!=f:continue
-        group=next((i for i,x in enumerate(labs) if x in p.parents),None)
+        group=next((i for i,x in enumerate(labs) if x in p.parents or p in steps(x,f)),None)
         other=pages.get(p.with_name(t('README.md','README.zh-CN.md')))
         body='<article class="block">'+render(p,l)+'</article>'
         if group is not None:
             lab=labs[group]
-            body+='<div class="row">'+a(lab.name+'.zip',t('下载本章文件','Lab files'), 'btn')+a(str(p.relative_to(root)),'Markdown')+a('https://github.com/wangzheng422/devspaces-workshop-samples','GitHub')+'</div>'
-            seq=[q for x in labs for q in [x/f,*sorted(x.glob('steps/*/'+f)),x/'final-state'/f]]
+            body+='<div class="row">'+a('exercise-files.zip',t('全部练习文件','All exercise files'), 'btn')+a(str(p.relative_to(root)),'Markdown')+a('https://github.com/wangzheng422/devspaces-workshop-samples','GitHub')+'</div>'
+            seq=[q for x in labs for q in [x/f,*steps(x,f),x/'final-state'/f]]
             n=seq.index(p)
             body+='<div class="row next">'+(a(pages[seq[n-1]],'← '+title(seq[n-1])) if n else '')+(a(pages[seq[n+1]],title(seq[n+1])+' →','btn') if n+1<len(seq) else '')+'</div>'
         elif p.parent==root:
@@ -106,7 +109,7 @@ for l in [0,1]:
     if domain:
         form=('<p class="warn">'+t('仅供专用课堂 · ','Private classroom only · ')+domain+'</p>')+form
     allowed_hosts=[] if not domain else [x+'.apps.ws.'+domain for x in ['devspaces','order-git']]
-    body='<script>const classroomHosts='+json.dumps(allowed_hosts)+'</script>'+form+'<script>const saved='+json.dumps(saved)+'; const results='+Path('website/static/history.json').read_text()+'</script><script src="factory.js"></script><script src="factory-view.js"></script>'
+    body='<script>const classroomHosts='+json.dumps(allowed_hosts)+'</script>'+form+'<script>const saved='+json.dumps(saved)+'; const results='+Path('website/static/outcomes.json').read_text()+'</script><script src="factory.js"></script><script src="factory-view.js"></script>'
     shell(t('factory-zh.html','factory-en.html'),l,'Factory URL',body,2,t('factory-en.html','factory-zh.html'))
 class Validate(HTMLParser):
     def handle_starttag(self,tag,attrs):
@@ -117,6 +120,6 @@ for file in out.glob('*.html'):Validate().feed(file.read_text())
 if Path('dist').exists():
     assert (Path('dist')/'.built').exists()
     Path('dist').rename(out.with_name('prior-'+out.name))
-put('.built','private' if domain else 'V9')
+put('.built','private' if domain else 'public')
 out.rename('dist')
 print(len(pages),'pages + 2 builders, local links OK')
