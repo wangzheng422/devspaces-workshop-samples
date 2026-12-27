@@ -1,0 +1,10 @@
+{
+  "name": "order-schema",
+  "publisher": "workshop-lab",
+  "displayName": "Workshop Order Schema",
+  "description": "Check currency and amount in *.training-order.json.",
+  "version": "1.0.0",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Programming Languages"],
+  "contributes": {"jsonValidation": [{"fileMatch": "*.training-order.json", "url": "./schema.json"}]}
+}

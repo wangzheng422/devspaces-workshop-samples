@@ -1,0 +1,7 @@
+{
+  "Insert training order": {
+    "prefix": "dsorder",
+    "body": ["{", "  \"orderId\": \"DS-07\",", "  \"currency\": \"${1:HKD}\",", "  \"amount\": 130.01", "}$0"],
+    "description": "Insert the DS-07 order"
+  }
+}

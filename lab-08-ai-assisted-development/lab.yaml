@@ -1,0 +1,12 @@
+{
+  "id": "08",
+  "title": [
+    "Review AI changes",
+    "审核 AI 修改"
+  ],
+  "prerequisites": [
+    4
+  ],
+  "steps": 3,
+  "acceptance": "see-final-state"
+}

@@ -1,0 +1,8 @@
+{
+  "version": "3.32.1",
+  "operatorBundleAMD64": "sha256:1eb4abb4a8f262f76e3e448d09715d734d700f25f767e6f025edb5f6d51b9c9d",
+  "udi": {
+    "index": "sha256:224733b0513db691e6f6b62ff7bd2d58e128dfbec262aeefd47fd1c8f7e230c8",
+    "linux/amd64": "sha256:e751b475ebc0fac59aec6416329aef2689eabd6a0ff11c8538cd4458603f87ac"
+  }
+}

@@ -1,0 +1,14 @@
+.workshop/
+workshop.env
+.env
+__pycache__/
+*.pyc
+target/
+dist/
+node_modules/
+website/build/
+.docusaurus/
+
+website/lessons/
+website/public/
+website/sidebars.js

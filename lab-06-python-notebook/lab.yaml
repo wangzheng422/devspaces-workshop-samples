@@ -1,0 +1,12 @@
+{
+  "id": "06",
+  "title": [
+    "Reconcile in Python",
+    "用 Python 复算"
+  ],
+  "prerequisites": [
+    1
+  ],
+  "steps": 2,
+  "acceptance": "see-final-state"
+}

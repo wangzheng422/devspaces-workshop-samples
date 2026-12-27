@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "required": ["orderId", "currency", "amount"],
+  "properties": {
+    "orderId": {"type": "string"},
+    "currency": {"enum": ["HKD", "USD"], "description": "Training ledger currency"},
+    "amount": {"type": "number"}
+  },
+  "additionalProperties": false
+}

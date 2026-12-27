@@ -1,0 +1,7 @@
+{
+  "lab": 6,
+  "expected": [
+    "Both paths report DS-07 130.01 and DS-07-R -130.01. No binary floating point rounding.",
+    "Match notebook results to the Java preview."
+  ]
+}

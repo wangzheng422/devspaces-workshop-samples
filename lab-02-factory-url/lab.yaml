@@ -1,0 +1,12 @@
+{
+  "id": "02",
+  "title": [
+    "Build a launch link",
+    "构造启动链接"
+  ],
+  "prerequisites": [
+    1
+  ],
+  "steps": 3,
+  "acceptance": "see-final-state"
+}

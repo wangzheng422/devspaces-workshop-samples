@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Shell(git push)",
+      "Shell(git push *)",
+      "Shell(oc *)",
+      "Shell(kubectl *)",
+      "Shell(sudo *)",
+      "Read(~/.ssh/**)",
+      "Read(~/.kube/**)",
+      "Edit(//etc/**)"
+    ],
+    "ask": ["Shell(*)", "Edit(**)"]
+  }
+}

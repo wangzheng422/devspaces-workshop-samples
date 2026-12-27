@@ -1,0 +1,11 @@
+{
+  "lab": 1,
+  "expected": [
+    "In Explorer open Order.java. Read RoundingMode.DOWN and compare HEAD with the instructor’s recorded commit.",
+    "Record installed tools. The baseline may lack Copilot. Reopening does not apply a new default image."
+  ],
+  "observed_v8": {
+    "zh": "普通仓库使用默认 UDI。一个额外录制账号在卷权限处理期间达到 600 秒超时，课堂前要逐席预热。",
+    "en": "Plain Git used the default UDI. An extra recording account hit the 600 s timeout during volume ownership processing. Rehearse each seat."
+  }
+}

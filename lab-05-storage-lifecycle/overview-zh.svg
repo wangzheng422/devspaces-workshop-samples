@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 778" width="1440" height="778" font-family="DejaVu Sans, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1440" height="778" rx="10" fill="white" stroke="none" stroke-width="2"/>
+<text x="30" y="44" text-anchor="start" font-weight="700" font-size="30" fill="#163850">本章在系统中的位置</text>
+<text x="1406" y="43" text-anchor="end" font-weight="700" font-size="21" fill="#006980">LAB 05  /  高亮为本章路径</text>
+<rect x="16" y="72" width="260" height="616" rx="10" fill="#f3f5f7" stroke="none" stroke-width="2"/>
+<rect x="316" y="72" width="810" height="616" rx="10" fill="#e6f1f5" stroke="none" stroke-width="2"/>
+<rect x="1164" y="72" width="260" height="616" rx="10" fill="#f3f5f7" stroke="none" stroke-width="2"/>
+<text x="145" y="108" text-anchor="middle" font-weight="700" font-size="21" fill="#163850">用户与职责</text>
+<text x="721" y="108" text-anchor="middle" font-weight="700" font-size="21" fill="#163850">OpenShift · 平台服务、个人项目与构建项目</text>
+<text x="1294" y="108" text-anchor="middle" font-weight="700" font-size="21" fill="#163850">依赖或输出</text>
+<rect x="28" y="130" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="166" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">平台管理员</text>
+<path d="M264 168 H391" stroke="#526979" stroke-width="3"/><path d="M388 161 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="154" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">配置</text>
+<rect x="401" y="130" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="166" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">CheCluster</text>
+<path d="M637 168 H792" stroke="#526979" stroke-width="3"/><path d="M789 161 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="154" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">定义默认值</text>
+<rect x="802" y="130" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="166" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Dev Spaces</text>
+<path d="M1038 168 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 161 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="154" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">解析来源</text>
+<rect x="1176" y="130" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="166" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Git / Devfile</text>
+<rect x="28" y="209" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="245" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">开发者浏览器</text>
+<path d="M264 247 H391" stroke="#526979" stroke-width="3"/><path d="M388 240 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="233" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">提交链接</text>
+<rect x="401" y="209" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="245" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Dashboard</text>
+<path d="M637 247 H792" stroke="#526979" stroke-width="3"/><path d="M789 240 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="233" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">经平台调度</text>
+<rect x="802" y="209" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="245" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">DWO → Pod</text>
+<path d="M1038 247 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 240 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="233" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">节点拉取</text>
+<rect x="1176" y="209" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="245" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Registry</text>
+<rect x="16" y="287" width="7" height="60" rx="2" fill="#c31d32" stroke="none" stroke-width="2"/>
+<rect x="28" y="288" width="236" height="58" rx="8" fill="white" stroke="#00667c" stroke-width="2"/>
+<text x="146" y="324" text-anchor="middle" font-weight="700" font-size="20" fill="#00667c">开发者浏览器</text>
+<path d="M264 326 H391" stroke="#00667c" stroke-width="3"/><path d="M388 319 l13 7 -13 7Z" fill="#00667c"/>
+<text x="332.5" y="312" text-anchor="middle" font-weight="500" font-size="17" fill="#00667c">连接</text>
+<rect x="401" y="288" width="236" height="58" rx="8" fill="#003d54" stroke="#00667c" stroke-width="2"/>
+<text x="519" y="324" text-anchor="middle" font-weight="700" font-size="20" fill="white">Web IDE</text>
+<path d="M637 326 H792" stroke="#00667c" stroke-width="3"/><path d="M789 319 l13 7 -13 7Z" fill="#00667c"/>
+<text x="719.5" y="312" text-anchor="middle" font-weight="500" font-size="17" fill="#00667c">运行</text>
+<rect x="802" y="288" width="236" height="58" rx="8" fill="#003d54" stroke="#00667c" stroke-width="2"/>
+<text x="920" y="324" text-anchor="middle" font-weight="700" font-size="20" fill="white">工具容器</text>
+<path d="M1038 326 H1166" stroke="#00667c" stroke-width="3"/><path d="M1163 319 l13 7 -13 7Z" fill="#00667c"/>
+<text x="1107.0" y="312" text-anchor="middle" font-weight="500" font-size="17" fill="#00667c">挂载</text>
+<rect x="1176" y="288" width="236" height="58" rx="8" fill="white" stroke="#00667c" stroke-width="2"/>
+<text x="1294" y="324" text-anchor="middle" font-weight="700" font-size="20" fill="#00667c">PVC → NFS</text>
+<rect x="28" y="367" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="403" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">应用开发者</text>
+<path d="M264 405 H391" stroke="#526979" stroke-width="3"/><path d="M388 398 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="391" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">发起请求</text>
+<rect x="401" y="367" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="403" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">工作区进程</text>
+<path d="M637 405 H792" stroke="#526979" stroke-width="3"/><path d="M789 398 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="391" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">检查出口</text>
+<rect x="802" y="367" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="403" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">网络策略</text>
+<path d="M1038 405 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 398 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="391" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">按策略放行</text>
+<rect x="1176" y="367" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="403" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">订单 API</text>
+<rect x="28" y="446" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="482" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">数据分析员</text>
+<path d="M264 484 H391" stroke="#526979" stroke-width="3"/><path d="M388 477 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="470" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">运行</text>
+<rect x="401" y="446" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="482" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Notebook</text>
+<path d="M637 484 H792" stroke="#526979" stroke-width="3"/><path d="M789 477 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="470" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">执行</text>
+<rect x="802" y="446" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="482" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Python 内核</text>
+<path d="M1038 484 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 477 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="470" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">输出</text>
+<rect x="1176" y="446" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="482" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">复算结果</text>
+<rect x="28" y="525" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="561" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">开发者</text>
+<path d="M264 563 H391" stroke="#526979" stroke-width="3"/><path d="M388 556 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="549" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">限定任务</text>
+<rect x="401" y="525" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="561" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">OpenCode</text>
+<path d="M637 563 H792" stroke="#526979" stroke-width="3"/><path d="M789 556 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="549" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">模型请求</text>
+<rect x="802" y="525" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="561" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">本地适配器</text>
+<path d="M1038 563 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 556 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="549" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">转发</text>
+<rect x="1176" y="525" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="561" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">Rocky → 模型服务</text>
+<rect x="28" y="604" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="146" y="640" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">审核人</text>
+<path d="M264 642 H391" stroke="#526979" stroke-width="3"/><path d="M388 635 l13 7 -13 7Z" fill="#526979"/>
+<text x="332.5" y="628" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">确认修改</text>
+<rect x="401" y="604" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="519" y="640" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">候选提交</text>
+<path d="M637 642 H792" stroke="#526979" stroke-width="3"/><path d="M789 635 l13 7 -13 7Z" fill="#526979"/>
+<text x="719.5" y="628" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">触发</text>
+<rect x="802" y="604" width="236" height="58" rx="8" fill="#ffffff" stroke="#c6d3d9" stroke-width="2"/>
+<text x="920" y="640" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">CI TaskRun</text>
+<path d="M1038 642 H1166" stroke="#526979" stroke-width="3"/><path d="M1163 635 l13 7 -13 7Z" fill="#526979"/>
+<text x="1107.0" y="628" text-anchor="middle" font-weight="500" font-size="17" fill="#526979">输出</text>
+<rect x="1176" y="604" width="236" height="58" rx="8" fill="white" stroke="#c6d3d9" stroke-width="2"/>
+<text x="1294" y="640" text-anchor="middle" font-weight="500" font-size="20" fill="#526979">独立结果</text>
+<text x="29" y="725" text-anchor="start" font-weight="500" font-size="19" fill="#163850">DWO = DevWorkspace Operator   ·   Pod 运行在个人项目中，独立 CI 在构建项目执行。</text>
+<text x="29" y="757" text-anchor="start" font-weight="500" font-size="18" fill="#526979">每行独立阅读。Git 和镜像仓库可以部署在集群内。Rocky 转发器只用于本次教学。</text>
+</svg>

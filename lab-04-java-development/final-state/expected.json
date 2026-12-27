@@ -1,0 +1,12 @@
+{
+  "lab": 4,
+  "expected": [
+    "Two failures are expected. The first sale and third refund each differ by a cent.",
+    "All five pass. Posted values are 130.01 and -130.01. Leave the tests unchanged. Stop the server with Ctrl+C.",
+    "JUnit reports five cases, two failures before the edit and none after it."
+  ],
+  "observed_v8": {
+    "zh": "Java 和 Maven 都从两项失败变为五项通过。浏览器确认 130.01 和 −130.01。",
+    "en": "Java and Maven both went from two failures to five passes. The browser displayed 130.01 and −130.01."
+  }
+}

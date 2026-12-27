@@ -1,3 +1,0 @@
-With key: HTTP 200
-Model: workshop-qwen
-Answer: 4

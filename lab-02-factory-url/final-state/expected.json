@@ -1,0 +1,12 @@
+{
+  "lab": 2,
+  "expected": [
+    "The historical Python example prints Workshop Python: 42. Compare metadata.uid across launches. Select the original Open to resume it.",
+    "The same HEAD now selects nodejs and prints Workshop Node.js: 42. Compare components[].container.env and commands[].exec.commandLine.",
+    "Check storage-type, actual limits and imageID. In earlier tests a 2000m and 4Gi definition became 2500m and 5Gi in tools."
+  ],
+  "observed_v8": {
+    "zh": "同一固定提交的 Python 和 Node.js 均输出 42，变量和命令不同。new 生成新 UID。默认挂载个人卷，ephemeral 无持久卷。自建 Git 未观察到相同路径选择行为。高级参数保留为历史资料。",
+    "en": "Python and Node.js printed 42 from one GitHub commit with different commands. New produced a distinct UID. Default storage mounted a claim. Ephemeral did not. Self-hosted Git did not select the alternate path in rehearsal. Advanced presets are historical."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "order-snippets",
+  "publisher": "workshop-lab",
+  "displayName": "Workshop Order Snippets",
+  "description": "Type dsorder in a JSON file to insert a training order.",
+  "version": "1.0.0",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Snippets"],
+  "contributes": {"snippets": [{"language": "json", "path": "./orders.json"}]}
+}

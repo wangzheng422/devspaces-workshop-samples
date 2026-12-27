@@ -1,0 +1,35 @@
+name: Publish an accepted workshop
+on:
+  workflow_dispatch:
+    inputs:
+      accepted_sha:
+        required: true
+        description: Main commit approved after a clean cluster replay and disclosure review
+        type: string
+permissions:
+  contents: read
+concurrency: workshop-pages
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main' && inputs.accepted_sha == github.sha && vars.WORKSHOP_ACCEPTED_SHA == github.sha
+    uses: ./.github/workflows/validate.yml
+  deploy:
+    needs: validate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

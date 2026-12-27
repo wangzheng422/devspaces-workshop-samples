@@ -1,0 +1,12 @@
+{
+  "id": "04",
+  "title": [
+    "Fix the one-cent error",
+    "修复一分钱误差"
+  ],
+  "prerequisites": [
+    3
+  ],
+  "steps": 3,
+  "acceptance": "see-final-state"
+}

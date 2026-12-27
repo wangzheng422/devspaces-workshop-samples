@@ -1,0 +1,6 @@
+{
+  "enabled_providers":["workshop"],
+  "provider":{"workshop":{"npm":"@ai-sdk/openai-compatible","name":"Approved classroom provider","options":{"baseURL":"https://aihubmix.com/v1","apiKey":"{env:WORKSHOP_PROVIDER_KEY}"},"models":{"gpt-6-luna":{"name":"gpt-6-luna","tool_call":true}}}},
+  "permission":{"*":"deny","read":{"*":"deny","Order.java":"allow","OrderTest.java":"allow"},"edit":{"*":"deny","Order.java":"ask"}},
+  "share":"disabled","autoupdate":false
+}

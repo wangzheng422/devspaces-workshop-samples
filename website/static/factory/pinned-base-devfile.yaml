@@ -1,0 +1,12 @@
+schemaVersion: 2.2.2
+metadata:
+  name: workshop-sample
+  displayName: Workshop Sample
+components:
+- name: tools
+  attributes:
+    controller.devfile.io/merge-contribution: true
+  container:
+    image: quay.io/devfile/universal-developer-image:ubi9-latest
+    mountSources: true
+    memoryLimit: 3Gi

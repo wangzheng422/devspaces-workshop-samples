@@ -1,0 +1,18 @@
+# Apply after the upstream OpenShift SCC overlay; the project supplies UIDs.
+server:
+  telemetryEnabled: false
+  workspaceDefaultStorageSize: 2Gi
+  extraEnv:
+    - name: OPENSHELL_K8S_WORKSPACE_VOLUME
+      value: empty_dir
+  dataStorageClass: nfs-csi
+  dataStorageSize: 2Gi
+networkPolicy:
+  enabled: true
+# OpenShell v0.1.14. Pin published manifests, and verify the selected architecture at runtime.
+gateway:
+  image:
+    digest: sha256:cfb6297d0d09857f8a1677a9c5bc264f49e0a8ed1c4bf01b0eb671aa74fd00d3
+supervisor:
+  image:
+    digest: sha256:bb353738f0204e8ca591e5835f572d639ac842e12b3ef89fe192e882c824490c

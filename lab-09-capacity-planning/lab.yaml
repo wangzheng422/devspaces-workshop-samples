@@ -1,0 +1,12 @@
+{
+  "id": "09",
+  "title": [
+    "Size a pilot",
+    "测算试点容量"
+  ],
+  "prerequisites": [
+    3
+  ],
+  "steps": 2,
+  "acceptance": "see-final-state"
+}

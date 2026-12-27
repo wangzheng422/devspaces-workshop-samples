@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: negative-control
+  namespace: ds-workshop-lab5
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: negative-control
+  template:
+    metadata:
+      labels:
+        app: negative-control
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: probe
+          image: registry.access.redhat.com/ubi9/python-312@sha256:808aa8b97c56ff055beafc58f3bb37557ec422f97dcb78740434c04586d829a7
+          command: [python3, -B, /opt/lab5-mirror/server.py]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: fixture
+              mountPath: /opt/lab5-mirror
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+      volumes:
+        - name: fixture
+          configMap:
+            name: lab5-mirror-source
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: negative-control
+  namespace: ds-workshop-lab5
+spec:
+  selector:
+    app: negative-control
+  ports:
+  - port: 8080
+    targetPort: 8080

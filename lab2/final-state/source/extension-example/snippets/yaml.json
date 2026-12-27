@@ -1,7 +1,0 @@
-{
-  "Workshop review profile": {
-    "prefix": "workshop-profile",
-    "body": ["profile: review"],
-    "description": "Select the workshop review profile."
-  }
-}

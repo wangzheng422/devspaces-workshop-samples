@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ds07-metadata
+  namespace: openshell
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ds07-metadata
+  template:
+    metadata:
+      labels:
+        app: ds07-metadata
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: postgres
+        image: registry.redhat.io/rhel9/postgresql-16:latest
+        securityContext:
+          runAsNonRoot: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
+        env:
+        - name: POSTGRESQL_USER
+          value: oslab
+        - name: POSTGRESQL_DATABASE
+          value: sandboxdb
+        - name: POSTGRESQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: oslab-db
+              key: dbpass
+        readinessProbe:
+          exec:
+            command: [pg_isready, -d, sandboxdb, -U, oslab]
+          periodSeconds: 5
+        volumeMounts:
+        - name: data
+          mountPath: /var/lib/pgsql/data
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ds07-metadata
+  namespace: openshell
+spec:
+  selector:
+    app: ds07-metadata
+  ports:
+  - port: 5432
+    targetPort: 5432

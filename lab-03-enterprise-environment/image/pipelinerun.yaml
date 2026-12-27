@@ -1,0 +1,19 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: lab5-build-udi-3321
+  namespace: ds-workshop-lab5
+spec:
+  pipelineRef:
+    name: lab5-build-udi
+  taskRunTemplate:
+    serviceAccountName: pipeline
+  params:
+  - name: BASE_IMAGE
+    value: registry.redhat.io/devspaces/udi-rhel9@sha256:224733b0513db691e6f6b62ff7bd2d58e128dfbec262aeefd47fd1c8f7e230c8
+  - name: IMAGE
+    value: image-registry.openshift-image-registry.svc:5000/ds-workshop-lab5/enterprise-udi:3.32.1
+  workspaces:
+  - name: source
+    configMap:
+      name: lab5-udi-source

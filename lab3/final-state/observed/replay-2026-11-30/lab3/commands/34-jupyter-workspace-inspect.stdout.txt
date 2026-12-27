@@ -1,1 +1,0 @@
-https://workshop-n30-python-hello-world-jupyter-main.apps.example.invalid/

@@ -1,0 +1,9 @@
+{
+  "permission": {
+    "*": "deny",
+    "read": {"*": "deny", "Order.java": "allow", "OrderTest.java": "allow"},
+    "edit": {"*": "deny", "Order.java": "ask"}
+  },
+  "share": "disabled",
+  "autoupdate": false
+}

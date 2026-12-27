@@ -1,0 +1,12 @@
+{
+  "id": "07",
+  "title": [
+    "Control team access",
+    "控制团队访问"
+  ],
+  "prerequisites": [
+    3
+  ],
+  "steps": 3,
+  "acceptance": "see-final-state"
+}

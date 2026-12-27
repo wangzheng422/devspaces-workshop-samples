@@ -1,0 +1,12 @@
+{
+  "lab": 5,
+  "expected": [
+    "Record workspace name, DevWorkspace UID, PVC UID and pod UID from the project.",
+    "Compare the hash for persistence. On ephemeral storage record actual presence or absence instead of assuming the result.",
+    "Record the timestamps. A retained 10 GiB claim still uses storage after CPU requests disappear."
+  ],
+  "observed_v8": {
+    "zh": "同一工作区和 PVC，新 Pod，文件哈希一致。一次录像中源码可见 244.40 秒、交互 255.70 秒、预览 270.49 秒。含演示停顿，非服务承诺。闲停只核对了配置。",
+    "en": "Same workspace and PVC, new pod, identical file hash. One recorded resume reached source at 244.40 s, interaction at 255.70 s and preview at 270.49 s, including presentation pauses. Idle time was read from configuration."
+  }
+}

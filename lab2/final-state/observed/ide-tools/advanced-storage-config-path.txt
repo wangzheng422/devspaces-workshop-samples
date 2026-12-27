@@ -1,1 +1,0 @@
-/opt/workshop-config/containers/storage.conf

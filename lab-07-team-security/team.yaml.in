@@ -1,0 +1,43 @@
+apiVersion: policy.networking.k8s.io/v1alpha1
+kind: AdminNetworkPolicy
+metadata:
+  name: ds07-restrict-team-b
+spec:
+  priority: 70
+  subject:
+    namespaces:
+      matchLabels:
+        ds07-team: b
+  egress:
+  - name: order-service-is-team-a-only
+    action: Deny
+    to:
+    - networks: ["ORDER_API_CIDR"]
+    ports:
+    - portNumber:
+        protocol: TCP
+        port: 9444
+---
+apiVersion: policy.networking.k8s.io/v1alpha1
+kind: AdminNetworkPolicy
+metadata:
+  name: ds07-block-synthetic-api
+spec:
+  priority: 71
+  subject:
+    namespaces:
+      matchExpressions:
+      - key: ds07-team
+        operator: In
+        values: ["a", "b"]
+  egress:
+  - name: block-unapproved-api
+    action: Deny
+    to:
+    - pods:
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: ds-workshop-lab5
+        podSelector:
+          matchLabels:
+            app: negative-control

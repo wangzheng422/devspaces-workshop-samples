@@ -1,2 +1,0 @@
-NAME                       STATUS    VOLUME   CAPACITY   ACCESS MODES   STORAGECLASS                     VOLUMEATTRIBUTESCLASS   AGE
-workshop-unbound-storage   Pending                                      workshop-missing-storage-class   <unset>                 1s

@@ -1,0 +1,12 @@
+{
+  "id": "03",
+  "title": [
+    "Share enterprise tools",
+    "统一企业工具"
+  ],
+  "prerequisites": [
+    1
+  ],
+  "steps": 5,
+  "acceptance": "see-final-state"
+}

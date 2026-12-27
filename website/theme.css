@@ -1,0 +1,12 @@
+:root{--ifm-color-primary:#006589;--ifm-heading-color:#102f46;--ifm-font-size-base:105%;--ifm-line-height-base:1.65}
+[data-theme=dark]{--ifm-heading-color:#eaf4fa;--ifm-color-primary:#77c9e9}
+.navbar{border-top:4px solid #c91927}
+.navbar__title{font-weight:740}
+.theme-doc-markdown h1{font-size:2.2rem;line-height:1.2;text-wrap:balance}
+.theme-doc-markdown img{width:100%}
+.theme-doc-markdown h2{font-size:1.45rem}
+.menu__link{font-size:.92rem;line-height:1.3}
+.menu__link--active{border-left:3px solid #c91927}
+.theme-doc-markdown .language-text pre{background:#edf7f4;color:#103b38;border-left:4px solid #00806b}
+.theme-doc-markdown .language-text code,.theme-doc-markdown .language-text .token{color:#103b38!important}
+.theme-doc-markdown .language-text button[title*="Copy"]{display:none}

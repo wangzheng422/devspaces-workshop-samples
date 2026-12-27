@@ -1,0 +1,20 @@
+{
+ "ocp": "4.22.27",
+ "devspacesChannel": "stable",
+ "devspacesTarget": "3.32.1",
+ "dwo": "resolve via InstallPlan",
+ "opencode": "2.6.7",
+ "openshell": "0.1.14",
+ "agentSandbox": "1.0.15",
+ "helm": "3.22.2",
+ "keycloak": "26.8.4",
+ "postgresql": "16.16",
+ "nbclient": "0.11.0",
+ "ipykernel": "7.4.0",
+ "react": "19.3.1",
+ "react-dom": "19.3.1",
+ "@docusaurus/core": "3.10.2",
+ "@mdx-js/react": "3.1.1",
+ "copilotCLI": "1.0.129",
+ "pipelines": "1.25.0"
+}

@@ -1,0 +1,12 @@
+{
+  "lab": 7,
+  "expected": [
+    "Record no before a temporary binding, yes during and no after removal. Compare an actual read in all three stages.",
+    "Compare new requests A → B → A using the same pod. Orders succeed, time out and recover while packages stay reachable.",
+    "Under the 30 GiB quota a 31 GiB request is rejected. No volume should be created."
+  ],
+  "observed_v8": {
+    "zh": "相同 Pod 访问订单接口为允许、超时、恢复。包仓始终可用。撤权后读取被拒。31 GiB 预演被 30 GiB 配额拒绝。",
+    "en": "The same pod reached orders, timed out and recovered. The mirror remained reachable. Access was revoked and a 31 GiB dry run exceeded a 30 GiB quota."
+  }
+}

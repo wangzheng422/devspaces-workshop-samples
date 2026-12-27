@@ -1,0 +1,45 @@
+apiVersion: quota.openshift.io/v1
+kind: ClusterResourceQuota
+metadata:
+  name: ds07-team-a
+spec:
+  selector:
+    labels:
+      matchLabels:
+        ds07-team: a
+  quota:
+    hard:
+      requests.cpu: "10"
+      requests.memory: 24Gi
+      persistentvolumeclaims: "6"
+      requests.storage: 60Gi
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: ds07-limits
+  namespace: WORKSPACE_NAMESPACE
+spec:
+  limits:
+  - type: Container
+    max:
+      cpu: "6"
+      memory: 10Gi
+    default:
+      cpu: "3"
+      memory: 6Gi
+    defaultRequest:
+      cpu: "100m"
+      memory: 128Mi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: ds07-project
+  namespace: WORKSPACE_NAMESPACE
+spec:
+  hard:
+    requests.cpu: "5"
+    requests.memory: 12Gi
+    persistentvolumeclaims: "3"
+    requests.storage: 30Gi

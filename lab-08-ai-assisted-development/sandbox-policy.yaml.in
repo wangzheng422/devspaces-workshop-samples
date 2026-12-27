@@ -1,0 +1,19 @@
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only: [/bin, /usr, /opt, /lib, /lib64, /proc, /dev/urandom, /app, /etc, /sys/fs/cgroup]
+  read_write: [/sandbox, /tmp, /dev/null]
+landlock:
+  compatibility: hard_requirement
+network_policies:
+  workshop_read:
+    name: workshop-mirror-read
+    endpoints:
+      - host: lab5-mirror.ds-workshop-lab5.svc.cluster.local
+        port: 8080
+        allowed_ips: ["@SERVICE_IP@/32"]
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/bin/curl

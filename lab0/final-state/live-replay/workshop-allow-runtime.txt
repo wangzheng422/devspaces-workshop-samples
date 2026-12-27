@@ -1,7 +1,0 @@
-WORKSHOP_MODE=enabled
-[core]
-  autocrlf = input
-[pull]
-  rebase = true
-[init]
-  defaultBranch = main

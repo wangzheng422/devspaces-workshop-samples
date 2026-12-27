@@ -1,0 +1,12 @@
+{
+  "id": "01",
+  "title": [
+    "Open your first workspace",
+    "打开第一个工作区"
+  ],
+  "prerequisites": [
+    0
+  ],
+  "steps": 2,
+  "acceptance": "see-final-state"
+}

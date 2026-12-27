@@ -1,0 +1,12 @@
+{
+  "id": "05",
+  "title": [
+    "Resume your work",
+    "恢复工作"
+  ],
+  "prerequisites": [
+    1
+  ],
+  "steps": 3,
+  "acceptance": "see-final-state"
+}

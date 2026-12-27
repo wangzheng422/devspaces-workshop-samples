@@ -1,0 +1,10 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: ds07-read-udi
+  namespace: ds-workshop-lab5
+rules:
+- apiGroups: ["image.openshift.io", ""]
+  resources: ["imagestreams/layers"]
+  resourceNames: ["enterprise-udi"]
+  verbs: ["get"]

@@ -1,0 +1,37 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: settlement-check
+  namespace: ds-workshop-lab5
+spec:
+  params:
+    - name: revision
+      type: string
+    - name: tools
+      type: string
+  workspaces:
+    - name: candidate
+      readOnly: true
+    - name: reference
+      readOnly: true
+  results:
+    - name: checked-revision
+  steps:
+    - name: verify
+      image: $(params.tools)
+      env:
+        - name: JAVA_TOOL_OPTIONS
+          value: "-Dfile.encoding=UTF-8"
+        - name: REVISION
+          value: $(params.revision)
+      script: |
+        #!/usr/bin/env bash
+        set -euo pipefail
+        cd /tmp
+        mkdir ci
+        cd ci
+        cp "$(workspaces.candidate.path)/Order.java" .
+        cp "$(workspaces.reference.path)/"{OrderTest.java,Preview.java,test.sh} .
+        sha256sum Order.java OrderTest.java
+        bash test.sh
+        printf '%s' "$REVISION" > "$(results.checked-revision.path)"
